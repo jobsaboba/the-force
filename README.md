@@ -52,7 +52,7 @@ handicap (including nurseries) on the AW Improvers card.
 | Proven | Course winner | 3 | 30.7% |
 | Proven | Lifetime AW wins | 1–5 (1 per win, max 5) | 52.8% had ≥1 prior AW win |
 | Conditions | Claiming jockey | 2 | 17.6% |
-| Conditions | Top weight | 2 | 21.1% |
+| Conditions | Top weight | 2 | 21.6% |
 | Conditions | Dropped in grade | 3 | 17.5% |
 | Conditions | Dropped in distance | 3 | 21.9% |
 | Timing | Won fresh | 3 | 20.4% |
@@ -63,7 +63,7 @@ handicap (including nurseries) on the AW Improvers card.
 | Form | Won second last time | 3 | 15.1% |
 | Form | Won third last time | 2 | 14.3% |
 | Form | Hampered / not clear run / short of room last time | 4 | 6.7% |
-| Form | Recent form last 5 runs (1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1) | 0–25 | 96.6% scored any |
+| Form | Recent form last 5 runs (1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1) | 0–25 | 50.2% won ≥1 of last 5 |
 | Jockey | Top jockey this month (min 20 rides) | 4 | 3.8% |
 | Card | Low card number (#1=5, #2=4, #3=3, #4=2, #5=1) | 0–5 | 63.3% card 1–5 |
 

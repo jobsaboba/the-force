@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2026-12-29",
  "date_long": "Tuesday 29 December 2026",
- "generated_at": "2026-12-31T20:48:02+00:00",
+ "generated_at": "2026-12-31T20:49:40+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -114,13 +114,13 @@
    "points": 2,
    "stat_source": "detailed",
    "flag_col": "top_weight",
-   "hits": 674,
+   "hits": 690,
    "n": 3188,
-   "win_pct": 21.1,
+   "win_pct": 21.6,
    "description": "Carries joint-highest weight in the race.",
    "extra": {
     "n": 3188,
-    "hits": 674
+    "hits": 690
    },
    "group": "conditions"
   },
@@ -366,13 +366,13 @@
    "points": "0-25",
    "stat_source": "detailed",
    "flag_col": "recent_form_hit",
-   "hits": 2441,
+   "hits": 1269,
    "n": 2527,
-   "win_pct": 96.6,
+   "win_pct": 50.2,
    "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed).",
    "extra": {
     "n": 2527,
-    "hits": 2441,
+    "hits": 1269,
     "avg_form_pts": 9.7
    },
    "group": "form"

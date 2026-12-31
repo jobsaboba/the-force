@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T20:47:43",
+  "generated": "2026-12-31T20:49:25",
   "eval_start": "2016-12-31",
   "eval_end": "2026-12-31",
   "method": "Win % = share of historical AW handicap winners who had the category going into the race. Simple proven/seasonal categories use the 10-year UK AW handicap winners archive; runner-level categories use the detailed 2021-2026 sample with cached result pages and full run history.",
@@ -104,13 +104,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "top_weight",
-      "hits": 674,
+      "hits": 690,
       "n": 3188,
-      "win_pct": 21.1,
+      "win_pct": 21.6,
       "description": "Carries joint-highest weight in the race.",
       "extra": {
         "n": 3188,
-        "hits": 674
+        "hits": 690
       }
     },
     {
@@ -356,13 +356,13 @@
       "points": "0-25",
       "stat_source": "detailed",
       "flag_col": "recent_form_hit",
-      "hits": 2441,
+      "hits": 1269,
       "n": 2527,
-      "win_pct": 96.6,
+      "win_pct": 50.2,
       "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed).",
       "extra": {
         "n": 2527,
-        "hits": 2441,
+        "hits": 1269,
         "avg_form_pts": 9.7
       }
     },
@@ -421,7 +421,7 @@
     }
   ],
   "meta": {
-    "built_at": "2026-12-31T20:47:43",
+    "built_at": "2026-12-31T20:49:25",
     "eval_start": "2016-12-31",
     "eval_end": "2026-12-31",
     "awdb_races": "21757",

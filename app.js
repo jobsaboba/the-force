@@ -436,6 +436,7 @@ ${tabs}
   <li><b>Timing:</b> won fresh 3, wins this time of year 3, won within 14 days either side of today 4, ran ≤7 / ≤14 / ≤21 / ≤31 days ago = 4 / 3 / 2 / 1.</li>
   <li><b>Other:</b> hampered / not clear run / short of room last time 4, top jockey this month 4.</li>
 </ul>
+<p>For the three graded categories, the header win% is the share of past winners who scored in that category at all: any prior AW win for <b>Lifetime AW wins</b>, card 1–5 for <b>Card #</b>, and at least one win in the last five starts for <b>Form 5</b> (box points still vary by the runner's count/finishes).</p>
 <h3>Definitions used</h3>
 <ul>
   <li><b>Dropped in grade:</b> today's class is a lower grade than the last run (e.g. Cl4 → Cl5).</li>
