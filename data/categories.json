@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T20:40:08",
+  "generated": "2026-12-31T20:47:43",
   "eval_start": "2016-12-31",
   "eval_end": "2026-12-31",
   "method": "Win % = share of historical AW handicap winners who had the category going into the race. Simple proven/seasonal categories use the 10-year UK AW handicap winners archive; runner-level categories use the detailed 2021-2026 sample with cached result pages and full run history.",
@@ -421,7 +421,7 @@
     }
   ],
   "meta": {
-    "built_at": "2026-12-31T20:40:08",
+    "built_at": "2026-12-31T20:47:43",
     "eval_start": "2016-12-31",
     "eval_end": "2026-12-31",
     "awdb_races": "21757",
