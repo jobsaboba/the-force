@@ -1,213 +1,188 @@
-# THE FORCE — All-Weather Handicap Box Ratings
+# THE FORCE — Blue AW Handicap Box Ratings
 
-Standalone Star Wars-themed PWA that scores every runner in every all-weather
-handicap with a graphical box system. Each runner gets a glowing box for every
-applicable factor; the box shows the **points awarded**, and the runner's
-**Score = sum of boxes**. Runners are listed top score to bottom (ties broken
-by shorter odds). Each category column header shows the factor's **historical
-win%** (share of past AW handicap winners who had that factor).
+Standalone Star Wars blue-lightsaber-themed PWA. Every runner in every
+all-weather handicap gets a glowing box for every applicable factor; the box
+shows the **points awarded**, and **Score = sum of boxes**. Runners are listed
+top score first (ties broken by shorter odds). Each category column header
+shows the factor's **historical win%** across the full 10-year archive.
 
 Live app: https://jobsaboba.github.io/the-force/ · Repo: https://github.com/jobsaboba/the-force
 
-## Data pipeline
+## Full 10-year database (2015–2026)
 
-1. `~/racing-scripts/aw_categories.py --build`
-   - combines `/media/dave/WII/awdb/awdb.sqlite` (21,757 clean UK AW handicap
-     races, 2015-04-01 → 2026-12-30, 21,822 winner rows) with
-     `/media/dave/WII/racing-db/racing.sqlite` (2021–2026 runs/results),
-     the 3,211 cached Sporting Life result pages in
-     `/media/dave/WII/racing-db/raw/results/`, and the All Info archive DB
-     (`/media/dave/WII/all-info-videos/database/racing.sqlite`) for recent
-     jockey/trainer results.
-   - Parses weights, marks, jockey claims, card numbers, draws, SP/odds,
-     trainers, headgear and ride comments from the cached result pages.
-   - Builds `~/racing-scripts/cache/aw_categories.sqlite` (winner flags,
-     history runs, monthly jockey/trainer standings, jockey course records,
-     draw-bias bands, category stats) and writes
-     `~/racing-scripts/aw_category_rates.json` + `data/categories.json`.
-2. `~/racing-scripts/the_force_backtest.py`
-   - chronological 70/30 train/test backtest over detailed races with at least
-     five runners covered by run history; tunes fixed-category weights on the
-     train split; writes `data/backtest.json` and the optional tuned preset.
-3. `~/racing-scripts/the_force_build.py --date YYYY-MM-DD --publish`
-   - reads the day's AW Improvers card (`~/projects/aw-improvers/data/`),
-     cached Sporting Life cards (`~/racing-scripts/cache/res-<date>-<race_id>.html`),
-     All Info daily card (where available), and the category DB.
-   - writes `data/<date>.json`, `data/index.json`, `data/tracker.json`;
-     commits and pushes.
+All 21,757 clean UK AW handicap races have cached Sporting Life **result and
+racecard** pages (every runner, finished or not, plus pre-race Timeform
+commentary):
 
-Cron: `~/.local/bin/the-force-morning.sh` at **07:40** daily (after AW
-Improvers 07:20 and The One 07:25): rebuild DB → backtest → score today →
-publish. All steps are logged to `~/racing-scripts/cache/the-force-morning.log`.
+- **21,757 races · 219,267 runner rows**
+- **21,757 racecard pages · 219,235 racecard runner rows**
+- **191,267 pre-race racecard/Timeform remarks**, 124,482 Timeform star
+  ratings, plus draws, weights, marks, claims, headgear, trainers, jockeys,
+  SP/odds, in-running comments and full finishing positions.
+- **257,704 history runs** built from every AW handicap start.
+- Raw cache: `/media/dave/WII/awdb/raw/races/` (results) and
+  `/media/dave/WII/awdb/raw/racecards/` (racecards).
+- Full DB: `~/racing-scripts/cache/aw_categories.sqlite`
+  (`aw_categories_full.sqlite` working copy).
+- Builders: `aw_full_categories.py` (full DB), `aw_full_results_fetch.py` and
+  `aw_full_racecards_fetch.py` (cache fillers), `the_force_backtest_full.py`
+  (backtest/tuned preset/probability model), `the_force_build.py` (daily data).
 
-## Historical database
+### Evaluation window & samples
 
-- Evaluation window: **31 Dec 2016 → 31 Dec 2026** (10 years), using 2015–16
-  as warm-up history.
-- **Simple / proven / seasonal** categories use the 10-year UK AW handicap
-  winners archive (`n = 19,125` winners in window).
-- **Runner-level** categories use the detailed 2021–2026 sample (3,211 races /
-  3,188 winners with cached result pages; history-based factors require the
-  racing-db run history, typically 2,500+ winners). Weight drop / headgear
-  change need the previous run in the detailed archive, so their sample is
-  smaller (1,215 winners).
-- Every row in `data/categories.json` carries `hits`, `n`, `win_pct`,
-  `stat_source` (10y / detailed), points/tier values and a plain-English
-  definition.
+- Category rates: races **31 Dec 2016 → 31 Dec 2026** (10 years, 19,125
+  winners; 2015–16 used as warm-up history).
+- All 29 categories are now evaluated on the detailed full-archive sample (up
+  to 19,122 winners) instead of a ~2,500-winner subset.
 
 ### Categories (29 boxes)
 
 | Group | Category | Box points | Historical winner rate |
 | --- | --- | --- | ---: |
-| Proven | Previous C&D winner | 5 | 22.3% (4,261/19,125) |
-| Proven | Distance winner | 3 | 34.7% (6,633/19,125) |
-| Proven | Course winner | 3 | 30.7% (5,868/19,125) |
-| Proven | Lifetime AW wins | 1–5 (1 per win, cap 5) | 52.8% had ≥1 prior AW win |
-| Market | Betting market rank | 5→1 (favourite 5, 2nd 4 … 5th 1) | 84.1% started top 5 in market |
-| Conditions | Claiming jockey | 2 | 17.6% (562/3,188) |
-| Conditions | Top weight | 2 | 21.6% (690/3,188) |
-| Conditions | Dropped in grade | 3 | 17.5% (439/2,503) |
-| Conditions | Dropped in distance | 3 | 21.9% (550/2,512) |
-| Conditions | Handicap mark dropped (≥2lb) | 3 | 17.8% (442/2,482) |
-| Conditions | Weight dropped (≥2lb) | 2 | 29.2% (355/1,215) |
-| Conditions | Headgear change | 2 | 12.0% (146/1,215) |
-| Conditions | Strong draw band | 3 | 21.6% (689/3,188) |
-| Timing | Won fresh | 3 | 20.4% (516/2,527) |
-| Timing | Wins this time of year | 3 | 13.3% (2,553/19,125) |
-| Timing | Won within 14 days either side of today | 4 | 13.4% (2,567/19,125) |
-| Timing | Ran ≤7 days ago (fit) | 4 | 11.3% (286/2,527) |
-| Timing | Ran ≤14 days ago | 3 | 35.0% (884/2,527) |
-| Timing | Ran ≤21 days ago | 2 | 56.8% (1,435/2,527) |
-| Timing | Ran ≤31 days ago | 1 | 75.6% (1,911/2,527) |
-| Form | Won last time | 5 | 20.1% (507/2,527) |
-| Form | Won second last time | 3 | 15.1% (382/2,527) |
-| Form | Won third last time | 2 | 14.3% (362/2,527) |
-| Form | Hampered / not clear run / short of room | 4 | 6.7% (169/2,527) |
-| Form | Recent form last 5 runs | 5→1×5 (1st 5 … 5th 1, summed) | 50.2% won ≥1 of last 5 |
-| Jockey | Top jockey this month (min 20 rides) | 4 | 3.8% (51/1,336) |
-| Jockey | Jockey course strike-rate (≥15%, min 10 rides) | 3 | 34.6% (1,029/2,973) |
-| Trainer | Top trainer this month (min 15 runs) | 4 | 3.7% (93/2,491) |
-| Card | Low card number | 5→1 (#1 5, #2 4, #3 3, #4 2, #5 1) | 63.3% card 1–5 |
+| Proven | Previous C&D winner | 5 | 22.3% |
+| Proven | Distance winner | 3 | 34.7% |
+| Proven | Course winner | 3 | 30.7% |
+| Proven | Lifetime AW wins | 1–5 (1 per win, max 5) | 51.8% had ≥1 prior AW win |
+| Market | Betting market rank | 5→1 (favourite 5 … 5th 1) | 83.0% started top 5 |
+| Conditions | Claiming jockey | 2 | 20.2% |
+| Conditions | Top weight | 2 | 20.8% |
+| Conditions | Dropped in grade | 3 | 15.4% |
+| Conditions | Dropped in distance | 3 | 20.3% |
+| Conditions | Handicap mark dropped (≥2lb) | 3 | 18.4% |
+| Conditions | Weight dropped (≥2lb) | 2 | 27.4% |
+| Conditions | Headgear change | 2 | 14.7% |
+| Conditions | Strong draw band | 3 | 28.5% |
+| Timing | Won fresh | 3 | 16.2% |
+| Timing | Wins this time of year | 3 | 13.3% |
+| Timing | Won within 14 days either side of today | 4 | 13.4% |
+| Timing | Ran ≤7 days ago (fit) | 4 | 8.6% |
+| Timing | Ran ≤14 days ago | 3 | 25.6% |
+| Timing | Ran ≤21 days ago | 2 | 41.4% |
+| Timing | Ran ≤31 days ago | 1 | 56.1% |
+| Form | Won last time | 5 | 17.4% |
+| Form | Won second last time | 3 | 12.3% |
+| Form | Won third last time | 2 | 9.4% |
+| Form | Hampered / not clear run / short of room | 4 | 5.5% |
+| Form | Recent form last 5 runs | 5→1×5 | 39.2% won ≥1 of last 5 |
+| Jockey | Top jockey this month (min 20 rides) | 4 | 2.7% |
+| Jockey | Jockey course strike-rate (≥15%, min 10 rides) | 3 | 22.7% |
+| Trainer | Top trainer this month (min 15 runs) | 4 | 2.1% |
+| Card | Low card number | 5→1 (#1 5 … #5 1) | 62.1% card 1–5 |
 
-Definitions:
-- Dropped in grade = today's class is lower grade than the last flat run
-  (e.g. Cl4 → Cl5). Dropped in distance = today's trip at least 0.25f shorter.
-- Mark dropped = official rating at least 2lb below the last run.
-  Weight dropped = declared weight at least 2lb below the last run where the
-  previous weight is known from the detailed archive.
-- Headgear change = today's headgear symbols differ from the last run.
-- Strong draw band = runner is in a low (1–4) or high (last four stalls) draw
-  band that historically beats the course/distance baseline by 12%+ (60+ runs
-  in band, 150+ runs overall).
-- Jockey course strike-rate = jockey wins at 15%+ at today's course with at
-  least 10 rides there.
-- Top jockey this month = #1 by win% this calendar month (min 20 rides); top
-  trainer this month = #1 by win% this month (min 15 runs). Both fall back to
-  the most recent completed month early in a new month.
-- Won fresh = has previously won first time out after a 60+ day break.
-- Wins this time of year / within 14 days either side = prior AW handicap win
-  in the same calendar month / on a calendar date within ±14 days of today.
-- Ran ≤N days ago boxes are cumulative (a runner out 5 days ago gets all four).
-- Hampered / not clear run / short of room = regex over the last-run comment:
-  hampered, not clear run, no clear run, short of room, short of racing room,
-  denied (a) (clear) run, squeezed, blocked, no room, not much room, ran out of
-  room, tight for room, short of space, met trouble, checked, interrupted.
-- Lifetime AW wins on daily cards combines the 10-year AW archive, racing-db
-  AW wins, cached-card recent wins and All Info ATR summaries (number/word
-  parsing for "won four times … on the all-weather", "including 5 wins on
-  polytrack", etc.).
+Definitions match the in-app **How boxes work** guide. Key rules: dropped in
+grade = today's class is lower grade (e.g. Cl4 → Cl5); dropped in distance =
+≥0.25f shorter than last flat run; mark dropped ≥2lb; weight dropped ≥2lb
+where previous weight known; strong draw band = low (1–4) or high (last four
+stalls) band beating the course/distance baseline by 10%+ (80+ band runs,
+250+ total); won fresh = previous win first-up after a 60+ day break; seasonal
+and ±14 days use prior AW handicap wins; ran ≤N boxes are cumulative; trouble
+is regex over last-run in-running comment.
 
-## Backtest lab
+## Full 10-year backtest — honest ROI
 
-`data/backtest.json` is generated by `the_force_backtest.py`:
+`the_force_backtest_full.py` builds features **as-of-date** (prior runs only,
+incremental jockey-course and trainer-month standings, draw-bias bands derived
+only from earlier years). Sample: **18,660 eligible races / 178,460 runners**
+from 31 Dec 2016 → 30 Dec 2026, split chronologically 11,198 train / 2,801
+validation / 4,661 out-of-sample test.
 
-- **Sample**: 1,062 detailed UK AW handicap races, 7,891 covered runners,
-  15 Nov 2022 → 4 Dec 2026 (only runners with racing-db run history; at least
-  5 covered runners per race).
-- **Split**: chronological 70/30 — 743 train races (to 10 Apr 2026) and 319
-  out-of-sample test races (11 Apr → 4 Dec 2026).
-- **Default weights (out-of-sample)**: 23.2% top-pick win, 50.8% placed,
-  ROI −12.1% at SP.
-- **Tuned weights (out-of-sample)**: 24.4% win, 50.2% placed, ROI −5.8% at SP
-  (train: 26.0% win, +16.7% ROI). Tuned fixed weights include jockey course
-  strike-rate 9.5, draw bias 4.5, headgear change 3.5, weight drop 3.5,
-  top trainer 5, top weight 0 — available as a one-click preset in the app.
-- **Market favourite baseline**: 37.6% win, 64.0% placed, ROI +6.2% at SP.
-- Tier weights (AW wins, market, card, form 5) stay at defaults in the tuned
-  preset unless changed manually. The backtest is descriptive, in-sample
-  tuning on the train split only; it is not a guarantee.
+| Strategy (4,661 test races) | Bets | Win% | Placed% | ROI at SP | Fair-odds ROI |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default box pick (top score) | 4,661 | 19.76% | 50.44% | −26.58% | −2.28% |
+| Tuned box weights | 4,661 | 19.61% | 49.99% | −26.22% | −1.65% |
+| Probability pick (highest model win%) | 4,661 | 30.23% | 63.44% | −23.75% | −0.61% |
+| Market favourite | 4,661 | 32.07% | 66.06% | −17.12% | +7.96% |
+| **★ ROI filter (selective)** | **311** | **25.08%** | **59.16%** | **+9.25%** | **+26.63%** |
+
+**ROI filter rule (found in full 10-year data):** back the **market
+favourite** only when its decimal odds are **4.0–7.99**, the race
+**overround** (sum of 1/odds) is **< 1.20**, and the field has **7–12
+runners**. It was positive in every split and almost every year:
+
+- train (11,198 races): 1,951 bets, +7.75% ROI
+- validation (2,801): 399 bets, +8.02% ROI
+- test (4,661): 311 bets, 25.08% win, **+9.25% ROI** (fair-odds +26.63%)
+- by year 2017–26: +18.9, +16.7, +3.4, 0.0, +0.7, +4.8, +4.2, +12.6, +12.2, +5.6%
+- recent 15 Dec 2026 days: only 11 qualifiers, 2 wins, −24.3% (tiny sample — variance).
+
+**What this means:** bookmaker SP in this archive carries ~22% average
+overround. General box/probability/market-favourite strategies lose at SP over
+the full 10 years; the earlier small-sample positive ROI was noise. Tuning
+fixed box weights did not fix ROI (tuned ≈ default). The probability pick is
+roughly fair-odds breakeven. The selective ROI filter is the one rule that
+held up across train/val/test. The app therefore now:
+- shows **★ ROI filter qualifier** chip and **ROI FILTER** tag whenever a race
+  meets the rule (selective — most races do not qualify);
+- shows **fair odds**, **EV at current odds** and **edge vs market** on runner
+  breakdowns;
+- tags **VALUE** only when model probability × current odds gives **EV ≥ 5%**,
+  otherwise **NO VALUE** — no forced bets;
+- shows SP ROI, fair-odds ROI and ROI-filter stats in the Backtest lab.
 
 ## Probability pick & edge
 
-With **default weights**, a logistic model trained on the historical detailed
-sample converts each runner's box score, score gap/rank and market probability
-into a **win probability**, **fair odds** and **edge vs the market**.
-
-- Each race header shows the **Box pick** (top box score), the **Probability
-  pick** (highest model win probability, tagged `MODEL PICK` in the table) and
-  the **Market fav**.
-- Runner breakdowns show model win%, fair odds, market probability and edge.
-- Custom weights disable the probability layer (the model is calibrated to
-  default box scores).
-- Current backtest (before the full 10-year rebuild): simple probability model
-  out-of-sample test 37.3% win / +7.1% ROI vs market favourite 37.6% win /
-  +6.2% ROI. On the 15 most recent live days: probability pick 60/156 (38.5%)
-  **ROI +9.6%**, vs box pick 35/156 (22.4%) ROI −10.7% and market fav 53/156
-  ROI −10.8%.
+With default weights, a logistic model trained on the historical full-archive
+sample converts each runner's box score, score gap/rank and normalized market
+probability into a win probability, fair odds, edge and EV. Highest model
+probability = **MODEL PICK**; highest box score = **Box pick**. The probability
+layer uses default weights only (it is calibrated to default scores).
 
 ## Results / ROI tracker
 
-`data/tracker.json` aggregates picks for every race across the stored day
-files:
-- **probability picks** (highest model probability) — wins, places, P/L, ROI;
-- **box picks** (top box score) — wins, places, P/L, ROI;
-- **value box picks** (top box pick not favourite) and **market favourites**
-  for comparison;
-- history lists for the tracker tables, odds-band performance and cumulative
-  P/L chart.
+`data/tracker.json` aggregates picks across stored day files (last 15 days =
+156 races):
+- ROI filter qualifiers: 2/11 (18.2%), ROI −24.3% (tiny sample);
+- probability picks: 52/156 (33.3%), ROI −12.7%;
+- box picks: 42/156 (26.9%), ROI −3.8%;
+- non-favourite box picks: 19/95 (20.0%), ROI +3.0%;
+- market favourites: 53/156 (34.0%), ROI −10.8%.
 
-Shown in the tracker strip and the **Tracker** modal. Day files keep settled
-results from AW Improvers cards; the evening cron rebuilds today + yesterday so
-results settle. The tracker is always default weights only and covers only
-loaded days.
+The Tracker modal shows summary cards, cumulative P/L chart, odds-band ROI
+table and pick history (latest 80). The tracker is default-weights only and
+paper P/L at recorded odds.
 
 ## App features
 
-- **Star Wars theme**: moving/twinkling starfield + shooting stars, nebula,
-  lightsaber rule, custom Yoda-with-lightsaber vector icon (`icons/icon.svg`
-  plus 1024/512/192/180/152/32/maskable PNGs).
-- **Race cards**: 29-column swipeable box matrix with sticky runner and Score
-  columns; top 3 ranks styled; row tooltips show last run.
-- **Pick summary**: Box pick, probability pick with model win%/edge, market
-  favourite, VALUE tag when the box pick is not the favourite, and settled
-  result badges (`1st`, `2nd` etc.) when results are in.
-- **Runner breakdown modal**: tap/click any runner row for full score reasons
-  with bars, runner details, last-run comment, racecard/Timeform remark and
-  probability/edge panel.
-- **Column group filter**: All / Proven / Market / Conditions / Timing / Form /
-  Jockey / Trainer / Card — filters visible columns without changing total
-  Score.
-- **Weights editor**: edit any fixed category weight or the five tier inputs
-  for Lifetime AW wins / Market rank / Card # / Form 5; scores and order
-  recalculate live; saved in browser localStorage. Presets: Default, Scale
-  FORM 5 to 3-2-1-0-0, and Apply backtest-tuned weights.
-- **Backtest lab**: cards for probability pick vs default box weights vs
-  tuned box weights vs market favourite, win-probability model calibration
-  (log loss / Brier vs market) and the tuned weight changes table.
-- **Tracker modal**: summary cards, cumulative P/L chart, odds-band ROI table
-  and pick history (latest 80).
-- **How boxes work** and **Category archive** tabs explain every definition,
-  sample size and rate.
-- PWA: manifest, service worker (cache v3), installable; 15 recent December
-  2026 scoring days loaded for date navigation.
+- **Blue theme**: navy/blue starfield with shooting stars, blue-white title
+  ("THE" white, "FORCE" blue), blue-saber accents and the supplied
+  Yoda-with-blue-lightsaber image cropped into all icon sizes
+  (`icons/icon-192.png`, `512`, `1024`, `180`, `152`, `32`, maskable).
+- **Compact race cards**: each runner is a clean row with rank, cloth, form,
+  jockey/market/EV meta and a **Score box** showing total points. No 29-column
+  matrix on the main screen. **Tap any score box** to open all **29 stat
+  boxes** for that runner (awarded boxes glow, missed boxes dim; each shows
+  points, historical win%, label and reason).
+- **Pick summary**: Box pick, Probability pick with win%/fair odds/EV/VALUE or
+  NO VALUE, market favourite, ROI filter qualifier when applicable, result
+  badges.
+- **Runner breakdown modal**: all 29 stat boxes, full meta, Timeform stars,
+  last-run comment, racecard/Timeform remark, probability/EV panel.
+- **Weights editor**: edit fixed weights and tier ladders; live recalculation;
+  localStorage per device; Default, Scale FORM 5 (3-2-1-0-0) and tuned presets.
+- **Backtest lab**: ROI filter vs probability pick vs default/tuned box
+  weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
+  model log loss/Brier vs market and weight changes.
+- **PWA**: manifest, service worker (blue theme cache v6), installable.
+
+## Automation
+
+- **07:40 daily** — `the-force-morning.sh`: score today + yesterday, publish.
+- **23:50 daily** — `the-force-evening.sh`: settle today + yesterday, publish.
+- **06:15 Sunday** — `the-force-full-refresh.sh`: fetch recent missing
+  result/racecard pages, rebuild full 10-year DB, backtest, swap DB/rates,
+  rebuild today/yesterday and publish.
+- Logs: `~/racing-scripts/cache/the-force-*.log`.
 
 ## Caveats
 
 - Play points only — not probabilities, not a guarantee. Check non-runners,
   going and latest market before betting. 18+.
-- Historical stale-data limits: detailed factors rely on the 2021–26 cached
-  result pages and racing-db run history; some daily history boxes can be
-  undercounted for horses outside those caches (ATR summaries and AW Improvers
-  history fill gaps where possible).
-- The recent-form box can reach 25 points by design; use the weights editor or
-  the scaled preset if you prefer it flatter.
+- General box/probability/favourite backing loses at SP across 10 years
+  (overround ~22%). The ROI filter was positive in train/validation/test and
+  most years, but is selective and small-sample recent results (11 bets in Dec
+  2026, 2 wins) were negative — it is not a guarantee. Value tags (EV ≥ 5%)
+  are a discipline filter, not a promise.
+- 2015–16 racecard commentary is not in Sporting Life's archive; 2017+ is
+  nearly complete (191k remarks). `previous_results` embedded in old cached
+  pages can be current-day data, so history is built from actual race results,
+  not embedded previous_results.

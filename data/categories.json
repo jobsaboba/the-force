@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-31T21:11:50",
+  "generated": "2026-12-31T22:14:04",
   "eval_start": "2016-12-31",
   "eval_end": "2026-12-31",
-  "method": "Win % = share of historical AW handicap winners who had the category going into the race. Simple proven/seasonal categories use the 10-year UK AW handicap winners archive; runner-level categories use the detailed 2021-2026 sample with cached result pages and full run history.",
+  "method": "Full 10-year UK AW handicap result archive (every runner + remarks); win% = share of historical AW handicap winners with the factor going into the race.",
   "categories": [
     {
       "id": "cd_winner",
@@ -67,13 +67,13 @@
       "points": "1-5",
       "stat_source": "10y",
       "flag_col": "lifetime_aw_wins_hit",
-      "hits": 10095,
+      "hits": 9905,
       "n": 19125,
-      "win_pct": 52.8,
+      "win_pct": 51.8,
       "description": "Prior AW wins: 1 win=1pt, 2=2, 3=3, 4=4, 5+ =5pts.",
       "extra": {
         "n": 19125,
-        "hits": 10095,
+        "hits": 9905,
         "tier": [
           1,
           2,
@@ -93,13 +93,13 @@
       "points": "5→1",
       "stat_source": "detailed",
       "flag_col": "market_hit",
-      "hits": 2681,
-      "n": 3188,
-      "win_pct": 84.1,
+      "hits": 15874,
+      "n": 19122,
+      "win_pct": 83.0,
       "description": "Top 5 in the betting market by odds: 1st/favourite=5pts, 2nd=4, 3rd=3, 4th=2, 5th=1; 6th+ =0.",
       "extra": {
-        "n": 3188,
-        "hits": 2681,
+        "n": 19122,
+        "hits": 15874,
         "tier": [
           5,
           4,
@@ -107,8 +107,8 @@
           2,
           1
         ],
-        "favourite_winners": 982,
-        "favourite_pct": 30.8
+        "favourite_winners": 5734,
+        "favourite_pct": 30.0
       }
     },
     {
@@ -120,13 +120,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "claimer",
-      "hits": 562,
-      "n": 3188,
-      "win_pct": 17.6,
+      "hits": 3857,
+      "n": 19122,
+      "win_pct": 20.2,
       "description": "Today's jockey claims an allowance.",
       "extra": {
-        "n": 3188,
-        "hits": 562
+        "n": 19122,
+        "hits": 3857
       }
     },
     {
@@ -138,13 +138,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "top_weight",
-      "hits": 690,
-      "n": 3188,
-      "win_pct": 21.6,
+      "hits": 3983,
+      "n": 19122,
+      "win_pct": 20.8,
       "description": "Carries joint-highest weight in the race.",
       "extra": {
-        "n": 3188,
-        "hits": 690
+        "n": 19122,
+        "hits": 3983
       }
     },
     {
@@ -156,13 +156,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "dropped_grade",
-      "hits": 439,
-      "n": 2503,
-      "win_pct": 17.5,
+      "hits": 2935,
+      "n": 19074,
+      "win_pct": 15.4,
       "description": "Today's class is lower grade than last run (e.g. Cl4 -> Cl5).",
       "extra": {
-        "n": 2503,
-        "hits": 439
+        "n": 19074,
+        "hits": 2935
       }
     },
     {
@@ -174,13 +174,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "dropped_distance",
-      "hits": 550,
-      "n": 2512,
-      "win_pct": 21.9,
+      "hits": 3879,
+      "n": 19097,
+      "win_pct": 20.3,
       "description": "Today's trip is shorter than last run by at least 0.25f.",
       "extra": {
-        "n": 2512,
-        "hits": 550
+        "n": 19097,
+        "hits": 3879
       }
     },
     {
@@ -192,13 +192,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "mark_drop",
-      "hits": 442,
-      "n": 2482,
-      "win_pct": 17.8,
+      "hits": 3496,
+      "n": 19002,
+      "win_pct": 18.4,
       "description": "Official rating is at least 2lb lower than the last run.",
       "extra": {
-        "n": 2482,
-        "hits": 442
+        "n": 19002,
+        "hits": 3496
       }
     },
     {
@@ -210,13 +210,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "weight_drop",
-      "hits": 355,
-      "n": 1215,
-      "win_pct": 29.2,
+      "hits": 4975,
+      "n": 18128,
+      "win_pct": 27.4,
       "description": "Declared weight is at least 2lb less than the last run (where previous weight is known).",
       "extra": {
-        "n": 1215,
-        "hits": 355
+        "n": 18128,
+        "hits": 4975
       }
     },
     {
@@ -228,13 +228,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "headgear_change",
-      "hits": 146,
-      "n": 1215,
-      "win_pct": 12.0,
+      "hits": 2671,
+      "n": 18128,
+      "win_pct": 14.7,
       "description": "Headgear has been changed (added, removed or swapped) since the last run.",
       "extra": {
-        "n": 1215,
-        "hits": 146
+        "n": 18128,
+        "hits": 2671
       }
     },
     {
@@ -246,13 +246,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "draw_bias",
-      "hits": 689,
-      "n": 3188,
-      "win_pct": 21.6,
+      "hits": 5455,
+      "n": 19120,
+      "win_pct": 28.5,
       "description": "Drawn in a historically strong low/high draw band for this course and distance.",
       "extra": {
-        "n": 3188,
-        "hits": 689
+        "n": 19120,
+        "hits": 5455
       }
     },
     {
@@ -264,13 +264,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "won_fresh",
-      "hits": 516,
-      "n": 2527,
-      "win_pct": 20.4,
+      "hits": 3104,
+      "n": 19122,
+      "win_pct": 16.2,
       "description": "Has won first time out after a 60+ day break.",
       "extra": {
-        "n": 2527,
-        "hits": 516
+        "n": 19122,
+        "hits": 3104
       }
     },
     {
@@ -318,13 +318,13 @@
       "points": 4,
       "stat_source": "detailed",
       "flag_col": "run_le_7",
-      "hits": 286,
-      "n": 2527,
-      "win_pct": 11.3,
+      "hits": 1642,
+      "n": 19122,
+      "win_pct": 8.6,
       "description": "Last run was 7 or fewer days ago.",
       "extra": {
-        "n": 2527,
-        "hits": 286
+        "n": 19122,
+        "hits": 1642
       }
     },
     {
@@ -336,13 +336,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "run_le_14",
-      "hits": 884,
-      "n": 2527,
-      "win_pct": 35.0,
+      "hits": 4901,
+      "n": 19122,
+      "win_pct": 25.6,
       "description": "Last run was 14 or fewer days ago.",
       "extra": {
-        "n": 2527,
-        "hits": 884
+        "n": 19122,
+        "hits": 4901
       }
     },
     {
@@ -354,13 +354,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "run_le_21",
-      "hits": 1435,
-      "n": 2527,
-      "win_pct": 56.8,
+      "hits": 7916,
+      "n": 19122,
+      "win_pct": 41.4,
       "description": "Last run was 21 or fewer days ago.",
       "extra": {
-        "n": 2527,
-        "hits": 1435
+        "n": 19122,
+        "hits": 7916
       }
     },
     {
@@ -372,13 +372,13 @@
       "points": 1,
       "stat_source": "detailed",
       "flag_col": "run_le_31",
-      "hits": 1911,
-      "n": 2527,
-      "win_pct": 75.6,
+      "hits": 10724,
+      "n": 19122,
+      "win_pct": 56.1,
       "description": "Last run was 31 or fewer days ago.",
       "extra": {
-        "n": 2527,
-        "hits": 1911
+        "n": 19122,
+        "hits": 10724
       }
     },
     {
@@ -390,13 +390,13 @@
       "points": 5,
       "stat_source": "detailed",
       "flag_col": "won_lto",
-      "hits": 507,
-      "n": 2527,
-      "win_pct": 20.1,
+      "hits": 3325,
+      "n": 19122,
+      "win_pct": 17.4,
       "description": "Won most recent start.",
       "extra": {
-        "n": 2527,
-        "hits": 507
+        "n": 19122,
+        "hits": 3325
       }
     },
     {
@@ -408,13 +408,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "won_2nd_last",
-      "hits": 382,
-      "n": 2527,
-      "win_pct": 15.1,
+      "hits": 2360,
+      "n": 19122,
+      "win_pct": 12.3,
       "description": "Won two starts ago.",
       "extra": {
-        "n": 2527,
-        "hits": 382
+        "n": 19122,
+        "hits": 2360
       }
     },
     {
@@ -426,13 +426,13 @@
       "points": 2,
       "stat_source": "detailed",
       "flag_col": "won_3rd_last",
-      "hits": 362,
-      "n": 2527,
-      "win_pct": 14.3,
+      "hits": 1788,
+      "n": 19122,
+      "win_pct": 9.4,
       "description": "Won three starts ago.",
       "extra": {
-        "n": 2527,
-        "hits": 362
+        "n": 19122,
+        "hits": 1788
       }
     },
     {
@@ -444,13 +444,13 @@
       "points": 4,
       "stat_source": "detailed",
       "flag_col": "troubled_lto",
-      "hits": 169,
-      "n": 2527,
-      "win_pct": 6.7,
+      "hits": 1060,
+      "n": 19122,
+      "win_pct": 5.5,
       "description": "Last run comment mentions hampered, not clear run, short of room, denied run, checked etc.",
       "extra": {
-        "n": 2527,
-        "hits": 169
+        "n": 19122,
+        "hits": 1060
       }
     },
     {
@@ -462,13 +462,13 @@
       "points": "5→1×5",
       "stat_source": "detailed",
       "flag_col": "recent_form_hit",
-      "hits": 1269,
-      "n": 2527,
-      "win_pct": 50.2,
+      "hits": 7489,
+      "n": 19122,
+      "win_pct": 39.2,
       "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed). Header rate = won at least once in last 5.",
       "extra": {
-        "n": 2527,
-        "hits": 1269,
+        "n": 19122,
+        "hits": 7489,
         "tier": [
           5,
           4,
@@ -476,7 +476,7 @@
           2,
           1
         ],
-        "avg_form_pts": 9.7
+        "avg_form_pts": 7.15
       }
     },
     {
@@ -488,13 +488,13 @@
       "points": 4,
       "stat_source": "detailed",
       "flag_col": "top_jockey_month",
-      "hits": 51,
-      "n": 1336,
-      "win_pct": 3.8,
+      "hits": 342,
+      "n": 12456,
+      "win_pct": 2.7,
       "description": "Jockey is #1 by win% this month (min 20 rides).",
       "extra": {
-        "n": 1336,
-        "hits": 51
+        "n": 12456,
+        "hits": 342
       }
     },
     {
@@ -506,13 +506,13 @@
       "points": 3,
       "stat_source": "detailed",
       "flag_col": "jockey_course_form",
-      "hits": 1029,
-      "n": 2973,
-      "win_pct": 34.6,
+      "hits": 4257,
+      "n": 18742,
+      "win_pct": 22.7,
       "description": "Jockey's win% at today's course is 15%+ (min 10 rides at the course).",
       "extra": {
-        "n": 2973,
-        "hits": 1029
+        "n": 18742,
+        "hits": 4257
       }
     },
     {
@@ -524,13 +524,13 @@
       "points": 4,
       "stat_source": "detailed",
       "flag_col": "top_trainer_month",
-      "hits": 93,
-      "n": 2491,
-      "win_pct": 3.7,
+      "hits": 272,
+      "n": 12766,
+      "win_pct": 2.1,
       "description": "Trainer is #1 by win% this month (min 10 runs).",
       "extra": {
-        "n": 2491,
-        "hits": 93
+        "n": 12766,
+        "hits": 272
       }
     },
     {
@@ -542,13 +542,13 @@
       "points": "5→1",
       "stat_source": "detailed",
       "flag_col": "card_hit",
-      "hits": 2017,
-      "n": 3188,
-      "win_pct": 63.3,
+      "hits": 11871,
+      "n": 19122,
+      "win_pct": 62.1,
       "description": "Card/cloth number: 1=5pts, 2=4, 3=3, 4=2, 5=1, 6+ =0.",
       "extra": {
-        "n": 3188,
-        "hits": 2017,
+        "n": 19122,
+        "hits": 11871,
         "tier": [
           5,
           4,
@@ -557,41 +557,44 @@
           1
         ],
         "card_winners": {
-          "1": 468,
-          "2": 442,
-          "3": 393,
-          "4": 371,
-          "5": 343,
-          "6": 329,
-          "7": 238,
-          "8": 198,
-          "9": 162,
-          "10": 88,
-          "11": 70,
-          "12": 51,
-          "13": 21,
-          "14": 13,
-          "16": 1
+          "1": 2857,
+          "2": 2466,
+          "3": 2334,
+          "4": 2198,
+          "5": 2016,
+          "6": 1839,
+          "7": 1524,
+          "8": 1209,
+          "9": 950,
+          "10": 660,
+          "11": 477,
+          "12": 332,
+          "13": 152,
+          "14": 89,
+          "15": 6,
+          "16": 8,
+          "17": 2,
+          "18": 1,
+          "19": 1,
+          "24": 1
         }
       }
     }
   ],
   "meta": {
-    "built_at": "2026-12-31T21:11:50",
+    "built_at": "2026-12-31T22:14:04",
     "eval_start": "2016-12-31",
     "eval_end": "2026-12-31",
     "awdb_races": "21757",
-    "detailed_races": "3211",
-    "raw_parsed": "3211",
+    "detailed_races": "21757",
+    "raw_parsed": "21757",
     "winner_rows": "21822",
-    "raw_entries": "31875",
+    "raw_entries": "219267",
+    "history_runs": "257704",
+    "missing_pages": "0",
     "min_jockey_rides": "20",
-    "fresh_days": "60",
-    "distance_drop_min_f": "0.25",
     "min_trainer_runs": "15",
-    "min_course_rides": "10",
-    "course_form_pct": "15.0",
-    "mark_drop_min": "2",
-    "weight_drop_min": "2"
+    "fresh_days": "60",
+    "distance_drop_min_f": "0.25"
   }
 }

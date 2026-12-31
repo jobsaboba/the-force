@@ -1,54 +1,229 @@
 {
   "app": "the-force",
-  "generated": "2026-12-31T21:17:30",
-  "note": "Chronological 70/30 train/test backtest over detailed UK AW handicap races with at least 5 runners covered by racing-db run history; only covered runners are scored. Fixed category weights were tuned on the train split; default/tuned/favourite results shown are out-of-sample test-split results using SP (sp_fw). Tier weights (AW wins, market, card, form 5) are kept at defaults unless overridden in the app.",
+  "generated": "2026-12-31T22:22:54",
+  "note": "Full 10-year chronological backtest over every parsed UK AW handicap result page (every runner with pre-race features built as-of-date). Train 60% / validation 15% / test 25% by date. Fixed category weights tuned on train and selected on validation; default, tuned, market-favourite and probability-pick stats shown are out-of-sample test results at SP (sp_fw). The ROI filter is a separate pre-race rule: back the market favourite only when its decimal odds are 4.0-7.99, race overround < 1.20, and field size 7-12. Tier weights (AW wins, market, card, form 5) stay at default in tuned weights.",
   "sample": {
-    "races": 1062,
-    "runners": 7891,
-    "train_races": 743,
-    "test_races": 319,
-    "date_min": "2022-11-15",
-    "date_max": "2026-12-04",
-    "coverage_note": "runners limited to those with racing-db run history; at least 5 covered runners per race",
-    "skipped_coverage": 1948
+    "races": 18660,
+    "runners": 178460,
+    "train_races": 11198,
+    "val_races": 2801,
+    "test_races": 4661,
+    "date_min": "2016-12-31",
+    "date_max": "2026-12-30",
+    "coverage_note": "full 10-year archive, all runners in parsed result pages"
   },
   "default": {
-    "settled": 319,
-    "wins": 74,
-    "places": 162,
-    "win_pct": 23.2,
-    "place_pct": 50.78,
-    "returned": 280.32,
-    "pnl": -38.68,
-    "roi_pct": -12.12
+    "settled": 4661,
+    "wins": 921,
+    "places": 2351,
+    "win_pct": 19.76,
+    "place_pct": 50.44,
+    "returned": 3422.15,
+    "pnl": -1238.85,
+    "roi_pct": -26.58,
+    "fair_roi_pct": -2.28
   },
   "tuned": {
-    "settled": 319,
-    "wins": 78,
-    "places": 160,
-    "win_pct": 24.45,
-    "place_pct": 50.16,
-    "returned": 300.38,
-    "pnl": -18.62,
-    "roi_pct": -5.84
+    "settled": 4661,
+    "wins": 914,
+    "places": 2330,
+    "win_pct": 19.61,
+    "place_pct": 49.99,
+    "returned": 3439.09,
+    "pnl": -1221.91,
+    "roi_pct": -26.22,
+    "fair_roi_pct": -1.65
   },
   "market_favourite": {
-    "settled": 319,
-    "wins": 120,
-    "places": 204,
-    "win_pct": 37.62,
-    "place_pct": 63.95,
-    "pnl": 19.69,
-    "roi_pct": 6.17
+    "settled": 4661,
+    "wins": 1495,
+    "places": 3079,
+    "win_pct": 32.07,
+    "place_pct": 66.06,
+    "returned": 3863.0,
+    "pnl": -798.0,
+    "roi_pct": -17.12,
+    "fair_roi_pct": 7.96
   },
   "probability_pick": {
-    "settled": 319,
-    "wins": 119,
-    "places": 195,
-    "win_pct": 37.3,
-    "place_pct": 61.13,
-    "pnl": 22.61,
-    "roi_pct": 7.09
+    "settled": 4661,
+    "wins": 1409,
+    "places": 2957,
+    "win_pct": 30.23,
+    "place_pct": 63.44,
+    "returned": 3554.19,
+    "pnl": -1106.81,
+    "roi_pct": -23.75,
+    "fair_roi_pct": -0.61
+  },
+  "roi_filter": {
+    "rule": "Back the market favourite only when favourite decimal odds are 4.0-7.99, race overround < 1.20, and field size 7-12.",
+    "train": {
+      "settled": 1951,
+      "wins": 471,
+      "places": 1093,
+      "win_pct": 24.14,
+      "place_pct": 56.02,
+      "returned": 2102.2,
+      "pnl": 151.2,
+      "roi_pct": 7.75,
+      "fair_roi_pct": 23.38
+    },
+    "val": {
+      "settled": 399,
+      "wins": 98,
+      "places": 229,
+      "win_pct": 24.56,
+      "place_pct": 57.39,
+      "returned": 431.0,
+      "pnl": 32.0,
+      "roi_pct": 8.02,
+      "fair_roi_pct": 24.34
+    },
+    "test": {
+      "settled": 311,
+      "wins": 78,
+      "places": 184,
+      "win_pct": 25.08,
+      "place_pct": 59.16,
+      "returned": 339.77,
+      "pnl": 28.77,
+      "roi_pct": 9.25,
+      "fair_roi_pct": 26.63
+    },
+    "all": {
+      "settled": 2661,
+      "wins": 647,
+      "places": 1506,
+      "win_pct": 24.31,
+      "place_pct": 56.6,
+      "returned": 2872.97,
+      "pnl": 211.97,
+      "roi_pct": 7.97,
+      "fair_roi_pct": 23.91
+    },
+    "by_year": [
+      {
+        "year": 2017,
+        "settled": 286,
+        "wins": 75,
+        "places": 162,
+        "win_pct": 26.22,
+        "place_pct": 56.64,
+        "returned": 340.0,
+        "pnl": 54.0,
+        "roi_pct": 18.88,
+        "fair_roi_pct": 34.59
+      },
+      {
+        "year": 2018,
+        "settled": 314,
+        "wins": 80,
+        "places": 193,
+        "win_pct": 25.48,
+        "place_pct": 61.46,
+        "returned": 366.33,
+        "pnl": 52.33,
+        "roi_pct": 16.67,
+        "fair_roi_pct": 32.69
+      },
+      {
+        "year": 2019,
+        "settled": 273,
+        "wins": 62,
+        "places": 162,
+        "win_pct": 22.71,
+        "place_pct": 59.34,
+        "returned": 282.33,
+        "pnl": 9.33,
+        "roi_pct": 3.42,
+        "fair_roi_pct": 18.9
+      },
+      {
+        "year": 2020,
+        "settled": 392,
+        "wins": 90,
+        "places": 217,
+        "win_pct": 22.96,
+        "place_pct": 55.36,
+        "returned": 403.5,
+        "pnl": 11.5,
+        "roi_pct": 2.93,
+        "fair_roi_pct": 18.23
+      },
+      {
+        "year": 2021,
+        "settled": 349,
+        "wins": 81,
+        "places": 177,
+        "win_pct": 23.21,
+        "place_pct": 50.72,
+        "returned": 351.4,
+        "pnl": 2.4,
+        "roi_pct": 0.69,
+        "fair_roi_pct": 16.37
+      },
+      {
+        "year": 2022,
+        "settled": 276,
+        "wins": 67,
+        "places": 148,
+        "win_pct": 24.28,
+        "place_pct": 53.62,
+        "returned": 289.3,
+        "pnl": 13.3,
+        "roi_pct": 4.82,
+        "fair_roi_pct": 21.03
+      },
+      {
+        "year": 2023,
+        "settled": 280,
+        "wins": 67,
+        "places": 158,
+        "win_pct": 23.93,
+        "place_pct": 56.43,
+        "returned": 291.87,
+        "pnl": 11.87,
+        "roi_pct": 4.24,
+        "fair_roi_pct": 19.02
+      },
+      {
+        "year": 2024,
+        "settled": 257,
+        "wins": 65,
+        "places": 150,
+        "win_pct": 25.29,
+        "place_pct": 58.37,
+        "returned": 289.5,
+        "pnl": 32.5,
+        "roi_pct": 12.65,
+        "fair_roi_pct": 30.52
+      },
+      {
+        "year": 2025,
+        "settled": 208,
+        "wins": 54,
+        "places": 123,
+        "win_pct": 25.96,
+        "place_pct": 59.13,
+        "returned": 233.4,
+        "pnl": 25.4,
+        "roi_pct": 12.21,
+        "fair_roi_pct": 29.57
+      },
+      {
+        "year": 2026,
+        "settled": 24,
+        "wins": 6,
+        "places": 15,
+        "win_pct": 25.0,
+        "place_pct": 62.5,
+        "returned": 25.33,
+        "pnl": 1.33,
+        "roi_pct": 5.56,
+        "fair_roi_pct": 21.47
+      }
+    ]
   },
   "model": {
     "features": [
@@ -61,75 +236,97 @@
       "field_size"
     ],
     "mean": [
-      32.771099744245525,
-      -17.013427109974426,
-      -3.54930634470958e-18,
-      0.1679454390451833,
-      -2.174817613919741,
-      0.15835464620630868,
-      6.628303495311168
+      21.467075822455083,
+      -21.96779938997692,
+      -1.530842069145998e-18,
+      0.10885424010567796,
+      -2.6185841637188774,
+      0.10388945372507292,
+      10.250725422823175
     ],
     "std": [
-      13.011390520416787,
-      13.670009941524564,
-      1.0000000000000007,
-      0.373817828024704,
-      0.8707233613402576,
-      0.12672763868609252,
-      1.545264836017449
+      14.248586611963681,
+      14.736571812330766,
+      0.9999999999999901,
+      0.31145624815817,
+      0.9075896545383682,
+      0.08591402683082537,
+      2.37239202746364
     ],
     "coef": [
-      0.04706177944558792,
-      0.02037377467726598,
-      -0.19700575435110793,
-      -0.04576629907212913,
-      0.5911617052215932,
-      0.29460420430946793,
-      -0.03370543646050178
+      -0.010205914406789616,
+      -0.01393963782620344,
+      -0.005000871400416744,
+      -0.006792525527170321,
+      0.9624253611026929,
+      0.14789015749321863,
+      0.023847114269330384
     ],
-    "intercept": -1.8812367418623501,
-    "train_rows": 4692,
-    "test_rows": 2151,
-    "test_logloss": 0.3624,
-    "market_logloss": 0.3628,
-    "test_brier": 0.1107,
-    "market_brier": 0.111,
-    "note": "Logistic win-probability model fitted on train split using default box scores + market probability. Live edge shown only with default weights."
+    "intercept": -2.551389767141257,
+    "l2": 0.001,
+    "test_logloss": 0.2967,
+    "market_logloss": 0.2964,
+    "test_brier": 0.0864,
+    "market_brier": 0.0863,
+    "train_rows": 134749,
+    "test_rows": 43711,
+    "note": "Logistic win-probability model on default box scores + market features; live edge shown with default weights only."
   },
   "default_train": {
-    "settled": 743,
-    "wins": 156,
-    "places": 360,
-    "win_pct": 21.0,
-    "place_pct": 48.45,
-    "returned": 603.64,
-    "pnl": -139.36,
-    "roi_pct": -18.76
+    "settled": 11198,
+    "wins": 2037,
+    "places": 5400,
+    "win_pct": 18.19,
+    "place_pct": 48.22,
+    "returned": 9114.04,
+    "pnl": -2083.96,
+    "roi_pct": -18.61,
+    "fair_roi_pct": -5.05
+  },
+  "default_val": {
+    "settled": 2801,
+    "wins": 512,
+    "places": 1381,
+    "win_pct": 18.28,
+    "place_pct": 49.3,
+    "returned": 2180.76,
+    "pnl": -620.24,
+    "roi_pct": -22.14,
+    "fair_roi_pct": -5.01
   },
   "tuned_train": {
-    "settled": 743,
-    "wins": 193,
-    "places": 384,
-    "win_pct": 25.98,
-    "place_pct": 51.68,
-    "returned": 867.17,
-    "pnl": 124.17,
-    "roi_pct": 16.71
+    "settled": 11198,
+    "wins": 2023,
+    "places": 5345,
+    "win_pct": 18.07,
+    "place_pct": 47.73,
+    "returned": 9261.28,
+    "pnl": -1936.72,
+    "roi_pct": -17.3,
+    "fair_roi_pct": -3.54
+  },
+  "tuned_val": {
+    "settled": 2801,
+    "wins": 535,
+    "places": 1375,
+    "win_pct": 19.1,
+    "place_pct": 49.09,
+    "returned": 2349.8,
+    "pnl": -451.2,
+    "roi_pct": -16.11,
+    "fair_roi_pct": 3.16
   },
   "tuned_weights": {
     "fixed": {
-      "top_weight": 0.0,
-      "mark_drop": 2.0,
-      "weight_drop": 3.5,
-      "headgear_change": 3.5,
-      "draw_bias": 4.5,
-      "time_of_year": 4.0,
-      "run_le_31": 2.0,
-      "won_2nd_last": 2.0,
-      "won_3rd_last": 4.0,
-      "top_jockey_month": 3.5,
-      "jockey_course_form": 9.5,
-      "top_trainer_month": 5.0
+      "cd_winner": 8.0,
+      "claimer": 2.5,
+      "top_weight": 3.0,
+      "dropped_grade": 6.0,
+      "run_le_7": 3.5,
+      "run_le_21": 9.5,
+      "top_jockey_month": 5.0,
+      "jockey_course_form": 4.0,
+      "top_trainer_month": 3.5
     },
     "tier": {}
   },
@@ -139,8 +336,9 @@
       "label": "Previous C&D winner",
       "group": "proven",
       "default": 5.0,
-      "tuned": 5.0,
-      "delta": 0.0
+      "tuned": 8.0,
+      "delta": 3.0,
+      "support": 18937
     },
     {
       "id": "won_lto",
@@ -148,7 +346,8 @@
       "group": "form",
       "default": 5.0,
       "tuned": 5.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 10312
     },
     {
       "id": "troubled_lto",
@@ -156,31 +355,35 @@
       "group": "form",
       "default": 4.0,
       "tuned": 4.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 5305
     },
     {
       "id": "run_le_7",
       "label": "Ran ≤7 days ago (fit)",
       "group": "timing",
       "default": 4.0,
-      "tuned": 4.0,
-      "delta": 0.0
+      "tuned": 3.5,
+      "delta": -0.5,
+      "support": 5893
     },
     {
       "id": "top_jockey_month",
       "label": "Top jockey this month",
       "group": "jockey",
       "default": 4.0,
-      "tuned": 3.5,
-      "delta": -0.5
+      "tuned": 5.0,
+      "delta": 1.0,
+      "support": 1567
     },
     {
       "id": "top_trainer_month",
       "label": "Top trainer this month",
       "group": "trainer",
       "default": 4.0,
-      "tuned": 5.0,
-      "delta": 1.0
+      "tuned": 3.5,
+      "delta": -0.5,
+      "support": 1214
     },
     {
       "id": "within_14d",
@@ -188,7 +391,8 @@
       "group": "timing",
       "default": 4.0,
       "tuned": 4.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 10200
     },
     {
       "id": "course_winner",
@@ -196,7 +400,8 @@
       "group": "proven",
       "default": 3.0,
       "tuned": 3.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 27262
     },
     {
       "id": "distance_winner",
@@ -204,7 +409,8 @@
       "group": "proven",
       "default": 3.0,
       "tuned": 3.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 26805
     },
     {
       "id": "dropped_distance",
@@ -212,31 +418,35 @@
       "group": "conditions",
       "default": 3.0,
       "tuned": 3.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 21881
     },
     {
       "id": "dropped_grade",
       "label": "Dropped in grade",
       "group": "conditions",
       "default": 3.0,
-      "tuned": 3.0,
-      "delta": 0.0
+      "tuned": 6.0,
+      "delta": 3.0,
+      "support": 16955
     },
     {
       "id": "mark_drop",
       "label": "Handicap mark dropped",
       "group": "conditions",
       "default": 3.0,
-      "tuned": 2.0,
-      "delta": -1.0
+      "tuned": 3.0,
+      "delta": 0.0,
+      "support": 31547
     },
     {
       "id": "jockey_course_form",
       "label": "Jockey course strike-rate",
       "group": "jockey",
       "default": 3.0,
-      "tuned": 9.5,
-      "delta": 6.5
+      "tuned": 4.0,
+      "delta": 1.0,
+      "support": 16434
     },
     {
       "id": "run_le_14",
@@ -244,23 +454,26 @@
       "group": "timing",
       "default": 3.0,
       "tuned": 3.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 21984
     },
     {
       "id": "draw_bias",
       "label": "Strong draw band",
       "group": "conditions",
       "default": 3.0,
-      "tuned": 4.5,
-      "delta": 1.5
+      "tuned": 3.0,
+      "delta": 0.0,
+      "support": 26402
     },
     {
       "id": "time_of_year",
       "label": "Wins this time of year",
       "group": "timing",
       "default": 3.0,
-      "tuned": 4.0,
-      "delta": 1.0
+      "tuned": 3.0,
+      "delta": 0.0,
+      "support": 10562
     },
     {
       "id": "won_fresh",
@@ -268,71 +481,80 @@
       "group": "timing",
       "default": 3.0,
       "tuned": 3.0,
-      "delta": 0.0
+      "delta": 0.0,
+      "support": 14403
     },
     {
       "id": "won_2nd_last",
       "label": "Won second last time",
       "group": "form",
       "default": 3.0,
-      "tuned": 2.0,
-      "delta": -1.0
+      "tuned": 3.0,
+      "delta": 0.0,
+      "support": 9306
     },
     {
       "id": "claimer",
       "label": "Claiming jockey",
       "group": "conditions",
       "default": 2.0,
-      "tuned": 2.0,
-      "delta": 0.0
+      "tuned": 2.5,
+      "delta": 0.5,
+      "support": 27863
     },
     {
       "id": "headgear_change",
       "label": "Headgear change",
       "group": "conditions",
       "default": 2.0,
-      "tuned": 3.5,
-      "delta": 1.5
+      "tuned": 2.0,
+      "delta": 0.0,
+      "support": 20374
     },
     {
       "id": "run_le_21",
       "label": "Ran ≤21 days ago",
       "group": "timing",
       "default": 2.0,
-      "tuned": 2.0,
-      "delta": 0.0
+      "tuned": 9.5,
+      "delta": 7.5,
+      "support": 37777
     },
     {
       "id": "top_weight",
       "label": "Top weight",
       "group": "conditions",
       "default": 2.0,
-      "tuned": 0.0,
-      "delta": -2.0
+      "tuned": 3.0,
+      "delta": 1.0,
+      "support": 15421
     },
     {
       "id": "weight_drop",
       "label": "Weight dropped",
       "group": "conditions",
       "default": 2.0,
-      "tuned": 3.5,
-      "delta": 1.5
+      "tuned": 2.0,
+      "delta": 0.0,
+      "support": 34905
     },
     {
       "id": "won_3rd_last",
       "label": "Won third last time",
       "group": "form",
       "default": 2.0,
-      "tuned": 4.0,
-      "delta": 2.0
+      "tuned": 2.0,
+      "delta": 0.0,
+      "support": 8382
     },
     {
       "id": "run_le_31",
       "label": "Ran ≤31 days ago",
       "group": "timing",
       "default": 1.0,
-      "tuned": 2.0,
-      "delta": 1.0
+      "tuned": 1.0,
+      "delta": 0.0,
+      "support": 51650
     }
   ]
 }

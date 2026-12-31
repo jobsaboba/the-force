@@ -193,7 +193,7 @@
     scored.forEach((x, i) => {
       x.rank = i + 1;
       x.is_favourite = x.market_rank === 1;
-      x.value_pick = i === 0 && x.market_rank != null && x.market_rank !== 1;
+      x.nonfav_box_pick = i === 0 && x.market_rank != null && x.market_rank !== 1;
     });
     return scored;
   }
@@ -225,10 +225,13 @@
       }
       z = Math.max(-30, Math.min(30, z));
       const p = 1 / (1 + Math.exp(-z));
+      const od = Number(r.odds_dec);
       r.model_prob = p;
       r.market_prob = probs[i];
       r.edge = p - probs[i];
       r.fair_odds = p > 0 ? 1 / p : null;
+      r.ev = od > 1 ? p * od - 1 : null;
+      r.is_value = r.ev != null && r.ev >= 0.05;
     });
     return runners;
   }
@@ -260,7 +263,7 @@
       const n = Math.max(110, Math.min(380, Math.round((w * h) / 5400)));
       stars = Array.from({ length: n }, () => {
         const z = 0.25 + Math.random() * 0.85;
-        const palette = Math.random() < 0.16 ? "#a7ffd0" : (Math.random() < 0.14 ? "#b9d4ff" : "#f4fbff");
+        const palette = Math.random() < 0.18 ? "#9fd4ff" : (Math.random() < 0.16 ? "#c7ddff" : "#f8fbff");
         return {
           x: Math.random() * w, y: Math.random() * h, z,
           r: 0.35 + Math.random() * 1.35 * z + (Math.random() < 0.06 ? 1.0 : 0),
@@ -321,9 +324,9 @@
         const tailY = meteor.y - meteor.vy * 0.20;
         const grad = ctx.createLinearGradient(tailX, tailY, meteor.x, meteor.y);
         const fade = Math.sin(Math.min(1, meteor.life / meteor.max) * Math.PI);
-        grad.addColorStop(0, "rgba(150,255,200,0)");
-        grad.addColorStop(0.7, `rgba(180,255,215,${0.55 * fade})`);
-        grad.addColorStop(1, `rgba(255,255,255,${0.95 * fade})`);
+        grad.addColorStop(0, "rgba(120,190,255,0)");
+        grad.addColorStop(0.7, `rgba(150,210,255,${0.58 * fade})`);
+        grad.addColorStop(1, `rgba(245,250,255,${0.98 * fade})`);
         ctx.globalAlpha = 1;
         ctx.strokeStyle = grad;
         ctx.lineWidth = 2.1; ctx.lineCap = "round";
@@ -440,15 +443,19 @@
     if (!t || !t.picks || !t.picks.settled) return "";
     const p = t.picks;
     const mp = t.model_picks || {};
+    const rf = t.roi_filter_picks || {};
     const v = t.value_picks || {};
     const f = t.market_favourites || {};
     const pnlCls = (x) => Number(x) >= 0 ? "up" : "dn";
     const parts = [`<span class="t-title">★ TRACKER · DEFAULT WEIGHTS</span>`];
+    if (rf.settled) {
+      parts.push(`<span class="pill model"><b>★ ROI filter</b> <b>${rf.wins}/${rf.settled}</b> · ${fmtPct(rf.win_pct)} · P/L <b class="${pnlCls(rf.pnl)}">${signed(rf.pnl)}u</b> · ROI <b class="${pnlCls(rf.roi_pct)}">${signed(rf.roi_pct, 1)}%</b></span>`);
+    }
     if (mp.settled) {
       parts.push(`<span class="pill model"><b>Probability pick</b> <b>${mp.wins}/${mp.settled}</b> · ${fmtPct(mp.win_pct)} · P/L <b class="${pnlCls(mp.pnl)}">${signed(mp.pnl)}u</b> · ROI <b class="${pnlCls(mp.roi_pct)}">${signed(mp.roi_pct, 1)}%</b></span>`);
     }
     parts.push(`<span class="pill">Box pick: <b>${p.wins}/${p.settled}</b> · ${fmtPct(p.win_pct)} · ROI <b class="${pnlCls(p.roi_pct)}">${signed(p.roi_pct, 1)}%</b></span>`);
-    if (v.settled) parts.push(`<span class="pill">Value (non-fav): <b>${v.wins}/${v.settled}</b> · ROI ${signed(v.roi_pct, 1)}%</span>`);
+    if (v.settled) parts.push(`<span class="pill">Non-fav box: <b>${v.wins}/${v.settled}</b> · ROI ${signed(v.roi_pct, 1)}%</span>`);
     if (f.settled) parts.push(`<span class="pill">Market fav: <b>${f.wins}/${f.settled}</b> · ${fmtPct(f.win_pct)}</span>`);
     parts.push(`<span class="pill">${t.days_with_results || 0}d · ${t.races} races</span>`);
     parts.push(`<button type="button" class="tracker-btn" data-modal="tracker">Tracker →</button><button type="button" class="tracker-btn" data-modal="backtest">Backtest lab →</button>`);
@@ -472,23 +479,11 @@
     const customBit = custom
       ? `<span class="chip" style="border-color:rgba(255,232,31,.45);color:#ffe98a"><b>Custom weights</b></span><button type="button" class="ghost-btn" data-preset="default">Reset weights</button>`
       : "";
-    const allCats = day.categories || [];
-    const presentGroups = GROUP_ORDER.filter((g) => allCats.some((c) => c.group === g));
-    if (state.groupFilter !== "all" && !presentGroups.includes(state.groupFilter)) state.groupFilter = "all";
-    const groupBar = `
-<div class="group-filter" aria-label="Filter category columns">
-  <span class="gf-label">Columns</span>
-  <button type="button" class="gf-chip ${state.groupFilter === "all" ? "on" : ""}" data-group-filter="all">All <b>${allCats.length}</b></button>
-  ${presentGroups.map((g) => {
-    const n = allCats.filter((c) => c.group === g).length;
-    return `<button type="button" class="gf-chip g-${g} ${state.groupFilter === g ? "on" : ""}" data-group-filter="${g}">${esc(GROUP_LABEL[g] || g)} <b>${n}</b></button>`;
-  }).join("")}
-</div>`;
     const head = `
 <div class="day-head">
   <div class="day-head-left">
     <h2 class="day-title">${esc(day.date_long || longDate(day.date))}</h2>
-    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · sorted top score to bottom · ${allCats.length} categories · tap any runner for full breakdown</p>
+    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · sorted top score to bottom · ${(day.categories || []).length} categories · tap a score box for all 29 stat boxes</p>
   </div>
   <div class="day-chips">
     ${jockeyChip}${trainerChip}${customBit}
@@ -501,32 +496,22 @@
 </div>`;
 
     if (!races.length) {
-      els.app.innerHTML = renderTracker() + head + groupBar + `<div class="empty">No all-weather handicaps found for this date.</div>`;
+      els.app.innerHTML = renderTracker() + head + `<div class="empty">No all-weather handicaps found for this date.</div>`;
       return;
     }
     const jump = `
 <div class="race-jump" aria-label="Jump to race">
   ${races.map((r, i) => `<button type="button" class="jump-chip" data-jump="race-${i}"><b>${esc(r.time)}</b>${esc(r.meeting)} <span style="opacity:.65">· ${r.field_size} ran</span></button>`).join("")}
 </div>`;
-    els.app.innerHTML = renderTracker() + head + groupBar + jump + races.map((r, i) => renderRace(r, i)).join("");
+    els.app.innerHTML = renderTracker() + head + jump + races.map((r, i) => renderRace(r, i)).join("");
   }
 
   function renderRace(race, raceIndex) {
-    const { allCats, runners, modelPick } = prepRace(race);
-    let cats = state.groupFilter === "all" ? allCats : allCats.filter((c) => c.group === state.groupFilter);
-    if (!cats.length) cats = allCats;
+    const { runners, modelPick } = prepRace(race);
     const top = runners[0];
     const fav = runners.find((x) => x.market_rank === 1) || null;
 
-    const catHeads = cats.map((c) => {
-      const title = `${c.label} — historical win rate ${fmtPct(c.win_pct)} (${c.hits}/${c.n}, ${sampleShort(c)} sample) — ${ptsRule(c)}`;
-      return `<th scope="col" class="cat-head g-${esc(c.group)}" data-cat="${esc(c.id)}" title="${esc(title)}">
-        <span class="cat-short">${esc(c.short)}</span>
-        <span class="cat-pct">${fmtPct(c.win_pct)}</span>
-        <span class="cat-pts">${esc(ptsLabel(c))}</span>
-      </th>`;
-    }).join("");
-
+    const rfi = race.roi_filter || null;
     const rows = runners.map((r, idx) => {
       const rank = idx + 1;
       const jockey = r.jockey ? `${esc(r.jockey)}${r.jockey_claim ? ` <span class="clm">(${r.jockey_claim}lb)</span>` : ""}` : "—";
@@ -540,7 +525,7 @@
       const sub2 = [
         jockey,
         r.market_rank ? `<span class="mkt">mkt #${r.market_rank}</span>` : "",
-        r.edge != null ? `<span class="${edgeClass}">edge ${signed(r.edge * 100, 1)}%</span>` : "",
+        r.ev != null ? `<span class="${edgeClass}">EV ${signed(r.ev * 100, 1)}%</span>` : "",
         r.lifetime_aw_wins ? `${r.lifetime_aw_wins} AW win${r.lifetime_aw_wins === 1 ? "" : "s"}` : "",
         r.draw ? `st ${r.draw}` : "",
       ].filter(Boolean).join(" · ");
@@ -549,36 +534,25 @@
         ? `Last run: ${lr.date} ${lr.course || ""} ${lr.distance || ""} — ${ordinal(lr.position) || lr.position || "?"}${lr.class ? ` (Cl${lr.class})` : ""}${lr.comment ? ` · ${lr.comment}` : ""}`
         : "";
       const tags = [
-        rank === 1 && r.value_pick ? `<span class="tag-value">VALUE</span>` : "",
+        rfi && r.is_favourite ? `<span class="tag-roi">ROI FILTER</span>` : "",
+        r.is_value ? `<span class="tag-value">VALUE</span>` : "",
         r.is_model_pick ? `<span class="tag-model">MODEL PICK</span>` : "",
         r.is_favourite ? `<span class="tag-fav">FAV</span>` : "",
         resultBadge(r),
       ].join("");
-      const cells = cats.map((c) => {
-        const pts = Number((r.boxes || {})[c.id] || 0);
-        if (!pts) return `<td class="box-cell"><span class="box-miss" aria-hidden="true">·</span></td>`;
-        const detail = (r.details || {})[c.id];
-        const title = `${c.label}: +${pts} pts · historical win% ${fmtPct(c.win_pct)} (${c.hits}/${c.n})${detail ? ` · ${detail}` : ""}`;
-        return `<td class="box-cell"><span class="box-hit g-${esc(c.group)} pts-${Math.min(25, pts)}" title="${esc(title)}" aria-label="${esc(c.short)} ${pts} points">${pts}</span></td>`;
-      }).join("");
-      return `<tr class="runner-row ${rank === 1 ? "top-runner" : ""} ${r.is_model_pick ? "model-pick-row" : ""}" data-race="${raceIndex}" data-runner="${idx}" ${rowTitle ? `title="${esc(rowTitle)}"` : ""}>
-        <th scope="row" class="sticky-horse">
-          <div class="runner-cell">
-            <span class="rank rank-${rank <= 3 ? rank : "n"}">${rank}</span>
-            <span class="cloth">#${esc(r.cloth || "?")}</span>
-            <span class="runner-main">
-              <span class="runner-name">${esc(r.horse)}${tags}</span>
-              <span class="runner-sub">${meta}</span>
-              <span class="runner-sub">${sub2}</span>
-            </span>
-          </div>
-        </th>
-        ${cells}
-        <td class="score-cell sticky-score">
+      return `<li class="runner-row ${rank === 1 ? "top-runner" : ""} ${r.is_model_pick ? "model-pick-row" : ""}" data-race="${raceIndex}" data-runner="${idx}" ${rowTitle ? `title="${esc(rowTitle)}"` : ""}>
+        <span class="rank rank-${rank <= 3 ? rank : "n"}">${rank}</span>
+        <span class="cloth">#${esc(r.cloth || "?")}</span>
+        <div class="runner-main">
+          <span class="runner-name">${esc(r.horse)}${tags}</span>
+          <span class="runner-sub">${meta}</span>
+          <span class="runner-sub">${sub2}</span>
+        </div>
+        <button type="button" class="score-btn ${rank === 1 ? "top" : ""}" data-open-runner="${idx}" aria-label="Open all 29 stat boxes for ${esc(r.horse)}" title="Tap for all 29 stat boxes">
           <span class="score-val">${r.score}</span>
-          <span class="score-unit">pts</span>
-        </td>
-      </tr>`;
+          <span class="score-unit">pts · 29 boxes</span>
+        </button>
+      </li>`;
     }).join("");
 
     const tags = [
@@ -587,27 +561,24 @@
       race.surface ? esc(String(race.surface).toLowerCase()) : "",
       race.going ? esc(race.going) : "",
     ].filter(Boolean).join(" · ");
-    const topPos = settledPos(top);
     const topResult = resultBadge(top);
     const favResult = fav ? resultBadge(fav) : "";
     const pickBits = [];
     if (top) {
-      pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(top.horse)}</b> · ${top.score} pts · ${esc(top.odds || "")}${top.market_rank ? ` · market #${top.market_rank}` : ""}${top.value_pick ? ` <span class="tag-value">VALUE</span>` : ""}${topResult ? ` ${topResult}` : ""}</span>`);
-      if (top.model_prob != null) {
-        const cls = top.edge >= 0 ? "value" : "fav";
-        pickBits.push(`<span class="pick-chip ${cls}">Probability ${fmtPct(top.model_prob * 100)} vs market ${fmtPct(top.market_prob * 100)} · edge ${signed(top.edge * 100, 1)}%</span>`);
-      }
+      pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(top.horse)}</b> · ${top.score} pts · ${esc(top.odds || "")}${top.market_rank ? ` · market #${top.market_rank}` : ""}${topResult ? ` ${topResult}` : ""}</span>`);
     }
     if (modelPick) {
       const mpResult = resultBadge(modelPick);
-      pickBits.push(`<span class="pick-chip model">◆ Probability pick: <b>${esc(modelPick.horse)}</b> · ${fmtPct(modelPick.model_prob * 100)} win · fair ${modelPick.fair_odds ? modelPick.fair_odds.toFixed(1) : "—"} · ${esc(modelPick.odds || "")} · edge ${signed(modelPick.edge * 100, 1)}%${mpResult ? ` ${mpResult}` : ""}</span>`);
+      const evTag = modelPick.is_value ? `<span class="tag-value">VALUE</span>` : `<span class="tag-novalue">NO VALUE</span>`;
+      pickBits.push(`<span class="pick-chip model ${modelPick.is_value ? "value" : ""}">◆ Probability pick: <b>${esc(modelPick.horse)}</b> · ${fmtPct(modelPick.model_prob * 100)} win · fair ${modelPick.fair_odds ? modelPick.fair_odds.toFixed(1) : "—"} · ${esc(modelPick.odds || "")} · EV ${signed((modelPick.ev || 0) * 100, 1)}% ${evTag}${mpResult ? ` ${mpResult}` : ""}</span>`);
     }
     if (fav) {
-      pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")} · ${fav.score} pts${favResult ? ` ${favResult}` : ""}</span>`);
+      pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")}${favResult ? ` ${favResult}` : ""}</span>`);
     }
-    const filteredNote = state.groupFilter !== "all"
-      ? `<span><b>Columns:</b> ${esc(GROUP_LABEL[state.groupFilter] || state.groupFilter)} only — Score still sums all ${allCats.length} categories.</span>`
-      : `<span><b>How to read:</b> number in a box = points; <b>Score</b> = sum of boxes. Ties broken by shorter odds.</span>`;
+    if (rfi) {
+      const rfResult = fav ? resultBadge(fav) : "";
+      pickBits.push(`<span class="pick-chip roi">★ ROI filter qualifier: <b>Fav ${esc(rfi.horse)}</b> @ ${esc(rfi.odds)} · overround ${Number(rfi.overround).toFixed(2)} · ${rfi.field_size} ran${rfResult ? ` ${rfResult}` : ""}</span>`);
+    }
     const tj = race.top_jockey || (state.day && state.day.top_jockey);
     const tt = race.top_trainer || (state.day && state.day.top_trainer);
     return `
@@ -622,23 +593,14 @@
       <span class="chip"><b>${race.field_size}</b> runner${race.field_size === 1 ? "" : "s"}</span>
       ${tj ? `<span class="chip jockey" title="Top jockey this month by win%"><span>★</span><b>${esc(tj.jockey)}</b><span>${fmtPct(tj.win_pct)}</span></span>` : ""}
       ${tt ? `<span class="chip trainer" title="Top trainer this month by win%"><span>◆</span><b>${esc(tt.top_trainer)}</b><span>${fmtPct(tt.win_pct)}</span></span>` : ""}
-      <span class="scroll-hint">swipe boxes →</span>
     </div>
   </div>
-  <div class="matrix-wrap" tabindex="0" aria-label="Runner box scores, scroll horizontally for all categories">
-    <table class="box-matrix">
-      <thead>
-        <tr>
-          <th class="sticky-horse" scope="col">Runner · score order</th>
-          ${catHeads}
-          <th class="sticky-score" scope="col">Score</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
+  <div class="runner-list-wrap">
+    <div class="runner-list-head"><span>Runner · score order</span><span>Tap a score box for all 29 stat boxes →</span></div>
+    <ul class="runner-list">${rows}</ul>
   </div>
   <div class="race-foot">
-    ${filteredNote}
+    <span><b>How to read:</b> runner Score = sum of the 29 category boxes. Tap the score box to open every stat box, points and reasons.</span>
     <span>Header % = historical AW handicap winner rate for that factor.</span>
   </div>
 </section>`;
@@ -684,7 +646,11 @@ ${tabs}
 </ul>
 <p>For graded categories, the header win% is the share of past winners who scored in that category at all: any prior AW win for <b>Lifetime AW wins</b>, top-5 market for <b>Market</b>, card 1–5 for <b>Card #</b>, and at least one win in the last five starts for <b>Form 5</b> (box points still vary by the runner's count/rank/finishes).</p>
 <h3>Probability pick &amp; edge</h3>
-<p>With default weights, a logistic model trained on historical runners converts each runner's box score, score gap/rank and market probability into a <b>win probability</b>, <b>fair odds</b> and <b>edge vs the market</b>. The runner with the highest model probability is tagged <b>MODEL PICK</b> in each race; the highest-scoring box runner remains the <b>Box pick</b>. The tracker shows both records separately. The probability layer uses default weights only.</p>
+<p>With default weights, a logistic model trained on historical runners converts each runner's box score, score gap/rank and market probability into a <b>win probability</b>, <b>fair odds</b>, <b>EV at current odds</b> and <b>edge vs the market</b>. The runner with the highest model probability is tagged <b>MODEL PICK</b> in each race; the highest-scoring box runner remains the <b>Box pick</b>. A runner gets the <b>VALUE</b> tag only when model probability × current odds gives EV ≥ 5% — otherwise it is marked <b>NO VALUE</b> and you should not feel forced to bet. The tracker shows the records separately. The probability layer uses default weights only.</p>
+<h3>ROI filter</h3>
+<p>The full 10-year study found one selective rule that beat SP across train, validation and test: <b>back the market favourite only when its decimal odds are 4.0–7.99, the race overround (sum of 1/odds) is under 1.20, and there are 7–12 runners.</b> When a race qualifies it gets the <b>★ ROI filter qualifier</b> chip and the favourite row gets the <b>ROI FILTER</b> tag. It is selective — most races do not qualify.</p>
+<h3>Tap a score box</h3>
+<p>The main screen lists runners with their total score only. Tap any <b>score box</b> to open all 29 stat boxes for that runner, with points, historical win%, reasons, last run, racecard remark, Probability/EV panel and runner details.</p>
 <h3>Definitions used</h3>
 <ul>
   <li><b>Dropped in grade:</b> today's class is a lower grade than the last run (e.g. Cl4 → Cl5).</li>
@@ -747,10 +713,12 @@ ${tabs}
     if (!d) { closeModal(); return; }
     const { runner: r, race, allCats } = d;
     const catById = new Map(allCats.map((c) => [c.id, c]));
-    const boxes = Object.entries(r.boxes || {}).map(([id, pts]) => ({
-      c: catById.get(id), pts: Number(pts),
-    })).filter((x) => x.c && x.pts > 0).sort((a, b) => b.pts - a.pts || (a.c.label < b.c.label ? -1 : 1));
-    const maxPts = boxes.length ? boxes[0].pts : 1;
+    const statBoxes = allCats.map((c) => ({
+      c, pts: Number((r.boxes || {})[c.id] || 0), detail: (r.details || {})[c.id] || "",
+    }));
+    const boxes = statBoxes.filter((x) => x.pts > 0)
+      .sort((a, b) => b.pts - a.pts || (a.c.label < b.c.label ? -1 : 1));
+    const hitCount = boxes.length;
     const reasons = boxes.slice(0, 4).map((x) => `${x.c.short} +${x.pts}`).join(" · ") || "No boxes";
     const metaItems = [
       ["Jockey", r.jockey ? `${r.jockey}${r.jockey_claim ? ` (${r.jockey_claim}lb claim)` : ""}` : "—"],
@@ -763,14 +731,18 @@ ${tabs}
       ["Lifetime AW wins", r.lifetime_aw_wins != null ? r.lifetime_aw_wins : "—"],
       ["Market rank", r.market_rank ? `#${r.market_rank}` : "—"],
       ["Headgear", (r.headgear || []).join(", ") || "none"],
+      ["Timeform stars", r.timeform_stars ? `${"★".repeat(Math.min(5, r.timeform_stars))} (${r.timeform_stars})` : "—"],
     ];
     const lr = r.last_run;
+    const ev = r.ev;
     const edgeHtml = r.model_prob != null ? `
 <div class="rd-edge ${r.edge >= 0 ? "pos" : "neg"}">
   <div><span>Model win probability</span><b>${fmtPct(r.model_prob * 100)}</b></div>
-  <div><span>Fair odds</span><b>${r.fair_odds ? r.fair_odds.toFixed(1) : "—"}</b></div>
+  <div><span>Fair odds</span><b>${r.fair_odds ? r.fair_odds.toFixed(2) : "—"}</b></div>
   <div><span>Market probability</span><b>${fmtPct(r.market_prob * 100)}</b></div>
   <div><span>Edge vs market</span><b>${signed(r.edge * 100, 1)}%</b></div>
+  <div><span>EV at ${esc(r.odds || "odds")}</span><b style="color:${ev >= 0.05 ? "#bfdbfe" : (ev >= 0 ? "#ffffff" : "#ff9a9a")}">${ev != null ? signed(ev * 100, 1) + "%" : "—"}</b></div>
+  <div><span>Value call (EV ≥ 5%)</span><b style="color:${r.is_value ? "#bfdbfe" : "#ff9a9a"}">${r.is_value ? "VALUE" : "NO VALUE"}</b></div>
 </div>` : `<div class="note-box">Probability edge is shown when using the default weights (the logistic model was trained on default box scores + market).</div>`;
     els.modalBody.innerHTML = `
 <button type="button" class="preset-btn rd-back" data-modal-tab="rules">← Back</button>
@@ -785,19 +757,18 @@ ${tabs}
 <div class="rd-chips">
   <span class="pill">${esc(r.odds || "—")}${r.market_rank ? ` · market #${r.market_rank}` : ""}</span>
   <span class="pill">${esc(reasons)}</span>
-  ${r.value_pick ? `<span class="tag-value" style="font-size:10px;padding:3px 7px">BOX VALUE PICK</span>` : ""}
+  ${r.is_value ? `<span class="tag-value" style="font-size:10px;padding:3px 7px">VALUE (EV ≥ 5%)</span>` : ""}
   ${r.is_favourite ? `<span class="tag-fav" style="font-size:10px;padding:3px 7px">MARKET FAVOURITE</span>` : ""}
 </div>
 ${edgeHtml}
-<h3>Why this score</h3>
-<div class="rd-box-list">
-  ${boxes.map((x) => `
-  <div class="rd-box-row">
-    <div class="rd-box-label"><b>${esc(x.c.short)}</b> <span>${esc(x.c.label)}</span></div>
-    <div class="rd-bar"><i class="g-${esc(x.c.group)}" style="width:${Math.max(6, Math.round(100 * x.pts / maxPts))}%"></i></div>
-    <div class="rd-box-pts">+${x.pts}<small>${fmtPct(x.c.win_pct)}</small></div>
-    <div class="rd-box-detail">${esc((r.details || {})[x.c.id] || x.c.description || "")}</div>
-  </div>`).join("") || `<p>No categories qualified.</p>`}
+<h3>All ${allCats.length} stat boxes <span class="rd-stat-note">${hitCount} awarded · score ${r.score}</span></h3>
+<div class="stat-grid">
+  ${statBoxes.map((x) => `
+  <div class="stat-box g-${esc(x.c.group)} ${x.pts > 0 ? "hit" : "miss"}" title="${esc(x.c.label)} — ${fmtPct(x.c.win_pct)} winner rate${x.detail ? ` — ${esc(x.detail)}` : ""}">
+    <div class="stat-top"><span class="stat-short">${esc(x.c.short)}</span><span class="stat-pct">${fmtPct(x.c.win_pct)}</span></div>
+    <div class="stat-mid"><b class="stat-pts">${x.pts > 0 ? `+${x.pts}` : "0"}</b><span class="stat-label">${esc(x.c.label)}</span></div>
+    ${x.pts > 0 ? `<div class="stat-detail">${esc(x.detail || x.c.description || "")}</div>` : ""}
+  </div>`).join("")}
 </div>
 <h3>Runner details</h3>
 <div class="rd-meta">
@@ -823,10 +794,12 @@ ${r.commentary ? `<h3>Racecard / Timeform remark</h3><div class="rd-last"><p sty
   <div class="bt-label">${esc(label)}</div>
   <div class="bt-big">${fmtPct(s.win_pct || 0)} <span>win</span></div>
   <div class="bt-line"><b>${s.wins || 0}/${s.settled || 0}</b> winners · places ${fmtPct(s.place_pct || 0)}</div>
-  <div class="bt-line">ROI <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct || 0, 1)}%</b> · P/L ${signed(s.pnl || 0)}u</div>
+  <div class="bt-line">ROI at SP <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct || 0, 1)}%</b> · P/L ${signed(s.pnl || 0)}u</div>
+  ${s.fair_roi_pct != null ? `<div class="bt-line">Fair-odds ROI <b class="${Number(s.fair_roi_pct) >= 0 ? "up" : "dn"}">${signed(s.fair_roi_pct || 0, 1)}%</b></div>` : ""}
 </div>`;
     const mp = t.model_picks || {};
     const p = t.picks || {};
+    const rf = t.roi_filter_picks || {};
     const v = t.value_picks || {};
     const f = t.market_favourites || {};
     const active = (mp.settled ? mp : p);
@@ -885,11 +858,13 @@ ${r.commentary ? `<h3>Racecard / Timeform remark</h3><div class="rd-last"><p sty
 ${tabs}
 <p>Default-weight selections across <b>${t.days_with_results || 0}</b> settled day${t.days_with_results === 1 ? "" : "s"} (<b>${t.races}</b> races). The <b>probability pick</b> is the runner with the highest logistic win probability from the default box scores + market model; the <b>box pick</b> is the top box score. Flat 1u win stakes at recorded odds.</p>
 <div class="bt-grid">
-  ${mp.settled ? card("Probability pick", mp, "tuned") : ""}
+  ${rf.settled ? card("ROI filter", rf, "tuned") : ""}
+  ${mp.settled ? card("Probability pick", mp) : ""}
   ${card("Box pick", p)}
-  ${card("Value box pick (non-fav)", v)}
+  ${card("Non-fav box pick", v)}
   ${card("Market favourite", f, "fav")}
 </div>
+${rf.settled ? `<p class="bt-meta"><b>ROI filter rule:</b> back the market favourite only when decimal odds are 4.0–7.99, race overround < 1.20 and 7–12 runners. ${rf.wins}/${rf.settled} winners so far in loaded days.</p>` : ""}
 ${chart}
 <h3>${esc(activeLabel)} performance by odds band</h3>
 <div class="legend-scroll"><table class="legend-table">
@@ -955,13 +930,15 @@ ${tabs}
   <div class="bt-label">${esc(label)}</div>
   <div class="bt-big">${fmtPct(s.win_pct)} <span>win</span></div>
   <div class="bt-line"><b>${s.wins}/${s.settled}</b> winners · places ${fmtPct(s.place_pct)}</div>
-  <div class="bt-line">ROI <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct, 1)}%</b> · P/L ${signed(s.pnl)}u</div>
+  <div class="bt-line">ROI at SP <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct, 1)}%</b> · P/L ${signed(s.pnl)}u</div>
+  ${s.fair_roi_pct != null ? `<div class="bt-line">Fair-odds ROI <b class="${Number(s.fair_roi_pct) >= 0 ? "up" : "dn"}">${signed(s.fair_roi_pct, 1)}%</b></div>` : ""}
 </div>`;
     const sample = b.sample || {};
     const tuned = b.tuned || {};
     const def = b.default || {};
     const fav = b.market_favourite || {};
     const pp = b.probability_pick || {};
+    const roiF = b.roi_filter || {};
     const mdl = b.model || {};
     const tunedBtn = b.tuned_weights ? `<button type="button" class="preset-btn" data-preset="tuned">Apply tuned weights</button>` : "";
     const weightsRows = (b.weights_table || []).map((w) => `<tr>
@@ -973,17 +950,20 @@ ${tabs}
 ${tabs}
 <p>${esc(b.note || "Historical backtest on detailed races.")}</p>
 <div class="bt-grid">
-  ${pp.settled ? card("Probability model pick", pp, "tuned") : ""}
+  ${roiF.test && roiF.test.settled ? card("★ ROI filter (test split)", roiF.test, "tuned") : ""}
+  ${pp.settled ? card("Probability model pick", pp) : ""}
   ${card("Default box weights", def)}
   ${card("Tuned box weights", tuned)}
   ${card("Market favourite baseline", fav, "fav")}
 </div>
+${roiF.test && roiF.test.settled ? `<p class="bt-meta"><b>ROI filter rule:</b> ${esc(roiF.rule || "")} Test: <b>${roiF.test.wins}/${roiF.test.settled}</b> · win ${fmtPct(roiF.test.win_pct)} · ROI <b class="${Number(roiF.test.roi_pct) >= 0 ? "up" : "dn"}">${signed(roiF.test.roi_pct, 1)}%</b> · train ${signed((roiF.train || {}).roi_pct || 0, 1)}% (${(roiF.train || {}).settled || 0} bets) · validation ${signed((roiF.val || {}).roi_pct || 0, 1)}% (${(roiF.val || {}).settled || 0} bets).</p>` : ""}
+${roiF.by_year && roiF.by_year.length ? `<p class="bt-meta"><b>ROI filter by year:</b> ${roiF.by_year.map((x) => `${x.year}: ${signed(x.roi_pct, 1)}% (${x.settled})`).join(" · ")}</p>` : ""}
 <p class="bt-meta"><b>Sample:</b> ${sample.races || 0} races · ${sample.runners || 0} runners · ${esc(sample.date_min || "")} → ${esc(sample.date_max || "")}${sample.coverage_note ? ` · ${esc(sample.coverage_note)}` : ""}</p>
 ${mdl.test_logloss != null ? `<p class="bt-meta"><b>Win-probability model:</b> logistic model on default score + market features. Out-of-sample log loss <b>${mdl.test_logloss}</b> vs market <b>${mdl.market_logloss}</b> · Brier <b>${mdl.test_brier}</b> vs market <b>${mdl.market_brier}</b>. Live edge is shown on runner breakdowns when default weights are active.</p>` : ""}
 <div class="preset-row">${tunedBtn}<button type="button" class="preset-btn" data-preset="default">Reset to default</button></div>
 ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
 <div class="legend-scroll"><table class="legend-table"><thead><tr><th>Category</th><th>Group</th><th>Default</th><th>Tuned</th><th>Δ</th></tr></thead><tbody>${weightsRows}</tbody></table></div>` : ""}
-<div class="note-box"><b>Caveat:</b> the backtest is descriptive and uses the detailed history sample where runner history coverage is available. It is not a promise of future profit. Market favourite baseline = backing the shortest-priced runner in every sampled race.</div>`;
+<div class="note-box"><b>Reality check:</b> the full 10-year archive shows bookmaker SP has ~22% average overround, so every automatic strategy loses at SP. Fair-odds ROI removes that margin (exchange-style odds); the probability pick is roughly breakeven there, while favourites show a small positive bias. Do not force a bet: the app now tags <b>VALUE</b> only when model probability × current odds gives EV ≥ 5%. Market favourite baseline = backing the shortest-priced runner in every sampled race. Not a promise of future profit.</div>`;
   }
 
   /* ---------------- events ---------------- */
@@ -1021,7 +1001,7 @@ ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
       }
       const preset = e.target.closest("[data-preset]");
       if (preset) { applyPreset(preset.dataset.preset); return; }
-      const row = e.target.closest("tr[data-runner]");
+      const row = e.target.closest("[data-runner]");
       if (row) {
         openRunnerDetail(Number(row.dataset.race), Number(row.dataset.runner));
         return;
