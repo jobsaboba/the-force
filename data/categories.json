@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T20:49:25",
+  "generated": "2026-12-31T21:11:50",
   "eval_start": "2016-12-31",
   "eval_end": "2026-12-31",
   "method": "Win % = share of historical AW handicap winners who had the category going into the race. Simple proven/seasonal categories use the 10-year UK AW handicap winners archive; runner-level categories use the detailed 2021-2026 sample with cached result pages and full run history.",
@@ -74,7 +74,41 @@
       "extra": {
         "n": 19125,
         "hits": 10095,
+        "tier": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "avg_prior_aw_wins": 1.19
+      }
+    },
+    {
+      "id": "market_rank",
+      "short": "MKT",
+      "label": "Betting market rank",
+      "group": "market",
+      "kind": "tier",
+      "points": "5→1",
+      "stat_source": "detailed",
+      "flag_col": "market_hit",
+      "hits": 2681,
+      "n": 3188,
+      "win_pct": 84.1,
+      "description": "Top 5 in the betting market by odds: 1st/favourite=5pts, 2nd=4, 3rd=3, 4th=2, 5th=1; 6th+ =0.",
+      "extra": {
+        "n": 3188,
+        "hits": 2681,
+        "tier": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "favourite_winners": 982,
+        "favourite_pct": 30.8
       }
     },
     {
@@ -147,6 +181,78 @@
       "extra": {
         "n": 2512,
         "hits": 550
+      }
+    },
+    {
+      "id": "mark_drop",
+      "short": "MARK DROP",
+      "label": "Handicap mark dropped",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "mark_drop",
+      "hits": 442,
+      "n": 2482,
+      "win_pct": 17.8,
+      "description": "Official rating is at least 2lb lower than the last run.",
+      "extra": {
+        "n": 2482,
+        "hits": 442
+      }
+    },
+    {
+      "id": "weight_drop",
+      "short": "WT DROP",
+      "label": "Weight dropped",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 2,
+      "stat_source": "detailed",
+      "flag_col": "weight_drop",
+      "hits": 355,
+      "n": 1215,
+      "win_pct": 29.2,
+      "description": "Declared weight is at least 2lb less than the last run (where previous weight is known).",
+      "extra": {
+        "n": 1215,
+        "hits": 355
+      }
+    },
+    {
+      "id": "headgear_change",
+      "short": "GEAR CHG",
+      "label": "Headgear change",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 2,
+      "stat_source": "detailed",
+      "flag_col": "headgear_change",
+      "hits": 146,
+      "n": 1215,
+      "win_pct": 12.0,
+      "description": "Headgear has been changed (added, removed or swapped) since the last run.",
+      "extra": {
+        "n": 1215,
+        "hits": 146
+      }
+    },
+    {
+      "id": "draw_bias",
+      "short": "DRAW",
+      "label": "Strong draw band",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "draw_bias",
+      "hits": 689,
+      "n": 3188,
+      "win_pct": 21.6,
+      "description": "Drawn in a historically strong low/high draw band for this course and distance.",
+      "extra": {
+        "n": 3188,
+        "hits": 689
       }
     },
     {
@@ -353,16 +459,23 @@
       "label": "Recent form (last 5 runs)",
       "group": "form",
       "kind": "tier",
-      "points": "0-25",
+      "points": "5→1×5",
       "stat_source": "detailed",
       "flag_col": "recent_form_hit",
       "hits": 1269,
       "n": 2527,
       "win_pct": 50.2,
-      "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed).",
+      "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed). Header rate = won at least once in last 5.",
       "extra": {
         "n": 2527,
         "hits": 1269,
+        "tier": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
         "avg_form_pts": 9.7
       }
     },
@@ -385,12 +498,48 @@
       }
     },
     {
+      "id": "jockey_course_form",
+      "short": "JOC CRS",
+      "label": "Jockey course strike-rate",
+      "group": "jockey",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "jockey_course_form",
+      "hits": 1029,
+      "n": 2973,
+      "win_pct": 34.6,
+      "description": "Jockey's win% at today's course is 15%+ (min 10 rides at the course).",
+      "extra": {
+        "n": 2973,
+        "hits": 1029
+      }
+    },
+    {
+      "id": "top_trainer_month",
+      "short": "TOP TRN",
+      "label": "Top trainer this month",
+      "group": "trainer",
+      "kind": "fixed",
+      "points": 4,
+      "stat_source": "detailed",
+      "flag_col": "top_trainer_month",
+      "hits": 93,
+      "n": 2491,
+      "win_pct": 3.7,
+      "description": "Trainer is #1 by win% this month (min 10 runs).",
+      "extra": {
+        "n": 2491,
+        "hits": 93
+      }
+    },
+    {
       "id": "card_number",
       "short": "CARD #",
       "label": "Low card number",
       "group": "other",
       "kind": "tier",
-      "points": "1-5",
+      "points": "5→1",
       "stat_source": "detailed",
       "flag_col": "card_hit",
       "hits": 2017,
@@ -400,6 +549,13 @@
       "extra": {
         "n": 3188,
         "hits": 2017,
+        "tier": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
         "card_winners": {
           "1": 468,
           "2": 442,
@@ -421,7 +577,7 @@
     }
   ],
   "meta": {
-    "built_at": "2026-12-31T20:49:25",
+    "built_at": "2026-12-31T21:11:50",
     "eval_start": "2016-12-31",
     "eval_end": "2026-12-31",
     "awdb_races": "21757",
@@ -431,6 +587,11 @@
     "raw_entries": "31875",
     "min_jockey_rides": "20",
     "fresh_days": "60",
-    "distance_drop_min_f": "0.25"
+    "distance_drop_min_f": "0.25",
+    "min_trainer_runs": "15",
+    "min_course_rides": "10",
+    "course_form_pct": "15.0",
+    "mark_drop_min": "2",
+    "weight_drop_min": "2"
   }
 }

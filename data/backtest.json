@@ -1,0 +1,283 @@
+{
+  "app": "the-force",
+  "generated": "2026-12-31T21:12:00",
+  "note": "Chronological 70/30 train/test backtest over detailed UK AW handicap races with at least 5 runners covered by racing-db run history; only covered runners are scored. Fixed category weights were tuned on the train split; default/tuned/favourite results shown are out-of-sample test-split results using SP (sp_fw). Tier weights (AW wins, market, card, form 5) are kept at defaults unless overridden in the app.",
+  "sample": {
+    "races": 1062,
+    "runners": 7891,
+    "train_races": 743,
+    "test_races": 319,
+    "date_min": "2022-11-15",
+    "date_max": "2026-12-04",
+    "coverage_note": "runners limited to those with racing-db run history; at least 5 covered runners per race",
+    "skipped_coverage": 1948
+  },
+  "default": {
+    "settled": 319,
+    "wins": 74,
+    "places": 162,
+    "win_pct": 23.2,
+    "place_pct": 50.78,
+    "returned": 280.32,
+    "pnl": -38.68,
+    "roi_pct": -12.12
+  },
+  "tuned": {
+    "settled": 319,
+    "wins": 78,
+    "places": 160,
+    "win_pct": 24.45,
+    "place_pct": 50.16,
+    "returned": 300.38,
+    "pnl": -18.62,
+    "roi_pct": -5.84
+  },
+  "market_favourite": {
+    "settled": 319,
+    "wins": 120,
+    "places": 204,
+    "win_pct": 37.62,
+    "place_pct": 63.95,
+    "pnl": 19.69,
+    "roi_pct": 6.17
+  },
+  "default_train": {
+    "settled": 743,
+    "wins": 156,
+    "places": 360,
+    "win_pct": 21.0,
+    "place_pct": 48.45,
+    "returned": 603.64,
+    "pnl": -139.36,
+    "roi_pct": -18.76
+  },
+  "tuned_train": {
+    "settled": 743,
+    "wins": 193,
+    "places": 384,
+    "win_pct": 25.98,
+    "place_pct": 51.68,
+    "returned": 867.17,
+    "pnl": 124.17,
+    "roi_pct": 16.71
+  },
+  "tuned_weights": {
+    "fixed": {
+      "top_weight": 0.0,
+      "mark_drop": 2.0,
+      "weight_drop": 3.5,
+      "headgear_change": 3.5,
+      "draw_bias": 4.5,
+      "time_of_year": 4.0,
+      "run_le_31": 2.0,
+      "won_2nd_last": 2.0,
+      "won_3rd_last": 4.0,
+      "top_jockey_month": 3.5,
+      "jockey_course_form": 9.5,
+      "top_trainer_month": 5.0
+    },
+    "tier": {}
+  },
+  "weights_table": [
+    {
+      "id": "cd_winner",
+      "label": "Previous C&D winner",
+      "group": "proven",
+      "default": 5.0,
+      "tuned": 5.0,
+      "delta": 0.0
+    },
+    {
+      "id": "won_lto",
+      "label": "Won last time",
+      "group": "form",
+      "default": 5.0,
+      "tuned": 5.0,
+      "delta": 0.0
+    },
+    {
+      "id": "troubled_lto",
+      "label": "Hampered / not clear run / short of room",
+      "group": "form",
+      "default": 4.0,
+      "tuned": 4.0,
+      "delta": 0.0
+    },
+    {
+      "id": "run_le_7",
+      "label": "Ran ≤7 days ago (fit)",
+      "group": "timing",
+      "default": 4.0,
+      "tuned": 4.0,
+      "delta": 0.0
+    },
+    {
+      "id": "top_jockey_month",
+      "label": "Top jockey this month",
+      "group": "jockey",
+      "default": 4.0,
+      "tuned": 3.5,
+      "delta": -0.5
+    },
+    {
+      "id": "top_trainer_month",
+      "label": "Top trainer this month",
+      "group": "trainer",
+      "default": 4.0,
+      "tuned": 5.0,
+      "delta": 1.0
+    },
+    {
+      "id": "within_14d",
+      "label": "Won within 14 days either side of today",
+      "group": "timing",
+      "default": 4.0,
+      "tuned": 4.0,
+      "delta": 0.0
+    },
+    {
+      "id": "course_winner",
+      "label": "Course winner",
+      "group": "proven",
+      "default": 3.0,
+      "tuned": 3.0,
+      "delta": 0.0
+    },
+    {
+      "id": "distance_winner",
+      "label": "Distance winner",
+      "group": "proven",
+      "default": 3.0,
+      "tuned": 3.0,
+      "delta": 0.0
+    },
+    {
+      "id": "dropped_distance",
+      "label": "Dropped in distance",
+      "group": "conditions",
+      "default": 3.0,
+      "tuned": 3.0,
+      "delta": 0.0
+    },
+    {
+      "id": "dropped_grade",
+      "label": "Dropped in grade",
+      "group": "conditions",
+      "default": 3.0,
+      "tuned": 3.0,
+      "delta": 0.0
+    },
+    {
+      "id": "mark_drop",
+      "label": "Handicap mark dropped",
+      "group": "conditions",
+      "default": 3.0,
+      "tuned": 2.0,
+      "delta": -1.0
+    },
+    {
+      "id": "jockey_course_form",
+      "label": "Jockey course strike-rate",
+      "group": "jockey",
+      "default": 3.0,
+      "tuned": 9.5,
+      "delta": 6.5
+    },
+    {
+      "id": "run_le_14",
+      "label": "Ran ≤14 days ago",
+      "group": "timing",
+      "default": 3.0,
+      "tuned": 3.0,
+      "delta": 0.0
+    },
+    {
+      "id": "draw_bias",
+      "label": "Strong draw band",
+      "group": "conditions",
+      "default": 3.0,
+      "tuned": 4.5,
+      "delta": 1.5
+    },
+    {
+      "id": "time_of_year",
+      "label": "Wins this time of year",
+      "group": "timing",
+      "default": 3.0,
+      "tuned": 4.0,
+      "delta": 1.0
+    },
+    {
+      "id": "won_fresh",
+      "label": "Won fresh",
+      "group": "timing",
+      "default": 3.0,
+      "tuned": 3.0,
+      "delta": 0.0
+    },
+    {
+      "id": "won_2nd_last",
+      "label": "Won second last time",
+      "group": "form",
+      "default": 3.0,
+      "tuned": 2.0,
+      "delta": -1.0
+    },
+    {
+      "id": "claimer",
+      "label": "Claiming jockey",
+      "group": "conditions",
+      "default": 2.0,
+      "tuned": 2.0,
+      "delta": 0.0
+    },
+    {
+      "id": "headgear_change",
+      "label": "Headgear change",
+      "group": "conditions",
+      "default": 2.0,
+      "tuned": 3.5,
+      "delta": 1.5
+    },
+    {
+      "id": "run_le_21",
+      "label": "Ran ≤21 days ago",
+      "group": "timing",
+      "default": 2.0,
+      "tuned": 2.0,
+      "delta": 0.0
+    },
+    {
+      "id": "top_weight",
+      "label": "Top weight",
+      "group": "conditions",
+      "default": 2.0,
+      "tuned": 0.0,
+      "delta": -2.0
+    },
+    {
+      "id": "weight_drop",
+      "label": "Weight dropped",
+      "group": "conditions",
+      "default": 2.0,
+      "tuned": 3.5,
+      "delta": 1.5
+    },
+    {
+      "id": "won_3rd_last",
+      "label": "Won third last time",
+      "group": "form",
+      "default": 2.0,
+      "tuned": 4.0,
+      "delta": 2.0
+    },
+    {
+      "id": "run_le_31",
+      "label": "Ran ≤31 days ago",
+      "group": "timing",
+      "default": 1.0,
+      "tuned": 2.0,
+      "delta": 1.0
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "app": "the-force",
+  "generated": "2026-12-31T21:12:00+00:00",
+  "model": "default weights",
+  "days": 15,
+  "days_with_results": 15,
+  "races": 156,
+  "picks": {
+    "settled": 156,
+    "wins": 35,
+    "places": 88,
+    "win_pct": 22.4,
+    "place_pct": 56.4,
+    "staked": 156,
+    "returned": 139.34,
+    "pnl": -16.66,
+    "roi_pct": -10.7,
+    "by_day": [
+      {
+        "date": "2026-12-14",
+        "settled": 14,
+        "wins": 4,
+        "staked": 14.0,
+        "returned": 33.25,
+        "pnl": 19.25
+      },
+      {
+        "date": "2026-12-15",
+        "settled": 7,
+        "wins": 1,
+        "staked": 7.0,
+        "returned": 2.38,
+        "pnl": -4.62
+      },
+      {
+        "date": "2026-12-16",
+        "settled": 20,
+        "wins": 4,
+        "staked": 20.0,
+        "returned": 16.38,
+        "pnl": -3.62
+      },
+      {
+        "date": "2026-12-17",
+        "settled": 12,
+        "wins": 4,
+        "staked": 12.0,
+        "returned": 18.66,
+        "pnl": 6.66
+      },
+      {
+        "date": "2026-12-18",
+        "settled": 20,
+        "wins": 2,
+        "staked": 20.0,
+        "returned": 9.5,
+        "pnl": -10.5
+      },
+      {
+        "date": "2026-12-19",
+        "settled": 15,
+        "wins": 3,
+        "staked": 15.0,
+        "returned": 8.66,
+        "pnl": -6.34
+      },
+      {
+        "date": "2026-12-20",
+        "settled": 7,
+        "wins": 1,
+        "staked": 7.0,
+        "returned": 2.38,
+        "pnl": -4.62
+      },
+      {
+        "date": "2026-12-21",
+        "settled": 7,
+        "wins": 2,
+        "staked": 7.0,
+        "returned": 8.73,
+        "pnl": 1.73
+      },
+      {
+        "date": "2026-12-22",
+        "settled": 8,
+        "wins": 0,
+        "staked": 8.0,
+        "returned": 0.0,
+        "pnl": -8.0
+      },
+      {
+        "date": "2026-12-26",
+        "settled": 12,
+        "wins": 5,
+        "staked": 12.0,
+        "returned": 15.88,
+        "pnl": 3.88
+      },
+      {
+        "date": "2026-12-27",
+        "settled": 6,
+        "wins": 1,
+        "staked": 6.0,
+        "returned": 3.25,
+        "pnl": -2.75
+      },
+      {
+        "date": "2026-12-28",
+        "settled": 7,
+        "wins": 1,
+        "staked": 7.0,
+        "returned": 1.91,
+        "pnl": -5.09
+      },
+      {
+        "date": "2026-12-29",
+        "settled": 7,
+        "wins": 1,
+        "staked": 7.0,
+        "returned": 1.36,
+        "pnl": -5.64
+      },
+      {
+        "date": "2026-12-30",
+        "settled": 8,
+        "wins": 3,
+        "staked": 8.0,
+        "returned": 10.83,
+        "pnl": 2.83
+      },
+      {
+        "date": "2026-12-31",
+        "settled": 6,
+        "wins": 3,
+        "staked": 6.0,
+        "returned": 6.18,
+        "pnl": 0.18
+      }
+    ]
+  },
+  "value_picks": {
+    "settled": 106,
+    "wins": 16,
+    "places": 50,
+    "win_pct": 15.1,
+    "place_pct": 47.2,
+    "staked": 106,
+    "returned": 98.25,
+    "pnl": -7.75,
+    "roi_pct": -7.3,
+    "by_day": [
+      {
+        "date": "2026-12-14",
+        "settled": 10,
+        "wins": 3,
+        "staked": 10.0,
+        "returned": 31.25,
+        "pnl": 21.25
+      },
+      {
+        "date": "2026-12-15",
+        "settled": 3,
+        "wins": 0,
+        "staked": 3.0,
+        "returned": 0.0,
+        "pnl": -3.0
+      },
+      {
+        "date": "2026-12-16",
+        "settled": 14,
+        "wins": 2,
+        "staked": 14.0,
+        "returned": 12.0,
+        "pnl": -2.0
+      },
+      {
+        "date": "2026-12-17",
+        "settled": 6,
+        "wins": 2,
+        "staked": 6.0,
+        "returned": 14.25,
+        "pnl": 8.25
+      },
+      {
+        "date": "2026-12-18",
+        "settled": 17,
+        "wins": 2,
+        "staked": 17.0,
+        "returned": 9.5,
+        "pnl": -7.5
+      },
+      {
+        "date": "2026-12-19",
+        "settled": 10,
+        "wins": 0,
+        "staked": 10.0,
+        "returned": 0.0,
+        "pnl": -10.0
+      },
+      {
+        "date": "2026-12-20",
+        "settled": 6,
+        "wins": 0,
+        "staked": 6.0,
+        "returned": 0.0,
+        "pnl": -6.0
+      },
+      {
+        "date": "2026-12-21",
+        "settled": 4,
+        "wins": 1,
+        "staked": 4.0,
+        "returned": 7.0,
+        "pnl": 3.0
+      },
+      {
+        "date": "2026-12-22",
+        "settled": 5,
+        "wins": 0,
+        "staked": 5.0,
+        "returned": 0.0,
+        "pnl": -5.0
+      },
+      {
+        "date": "2026-12-26",
+        "settled": 9,
+        "wins": 2,
+        "staked": 9.0,
+        "returned": 8.75,
+        "pnl": -0.25
+      },
+      {
+        "date": "2026-12-27",
+        "settled": 3,
+        "wins": 1,
+        "staked": 3.0,
+        "returned": 3.25,
+        "pnl": 0.25
+      },
+      {
+        "date": "2026-12-28",
+        "settled": 6,
+        "wins": 0,
+        "staked": 6.0,
+        "returned": 0.0,
+        "pnl": -6.0
+      },
+      {
+        "date": "2026-12-29",
+        "settled": 3,
+        "wins": 0,
+        "staked": 3.0,
+        "returned": 0.0,
+        "pnl": -3.0
+      },
+      {
+        "date": "2026-12-30",
+        "settled": 6,
+        "wins": 2,
+        "staked": 6.0,
+        "returned": 9.0,
+        "pnl": 3.0
+      },
+      {
+        "date": "2026-12-31",
+        "settled": 4,
+        "wins": 1,
+        "staked": 4.0,
+        "returned": 3.25,
+        "pnl": -0.75
+      }
+    ]
+  },
+  "market_favourites": {
+    "settled": 156,
+    "wins": 53,
+    "places": 105,
+    "win_pct": 34.0,
+    "place_pct": 67.3,
+    "staked": 156,
+    "returned": 139.21,
+    "pnl": -16.79,
+    "roi_pct": -10.8,
+    "by_day": [
+      {
+        "date": "2026-12-14",
+        "settled": 14,
+        "wins": 5,
+        "staked": 14.0,
+        "returned": 12.62,
+        "pnl": -1.38
+      },
+      {
+        "date": "2026-12-15",
+        "settled": 7,
+        "wins": 1,
+        "staked": 7.0,
+        "returned": 2.38,
+        "pnl": -4.62
+      },
+      {
+        "date": "2026-12-16",
+        "settled": 20,
+        "wins": 8,
+        "staked": 20.0,
+        "returned": 20.5,
+        "pnl": 0.5
+      },
+      {
+        "date": "2026-12-17",
+        "settled": 12,
+        "wins": 5,
+        "staked": 12.0,
+        "returned": 11.82,
+        "pnl": -0.18
+      },
+      {
+        "date": "2026-12-18",
+        "settled": 20,
+        "wins": 3,
+        "staked": 20.0,
+        "returned": 10.75,
+        "pnl": -9.25
+      },
+      {
+        "date": "2026-12-19",
+        "settled": 15,
+        "wins": 7,
+        "staked": 15.0,
+        "returned": 22.24,
+        "pnl": 7.24
+      },
+      {
+        "date": "2026-12-20",
+        "settled": 7,
+        "wins": 4,
+        "staked": 7.0,
+        "returned": 8.72,
+        "pnl": 1.72
+      },
+      {
+        "date": "2026-12-21",
+        "settled": 7,
+        "wins": 2,
+        "staked": 7.0,
+        "returned": 3.93,
+        "pnl": -3.07
+      },
+      {
+        "date": "2026-12-22",
+        "settled": 8,
+        "wins": 3,
+        "staked": 8.0,
+        "returned": 10.62,
+        "pnl": 2.62
+      },
+      {
+        "date": "2026-12-26",
+        "settled": 12,
+        "wins": 4,
+        "staked": 12.0,
+        "returned": 9.38,
+        "pnl": -2.62
+      },
+      {
+        "date": "2026-12-27",
+        "settled": 6,
+        "wins": 1,
+        "staked": 6.0,
+        "returned": 2.62,
+        "pnl": -3.38
+      },
+      {
+        "date": "2026-12-28",
+        "settled": 7,
+        "wins": 3,
+        "staked": 7.0,
+        "returned": 7.91,
+        "pnl": 0.91
+      },
+      {
+        "date": "2026-12-29",
+        "settled": 7,
+        "wins": 2,
+        "staked": 7.0,
+        "returned": 5.7,
+        "pnl": -1.3
+      },
+      {
+        "date": "2026-12-30",
+        "settled": 8,
+        "wins": 2,
+        "staked": 8.0,
+        "returned": 3.83,
+        "pnl": -4.17
+      },
+      {
+        "date": "2026-12-31",
+        "settled": 6,
+        "wins": 3,
+        "staked": 6.0,
+        "returned": 6.19,
+        "pnl": 0.19
+      }
+    ]
+  }
+}

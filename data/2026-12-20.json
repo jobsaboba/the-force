@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2026-12-20",
  "date_long": "Sunday 20 December 2026",
- "generated_at": "2026-12-31T20:49:40+00:00",
+ "generated_at": "2026-12-31T21:07:25+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -13,6 +13,16 @@
   "month": "2026-12",
   "fallback": false,
   "qualifiers": 31
+ },
+ "top_trainer": {
+  "month": "2026-12",
+  "top_trainer": "R A Teal",
+  "trainer_key": "rateal",
+  "runs": 15,
+  "wins": 4,
+  "win_pct": 26.7,
+  "min_runs": 15,
+  "fallback": false
  },
  "categories": [
   {
@@ -84,9 +94,57 @@
    "extra": {
     "n": 19125,
     "hits": 10095,
+    "tier": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
     "avg_prior_aw_wins": 1.19
    },
+   "tier": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
    "group": "proven"
+  },
+  {
+   "id": "market_rank",
+   "short": "MKT",
+   "label": "Betting market rank",
+   "kind": "tier",
+   "points": "5→1",
+   "stat_source": "detailed",
+   "flag_col": "market_hit",
+   "hits": 2681,
+   "n": 3188,
+   "win_pct": 84.1,
+   "description": "Top 5 in the betting market by odds: 1st/favourite=5pts, 2nd=4, 3rd=3, 4th=2, 5th=1; 6th+ =0.",
+   "extra": {
+    "n": 3188,
+    "hits": 2681,
+    "tier": [
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "favourite_winners": 982,
+    "favourite_pct": 30.8
+   },
+   "tier": [
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "group": "market"
   },
   {
    "id": "claimer",
@@ -157,6 +215,78 @@
    "extra": {
     "n": 2512,
     "hits": 550
+   },
+   "group": "conditions"
+  },
+  {
+   "id": "mark_drop",
+   "short": "MARK DROP",
+   "label": "Handicap mark dropped",
+   "kind": "fixed",
+   "points": 3,
+   "stat_source": "detailed",
+   "flag_col": "mark_drop",
+   "hits": 442,
+   "n": 2482,
+   "win_pct": 17.8,
+   "description": "Official rating is at least 2lb lower than the last run.",
+   "extra": {
+    "n": 2482,
+    "hits": 442
+   },
+   "group": "conditions"
+  },
+  {
+   "id": "weight_drop",
+   "short": "WT DROP",
+   "label": "Weight dropped",
+   "kind": "fixed",
+   "points": 2,
+   "stat_source": "detailed",
+   "flag_col": "weight_drop",
+   "hits": 355,
+   "n": 1215,
+   "win_pct": 29.2,
+   "description": "Declared weight is at least 2lb less than the last run (where previous weight is known).",
+   "extra": {
+    "n": 1215,
+    "hits": 355
+   },
+   "group": "conditions"
+  },
+  {
+   "id": "headgear_change",
+   "short": "GEAR CHG",
+   "label": "Headgear change",
+   "kind": "fixed",
+   "points": 2,
+   "stat_source": "detailed",
+   "flag_col": "headgear_change",
+   "hits": 146,
+   "n": 1215,
+   "win_pct": 12.0,
+   "description": "Headgear has been changed (added, removed or swapped) since the last run.",
+   "extra": {
+    "n": 1215,
+    "hits": 146
+   },
+   "group": "conditions"
+  },
+  {
+   "id": "draw_bias",
+   "short": "DRAW",
+   "label": "Strong draw band",
+   "kind": "fixed",
+   "points": 3,
+   "stat_source": "detailed",
+   "flag_col": "draw_bias",
+   "hits": 689,
+   "n": 3188,
+   "win_pct": 21.6,
+   "description": "Drawn in a historically strong low/high draw band for this course and distance.",
+   "extra": {
+    "n": 3188,
+    "hits": 689
    },
    "group": "conditions"
   },
@@ -363,18 +493,32 @@
    "short": "FORM 5",
    "label": "Recent form (last 5 runs)",
    "kind": "tier",
-   "points": "0-25",
+   "points": "5→1×5",
    "stat_source": "detailed",
    "flag_col": "recent_form_hit",
    "hits": 1269,
    "n": 2527,
    "win_pct": 50.2,
-   "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed).",
+   "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed). Header rate = won at least once in last 5.",
    "extra": {
     "n": 2527,
     "hits": 1269,
+    "tier": [
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
     "avg_form_pts": 9.7
    },
+   "tier": [
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
    "group": "form"
   },
   {
@@ -396,11 +540,47 @@
    "group": "jockey"
   },
   {
+   "id": "jockey_course_form",
+   "short": "JOC CRS",
+   "label": "Jockey course strike-rate",
+   "kind": "fixed",
+   "points": 3,
+   "stat_source": "detailed",
+   "flag_col": "jockey_course_form",
+   "hits": 1029,
+   "n": 2973,
+   "win_pct": 34.6,
+   "description": "Jockey's win% at today's course is 15%+ (min 10 rides at the course).",
+   "extra": {
+    "n": 2973,
+    "hits": 1029
+   },
+   "group": "jockey"
+  },
+  {
+   "id": "top_trainer_month",
+   "short": "TOP TRN",
+   "label": "Top trainer this month",
+   "kind": "fixed",
+   "points": 4,
+   "stat_source": "detailed",
+   "flag_col": "top_trainer_month",
+   "hits": 93,
+   "n": 2491,
+   "win_pct": 3.7,
+   "description": "Trainer is #1 by win% this month (min 10 runs).",
+   "extra": {
+    "n": 2491,
+    "hits": 93
+   },
+   "group": "trainer"
+  },
+  {
    "id": "card_number",
    "short": "CARD #",
    "label": "Low card number",
    "kind": "tier",
-   "points": "1-5",
+   "points": "5→1",
    "stat_source": "detailed",
    "flag_col": "card_hit",
    "hits": 2017,
@@ -410,6 +590,13 @@
    "extra": {
     "n": 3188,
     "hits": 2017,
+    "tier": [
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
     "card_winners": {
      "1": 468,
      "2": 442,
@@ -428,6 +615,13 @@
      "16": 1
     }
    },
+   "tier": [
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
    "group": "other"
   }
  ],
@@ -452,65 +646,37 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "Sir Rodneyredblood",
+    "cloth": 2,
+    "odds": "11/2",
+    "odds_dec": 6.5,
+    "score": 43,
+    "market_rank": 3,
+    "value_pick": true,
+    "today_pos": 3,
+    "today_result": "3rd"
+   },
+   "market_fav": {
+    "horse": "Shaws Phoenix",
+    "cloth": 5,
+    "odds": "1/1",
+    "odds_dec": 2.0,
+    "score": 22,
+    "today_pos": 1,
+    "today_result": "1st"
+   },
    "runners": [
-    {
-     "horse": "Porfin",
-     "cloth": 6,
-     "draw": 8,
-     "jockey": "Grace McEntee",
-     "jockey_claim": 0,
-     "trainer": "P S McEntee",
-     "weight": "9-2",
-     "weight_lbs": 128,
-     "official_rating": 45,
-     "odds": "28/1",
-     "odds_dec": 29.0,
-     "age": 8,
-     "form": "545577",
-     "days": 12,
-     "lifetime_aw_wins": 8,
-     "headgear": [
-      "Cheek pieces"
-     ],
-     "last_run": {
-      "date": "2026-11-26",
-      "course": "Chelmsford City",
-      "distance": "",
-      "position": 7,
-      "class": "6",
-      "comment": "Chased leaders, lost place over 1f out"
-     },
-     "boxes": {
-      "cd_winner": 5,
-      "distance_winner": 3,
-      "course_winner": 3,
-      "lifetime_aw_wins": 5,
-      "time_of_year": 3,
-      "within_14d": 4,
-      "run_le_14": 3,
-      "run_le_21": 2,
-      "run_le_31": 1,
-      "recent_form_5": 5,
-      "troubled_lto": 4
-     },
-     "details": {
-      "cd_winner": "3 C&D win(s)",
-      "distance_winner": "1 distance win(s)",
-      "course_winner": "1 course win(s)",
-      "lifetime_aw_wins": "8 AW win(s)",
-      "time_of_year": "3 prior December AW hcp win(s)",
-      "within_14d": "won 2022-12-22 (near today's date)",
-      "run_le_14": "12d",
-      "run_le_21": "12d",
-      "run_le_31": "12d",
-      "recent_form_5": "75545",
-      "troubled_lto": "hampered"
-     },
-     "score": 38,
-     "today_result": "8th",
-     "today_pos": 8,
-     "rank": 1
-    },
     {
      "horse": "Sir Rodneyredblood",
      "cloth": 2,
@@ -527,8 +693,12 @@
      "form": "820993",
      "days": 13,
      "lifetime_aw_wins": 16,
+     "market_rank": 3,
      "headgear": [
       "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
      ],
      "last_run": {
       "date": "2026-11-26",
@@ -543,87 +713,144 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 5,
+      "market_rank": 3,
       "time_of_year": 3,
       "within_14d": 4,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
       "recent_form_5": 4,
+      "jockey_course_form": 3,
       "card_number": 4
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 16,
+      "market_rank": 3,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "jockey_course_form": 1,
+      "card_number": 2
      },
      "details": {
       "cd_winner": "3 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "16 AW win(s)",
+      "market_rank": "3rd favourite",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2023-12-21 (near today's date)",
       "run_le_14": "13d",
       "run_le_21": "13d",
       "run_le_31": "13d",
       "recent_form_5": "991028",
+      "jockey_course_form": "22.4% at Lingfield (19/85)",
       "card_number": "card #2"
      },
-     "score": 37,
+     "score": 43,
      "today_result": "3rd",
      "today_pos": 3,
-     "rank": 2
+     "rank": 1,
+     "is_favourite": false,
+     "value_pick": true
     },
     {
-     "horse": "Nordic Glory",
-     "cloth": 1,
-     "draw": 3,
-     "jockey": "William Carson",
+     "horse": "Porfin",
+     "cloth": 6,
+     "draw": 8,
+     "jockey": "Grace McEntee",
      "jockey_claim": 0,
-     "trainer": "M J Attwater",
-     "weight": "9-9",
-     "weight_lbs": 135,
-     "official_rating": 52,
-     "odds": "11/1",
-     "odds_dec": 12.0,
-     "age": 7,
-     "form": "455004",
-     "days": 13,
+     "trainer": "P S McEntee",
+     "weight": "9-2",
+     "weight_lbs": 128,
+     "official_rating": 45,
+     "odds": "28/1",
+     "odds_dec": 29.0,
+     "age": 8,
+     "form": "545577",
+     "days": 12,
      "lifetime_aw_wins": 8,
-     "headgear": [],
+     "market_rank": 7,
+     "headgear": [
+      "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
+     ],
      "last_run": {
-      "date": "2026-11-20",
-      "course": "Wolverhampton",
+      "date": "2026-11-26",
+      "course": "Chelmsford City",
       "distance": "",
-      "position": 10,
+      "position": 7,
       "class": "6",
-      "comment": "Chased leaders, pushed along 2f out, soon beaten"
+      "comment": "Chased leaders, lost place over 1f out"
      },
      "boxes": {
       "cd_winner": 5,
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 5,
-      "top_weight": 2,
-      "won_fresh": 3,
+      "draw_bias": 3,
+      "time_of_year": 3,
+      "within_14d": 4,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
-      "recent_form_5": 4,
-      "card_number": 5
+      "recent_form_5": 5,
+      "troubled_lto": 4
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 8,
+      "draw_bias": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       5,
+       5,
+       4,
+       5
+      ],
+      "troubled_lto": 1
      },
      "details": {
-      "cd_winner": "2 C&D win(s)",
+      "cd_winner": "3 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "8 AW win(s)",
-      "top_weight": "9-9",
-      "won_fresh": "won after 93d break (2026-05-13)",
-      "run_le_14": "13d",
-      "run_le_21": "13d",
-      "run_le_31": "13d",
-      "recent_form_5": "1010554",
-      "card_number": "card #1"
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
+      "time_of_year": "3 prior December AW hcp win(s)",
+      "within_14d": "won 2022-12-22 (near today's date)",
+      "run_le_14": "12d",
+      "run_le_21": "12d",
+      "run_le_31": "12d",
+      "recent_form_5": "75545",
+      "troubled_lto": "hampered"
      },
-     "score": 36,
-     "today_result": "4th",
-     "today_pos": 4,
-     "rank": 3
+     "score": 41,
+     "today_result": "8th",
+     "today_pos": 8,
+     "rank": 2,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Twilight Madness",
@@ -641,7 +868,9 @@
      "form": "066778",
      "days": 13,
      "lifetime_aw_wins": 8,
+     "market_rank": 2,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-20",
       "course": "Wolverhampton",
@@ -655,10 +884,26 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 5,
+      "market_rank": 4,
+      "draw_bias": 3,
       "time_of_year": 3,
       "within_14d": 4,
       "run_le_14": 3,
       "run_le_21": 2,
+      "run_le_31": 1,
+      "card_number": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 8,
+      "market_rank": 2,
+      "draw_bias": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
       "run_le_31": 1,
       "card_number": 3
      },
@@ -667,6 +912,8 @@
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "8 AW win(s)",
+      "market_rank": "2nd favourite",
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
       "time_of_year": "5 prior December AW hcp win(s)",
       "within_14d": "won 2025-12-08 (near today's date)",
       "run_le_14": "13d",
@@ -674,10 +921,94 @@
       "run_le_31": "13d",
       "card_number": "card #3"
      },
-     "score": 32,
+     "score": 39,
      "today_result": "2nd",
      "today_pos": 2,
-     "rank": 4
+     "rank": 3,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Nordic Glory",
+     "cloth": 1,
+     "draw": 3,
+     "jockey": "William Carson",
+     "jockey_claim": 0,
+     "trainer": "M J Attwater",
+     "weight": "9-9",
+     "weight_lbs": 135,
+     "official_rating": 52,
+     "odds": "11/1",
+     "odds_dec": 12.0,
+     "age": 7,
+     "form": "455004",
+     "days": 13,
+     "lifetime_aw_wins": 8,
+     "market_rank": 4,
+     "headgear": [],
+     "headgear_codes": [],
+     "last_run": {
+      "date": "2026-11-20",
+      "course": "Wolverhampton",
+      "distance": "",
+      "position": 10,
+      "class": "6",
+      "comment": "Chased leaders, pushed along 2f out, soon beaten"
+     },
+     "boxes": {
+      "cd_winner": 5,
+      "distance_winner": 3,
+      "course_winner": 3,
+      "lifetime_aw_wins": 5,
+      "market_rank": 2,
+      "top_weight": 2,
+      "won_fresh": 3,
+      "run_le_14": 3,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "recent_form_5": 4,
+      "card_number": 5
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 8,
+      "market_rank": 4,
+      "top_weight": 1,
+      "won_fresh": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       0,
+       5,
+       5,
+       4
+      ],
+      "card_number": 1
+     },
+     "details": {
+      "cd_winner": "2 C&D win(s)",
+      "distance_winner": "1 distance win(s)",
+      "course_winner": "1 course win(s)",
+      "lifetime_aw_wins": "8 AW win(s)",
+      "market_rank": "4th favourite",
+      "top_weight": "9-9",
+      "won_fresh": "won after 93d break (2026-05-13)",
+      "run_le_14": "13d",
+      "run_le_21": "13d",
+      "run_le_31": "13d",
+      "recent_form_5": "1010554",
+      "card_number": "card #1"
+     },
+     "score": 38,
+     "today_result": "4th",
+     "today_pos": 4,
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Apple's Angel",
@@ -695,7 +1026,9 @@
      "form": "846526",
      "days": 6,
      "lifetime_aw_wins": 3,
+     "market_rank": 6,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-14",
       "course": "Lingfield",
@@ -709,27 +1042,43 @@
       "course_winner": 3,
       "lifetime_aw_wins": 3,
       "claimer": 2,
+      "draw_bias": 3,
       "run_le_7": 4,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
       "card_number": 2
      },
+     "units": {
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 3,
+      "claimer": 1,
+      "draw_bias": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "card_number": 4
+     },
      "details": {
       "distance_winner": "2 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "3 AW win(s)",
       "claimer": "5lb claim",
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
       "run_le_7": "6d",
       "run_le_14": "6d",
       "run_le_21": "6d",
       "run_le_31": "6d",
       "card_number": "card #4"
      },
-     "score": 23,
+     "score": 26,
      "today_result": "7th",
      "today_pos": 7,
-     "rank": 5
+     "rank": 5,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Shaws Phoenix",
@@ -747,7 +1096,9 @@
      "form": "8-90733",
      "days": 18,
      "lifetime_aw_wins": 0,
+     "market_rank": 1,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-02",
       "course": "Southwell",
@@ -757,25 +1108,43 @@
       "comment": "Went to post early, front mid-division on outer, closed over 4f out and soon led, pushed along 2f out, stayed on, headed over 110yds out, one pace"
      },
      "boxes": {
+      "market_rank": 5,
       "dropped_distance": 3,
       "run_le_21": 2,
       "run_le_31": 1,
       "recent_form_5": 3,
       "top_jockey_month": 4,
+      "jockey_course_form": 3,
       "card_number": 1
      },
+     "units": {
+      "market_rank": 1,
+      "dropped_distance": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       3
+      ],
+      "top_jockey_month": 1,
+      "jockey_course_form": 1,
+      "card_number": 5
+     },
      "details": {
+      "market_rank": "favourite",
       "dropped_distance": "-1.06f",
       "run_le_21": "18d",
       "run_le_31": "18d",
       "recent_form_5": "3",
       "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)",
       "card_number": "card #5"
      },
-     "score": 14,
+     "score": 22,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 6
+     "rank": 6,
+     "is_favourite": true,
+     "value_pick": false
     },
     {
      "horse": "Bishop's Glory",
@@ -793,8 +1162,12 @@
      "form": "770579",
      "days": 55,
      "lifetime_aw_wins": 2,
+     "market_rank": 8,
      "headgear": [
       "Visor"
+     ],
+     "headgear_codes": [
+      "v"
      ],
      "last_run": {
       "date": "2026-10-26",
@@ -807,17 +1180,27 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 2,
-      "claimer": 2
+      "claimer": 2,
+      "draw_bias": 3
+     },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 2,
+      "claimer": 1,
+      "draw_bias": 1
      },
      "details": {
       "distance_winner": "1 distance win(s)",
       "lifetime_aw_wins": "2 AW win(s)",
-      "claimer": "5lb claim"
+      "claimer": "5lb claim",
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average"
      },
-     "score": 7,
+     "score": 10,
      "today_result": "5th",
      "today_pos": 5,
-     "rank": 7
+     "rank": 7,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "De Songbird",
@@ -835,7 +1218,9 @@
      "form": "077007",
      "days": 96,
      "lifetime_aw_wins": 0,
+     "market_rank": 5,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-09-15",
       "course": "Punchestown",
@@ -845,15 +1230,26 @@
       "comment": "Tracked leader, 2nd halfway, led narrowly 3f out, headed and under pressure approaching straight, lost place over 1f out, no extra inside final furlong"
      },
      "boxes": {
-      "dropped_distance": 3
+      "market_rank": 1,
+      "dropped_distance": 3,
+      "mark_drop": 3
+     },
+     "units": {
+      "market_rank": 5,
+      "dropped_distance": 1,
+      "mark_drop": 1
      },
      "details": {
-      "dropped_distance": "-3.14f"
+      "market_rank": "5th favourite",
+      "dropped_distance": "-3.14f",
+      "mark_drop": "OR 47 → 45 (-2lb)"
      },
-     "score": 3,
+     "score": 7,
      "today_result": "6th",
      "today_pos": 6,
-     "rank": 8
+     "rank": 8,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   },
@@ -877,6 +1273,36 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "Coolagh Magic",
+    "cloth": 4,
+    "odds": "5/1",
+    "odds_dec": 6.0,
+    "score": 53,
+    "market_rank": 3,
+    "value_pick": true,
+    "today_pos": 4,
+    "today_result": "4th"
+   },
+   "market_fav": {
+    "horse": "Dr Ali",
+    "cloth": 5,
+    "odds": "5/4",
+    "odds_dec": 2.25,
+    "score": 20,
+    "today_pos": 1,
+    "today_result": "1st"
+   },
    "runners": [
     {
      "horse": "Coolagh Magic",
@@ -894,7 +1320,9 @@
      "form": "416467",
      "days": 6,
      "lifetime_aw_wins": 9,
+     "market_rank": 3,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-26",
       "course": "Chelmsford City",
@@ -908,6 +1336,8 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 5,
+      "market_rank": 3,
+      "draw_bias": 3,
       "won_fresh": 3,
       "time_of_year": 3,
       "within_14d": 4,
@@ -918,11 +1348,36 @@
       "recent_form_5": 9,
       "card_number": 2
      },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 9,
+      "market_rank": 3,
+      "draw_bias": 1,
+      "won_fresh": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       4,
+       0,
+       1,
+       4
+      ],
+      "card_number": 4
+     },
      "details": {
       "cd_winner": "2 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "9 AW win(s)",
+      "market_rank": "3rd favourite",
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
       "won_fresh": "won after 316d break (2021-09-01)",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2022-12-27 (near today's date)",
@@ -933,10 +1388,12 @@
       "recent_form_5": "64614",
       "card_number": "card #4"
      },
-     "score": 47,
+     "score": 53,
      "today_result": "4th",
      "today_pos": 4,
-     "rank": 1
+     "rank": 1,
+     "is_favourite": false,
+     "value_pick": true
     },
     {
      "horse": "Fancy Dancer",
@@ -954,8 +1411,12 @@
      "form": "293252",
      "days": 8,
      "lifetime_aw_wins": 1,
+     "market_rank": 5,
      "headgear": [
       "Blinkers"
+     ],
+     "headgear_codes": [
+      "b"
      ],
      "last_run": {
       "date": "2026-11-23",
@@ -968,27 +1429,125 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 1,
+      "market_rank": 1,
       "top_weight": 2,
+      "draw_bias": 3,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
       "recent_form_5": 12,
+      "jockey_course_form": 3,
       "card_number": 5
+     },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 1,
+      "market_rank": 5,
+      "top_weight": 1,
+      "draw_bias": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       5,
+       2,
+       3,
+       0,
+       2
+      ],
+      "jockey_course_form": 1,
+      "card_number": 1
      },
      "details": {
       "distance_winner": "2 distance win(s)",
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "5th favourite",
       "top_weight": "9-9",
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
       "run_le_14": "8d",
       "run_le_21": "8d",
       "run_le_31": "8d",
       "recent_form_5": "52392",
+      "jockey_course_form": "18.3% at Lingfield (43/235)",
       "card_number": "card #1"
      },
-     "score": 29,
+     "score": 36,
      "today_result": "8th",
      "today_pos": 8,
-     "rank": 2
+     "rank": 2,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Em Jay Kay",
+     "cloth": 3,
+     "draw": 3,
+     "jockey": "Grace McEntee",
+     "jockey_claim": 0,
+     "trainer": "P S McEntee",
+     "weight": "9-6",
+     "weight_lbs": 132,
+     "official_rating": 49,
+     "odds": "15/2",
+     "odds_dec": 8.5,
+     "age": 7,
+     "form": "804430",
+     "days": 62,
+     "lifetime_aw_wins": 4,
+     "market_rank": 4,
+     "headgear": [
+      "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
+     ],
+     "last_run": {
+      "date": "2026-10-19",
+      "course": "Wolverhampton",
+      "distance": "",
+      "position": 11,
+      "class": "6",
+      "comment": "Wore hood to post, midfield, shaken up over 2f out, weakened over 1f out"
+     },
+     "boxes": {
+      "cd_winner": 5,
+      "distance_winner": 3,
+      "course_winner": 3,
+      "lifetime_aw_wins": 4,
+      "market_rank": 2,
+      "recent_form_5": 7,
+      "card_number": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 4,
+      "market_rank": 4,
+      "recent_form_5": [
+       0,
+       3,
+       4,
+       4,
+       0
+      ],
+      "card_number": 3
+     },
+     "details": {
+      "cd_winner": "1 C&D win(s)",
+      "distance_winner": "1 distance win(s)",
+      "course_winner": "1 course win(s)",
+      "lifetime_aw_wins": "4 AW win(s)",
+      "market_rank": "4th favourite",
+      "recent_form_5": "1134410",
+      "card_number": "card #3"
+     },
+     "score": 27,
+     "today_result": "3rd",
+     "today_pos": 3,
+     "rank": 3,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Conquest Of Power",
@@ -1006,8 +1565,12 @@
      "form": "384467",
      "days": 15,
      "lifetime_aw_wins": 5,
+     "market_rank": 6,
      "headgear": [
       "Visor"
+     ],
+     "headgear_codes": [
+      "v"
      ],
      "last_run": {
       "date": "2026-07-13",
@@ -1027,6 +1590,22 @@
       "run_le_31": 1,
       "recent_form_5": 7
      },
+     "units": {
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 5,
+      "claimer": 1,
+      "dropped_distance": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       4,
+       4,
+       0,
+       3
+      ]
+     },
      "details": {
       "distance_winner": "1 distance win(s)",
       "course_winner": "2 course win(s)",
@@ -1040,7 +1619,9 @@
      "score": 26,
      "today_result": "5th",
      "today_pos": 5,
-     "rank": 3
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Manhattan Chute",
@@ -1058,7 +1639,9 @@
      "form": "091290",
      "days": 72,
      "lifetime_aw_wins": 1,
+     "market_rank": 7,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-10-09",
       "course": "Kempton",
@@ -1076,6 +1659,21 @@
       "recent_form_5": 9,
       "card_number": 4
      },
+     "units": {
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "dropped_grade": 1,
+      "dropped_distance": 1,
+      "recent_form_5": [
+       0,
+       0,
+       2,
+       1,
+       0
+      ],
+      "card_number": 2
+     },
      "details": {
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
@@ -1088,55 +1686,9 @@
      "score": 26,
      "today_result": "9th",
      "today_pos": 9,
-     "rank": 4
-    },
-    {
-     "horse": "Em Jay Kay",
-     "cloth": 3,
-     "draw": 3,
-     "jockey": "Grace McEntee",
-     "jockey_claim": 0,
-     "trainer": "P S McEntee",
-     "weight": "9-6",
-     "weight_lbs": 132,
-     "official_rating": 49,
-     "odds": "15/2",
-     "odds_dec": 8.5,
-     "age": 7,
-     "form": "804430",
-     "days": 62,
-     "lifetime_aw_wins": 4,
-     "headgear": [
-      "Cheek pieces"
-     ],
-     "last_run": {
-      "date": "2026-10-19",
-      "course": "Wolverhampton",
-      "distance": "",
-      "position": 11,
-      "class": "6",
-      "comment": "Wore hood to post, midfield, shaken up over 2f out, weakened over 1f out"
-     },
-     "boxes": {
-      "cd_winner": 5,
-      "distance_winner": 3,
-      "course_winner": 3,
-      "lifetime_aw_wins": 4,
-      "recent_form_5": 7,
-      "card_number": 3
-     },
-     "details": {
-      "cd_winner": "1 C&D win(s)",
-      "distance_winner": "1 distance win(s)",
-      "course_winner": "1 course win(s)",
-      "lifetime_aw_wins": "4 AW win(s)",
-      "recent_form_5": "1134410",
-      "card_number": "card #3"
-     },
-     "score": 25,
-     "today_result": "3rd",
-     "today_pos": 3,
-     "rank": 5
+     "rank": 5,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Dr Ali",
@@ -1154,8 +1706,12 @@
      "form": "657258",
      "days": 57,
      "lifetime_aw_wins": 2,
+     "market_rank": 1,
      "headgear": [
       "Visor"
+     ],
+     "headgear_codes": [
+      "v"
      ],
      "last_run": {
       "date": "2026-10-24",
@@ -1168,19 +1724,39 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 2,
+      "market_rank": 5,
       "recent_form_5": 6,
+      "jockey_course_form": 3,
       "card_number": 1
+     },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 2,
+      "market_rank": 1,
+      "recent_form_5": [
+       0,
+       5,
+       2,
+       0,
+       5
+      ],
+      "jockey_course_form": 1,
+      "card_number": 5
      },
      "details": {
       "distance_winner": "2 distance win(s)",
       "lifetime_aw_wins": "2 AW win(s)",
+      "market_rank": "favourite",
       "recent_form_5": "85275",
+      "jockey_course_form": "22.4% at Lingfield (19/85)",
       "card_number": "card #5"
      },
-     "score": 12,
+     "score": 20,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 6
+     "rank": 6,
+     "is_favourite": true,
+     "value_pick": false
     },
     {
      "horse": "Telling Time",
@@ -1198,7 +1774,9 @@
      "form": "270747",
      "days": 20,
      "lifetime_aw_wins": 0,
+     "market_rank": 2,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-30",
       "course": "Kempton",
@@ -1208,21 +1786,38 @@
       "comment": "Front mid-division, pushed along 2f out, no progress"
      },
      "boxes": {
+      "market_rank": 4,
       "dropped_distance": 3,
+      "mark_drop": 3,
       "run_le_21": 2,
       "run_le_31": 1,
-      "top_jockey_month": 4
+      "top_jockey_month": 4,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "market_rank": 2,
+      "dropped_distance": 1,
+      "mark_drop": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "top_jockey_month": 1,
+      "jockey_course_form": 1
      },
      "details": {
+      "market_rank": "2nd favourite",
       "dropped_distance": "-1.00f",
+      "mark_drop": "OR 47 → 45 (-2lb)",
       "run_le_21": "20d",
       "run_le_31": "20d",
-      "top_jockey_month": "Billy Loughnane 32.0%"
+      "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)"
      },
-     "score": 10,
+     "score": 20,
      "today_result": "2nd",
      "today_pos": 2,
-     "rank": 7
+     "rank": 7,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Bluesy Moon",
@@ -1240,7 +1835,9 @@
      "form": "90-9708",
      "days": 3,
      "lifetime_aw_wins": 0,
+     "market_rank": 9,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-17",
       "course": "Lingfield",
@@ -1250,21 +1847,32 @@
       "comment": "Midfield, ridden over 1f out, soon weakened"
      },
      "boxes": {
+      "draw_bias": 3,
       "run_le_7": 4,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1
      },
+     "units": {
+      "draw_bias": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1
+     },
      "details": {
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
       "run_le_7": "3d",
       "run_le_14": "3d",
       "run_le_21": "3d",
       "run_le_31": "3d"
      },
-     "score": 10,
+     "score": 13,
      "today_result": "7th",
      "today_pos": 7,
-     "rank": 8
+     "rank": 8,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Petes Diamond",
@@ -1282,8 +1890,12 @@
      "form": "070605",
      "days": 55,
      "lifetime_aw_wins": 0,
+     "market_rank": 8,
      "headgear": [
       "Visor"
+     ],
+     "headgear_codes": [
+      "v"
      ],
      "last_run": {
       "date": "2026-10-26",
@@ -1294,15 +1906,25 @@
       "comment": "Prominent, ridden well over 2f out, no further impression inside final furlong"
      },
      "boxes": {
+      "draw_bias": 3,
       "recent_form_5": 1
      },
+     "units": {
+      "draw_bias": 1,
+      "recent_form_5": [
+       5
+      ]
+     },
      "details": {
+      "draw_bias": "high draw band: 13.5% vs 11.7% track average",
       "recent_form_5": "5"
      },
-     "score": 1,
+     "score": 4,
      "today_result": "6th",
      "today_pos": 6,
-     "rank": 9
+     "rank": 9,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   },
@@ -1326,6 +1948,36 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "Dandy Khan",
+    "cloth": 1,
+    "odds": "11/4",
+    "odds_dec": 3.75,
+    "score": 63,
+    "market_rank": 2,
+    "value_pick": true,
+    "today_pos": 10,
+    "today_result": "10th"
+   },
+   "market_fav": {
+    "horse": "Poke The Bear",
+    "cloth": 2,
+    "odds": "2/1",
+    "odds_dec": 3.0,
+    "score": 60,
+    "today_pos": 13,
+    "today_result": "13th"
+   },
    "runners": [
     {
      "horse": "Dandy Khan",
@@ -1343,8 +1995,12 @@
      "form": "336944",
      "days": 6,
      "lifetime_aw_wins": 5,
+     "market_rank": 2,
      "headgear": [
       "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
      ],
      "last_run": {
       "date": "2026-11-24",
@@ -1359,6 +2015,7 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 5,
+      "market_rank": 4,
       "top_weight": 2,
       "time_of_year": 3,
       "within_14d": 4,
@@ -1369,13 +2026,40 @@
       "recent_form_5": 8,
       "troubled_lto": 4,
       "top_jockey_month": 4,
+      "jockey_course_form": 3,
       "card_number": 5
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 5,
+      "market_rank": 2,
+      "top_weight": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       4,
+       0,
+       0,
+       3,
+       3
+      ],
+      "troubled_lto": 1,
+      "top_jockey_month": 1,
+      "jockey_course_form": 1,
+      "card_number": 1
      },
      "details": {
       "cd_winner": "4 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "5 AW win(s)",
+      "market_rank": "2nd favourite",
       "top_weight": "9-9",
       "time_of_year": "2 prior December AW hcp win(s)",
       "within_14d": "won 2026-01-03 (near today's date)",
@@ -1386,12 +2070,15 @@
       "recent_form_5": "49633",
       "troubled_lto": "not clear run",
       "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)",
       "card_number": "card #1"
      },
-     "score": 56,
+     "score": 63,
      "today_result": "10th",
      "today_pos": 10,
-     "rank": 1
+     "rank": 1,
+     "is_favourite": false,
+     "value_pick": true
     },
     {
      "horse": "Poke The Bear",
@@ -1409,8 +2096,12 @@
      "form": "745439",
      "days": 6,
      "lifetime_aw_wins": 3,
+     "market_rank": 1,
      "headgear": [
       "Tongue strap"
+     ],
+     "headgear_codes": [
+      "t"
      ],
      "last_run": {
       "date": "2026-11-22",
@@ -1425,6 +2116,7 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 3,
+      "market_rank": 5,
       "top_weight": 2,
       "dropped_distance": 3,
       "time_of_year": 3,
@@ -1435,13 +2127,40 @@
       "run_le_31": 1,
       "recent_form_5": 8,
       "troubled_lto": 4,
+      "jockey_course_form": 3,
       "card_number": 4
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 3,
+      "market_rank": 1,
+      "top_weight": 1,
+      "dropped_distance": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       3,
+       4,
+       5,
+       4,
+       0
+      ],
+      "troubled_lto": 1,
+      "jockey_course_form": 1,
+      "card_number": 2
      },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "3 AW win(s)",
+      "market_rank": "favourite",
       "top_weight": "9-9",
       "dropped_distance": "-3.00f",
       "time_of_year": "1 prior December AW hcp win(s)",
@@ -1452,12 +2171,98 @@
       "run_le_31": "6d",
       "recent_form_5": "34547",
       "troubled_lto": "not clear run",
+      "jockey_course_form": "22.4% at Lingfield (19/85)",
       "card_number": "card #2"
      },
-     "score": 52,
+     "score": 60,
      "today_result": "13th",
      "today_pos": 13,
-     "rank": 2
+     "rank": 2,
+     "is_favourite": true,
+     "value_pick": false
+    },
+    {
+     "horse": "Mount Mogan",
+     "cloth": 3,
+     "draw": 4,
+     "jockey": "L Morris",
+     "jockey_claim": 0,
+     "trainer": "Mrs L J Mongan",
+     "weight": "9-9",
+     "weight_lbs": 135,
+     "official_rating": 54,
+     "odds": "50/1",
+     "odds_dec": 51.0,
+     "age": 9,
+     "form": "5-51470",
+     "days": 26,
+     "lifetime_aw_wins": 6,
+     "market_rank": 11,
+     "headgear": [
+      "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
+     ],
+     "last_run": {
+      "date": "2026-11-24",
+      "course": "Lingfield",
+      "distance": "",
+      "position": 11,
+      "class": "6",
+      "comment": "Tracked leaders, pushed along and hampered over 1f out, weakened over 110yds out"
+     },
+     "boxes": {
+      "cd_winner": 5,
+      "distance_winner": 3,
+      "course_winner": 3,
+      "lifetime_aw_wins": 5,
+      "top_weight": 2,
+      "won_fresh": 3,
+      "run_le_31": 1,
+      "recent_form_5": 8,
+      "troubled_lto": 4,
+      "jockey_course_form": 3,
+      "card_number": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 6,
+      "top_weight": 1,
+      "won_fresh": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       0,
+       4,
+       1,
+       5
+      ],
+      "troubled_lto": 1,
+      "jockey_course_form": 1,
+      "card_number": 3
+     },
+     "details": {
+      "cd_winner": "5 C&D win(s)",
+      "distance_winner": "1 distance win(s)",
+      "course_winner": "1 course win(s)",
+      "lifetime_aw_wins": "6 AW win(s)",
+      "top_weight": "9-9",
+      "won_fresh": "won after 84d break (2023-11-07)",
+      "run_le_31": "26d",
+      "recent_form_5": "117415",
+      "troubled_lto": "hampered",
+      "jockey_course_form": "18.3% at Lingfield (43/235)",
+      "card_number": "card #3"
+     },
+     "score": 40,
+     "today_result": "4th",
+     "today_pos": 4,
+     "rank": 3,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Vitalline",
@@ -1475,9 +2280,14 @@
      "form": "926284",
      "days": 12,
      "lifetime_aw_wins": 8,
+     "market_rank": 7,
      "headgear": [
       "Tongue strap",
       "Visor"
+     ],
+     "headgear_codes": [
+      "t",
+      "v"
      ],
      "last_run": {
       "date": "2026-09-30",
@@ -1499,6 +2309,24 @@
       "run_le_31": 1,
       "recent_form_5": 8
      },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 8,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       2,
+       0,
+       2,
+       0
+      ]
+     },
      "details": {
       "cd_winner": "2 C&D win(s)",
       "distance_winner": "1 distance win(s)",
@@ -1514,119 +2342,9 @@
      "score": 37,
      "today_result": "12th",
      "today_pos": 12,
-     "rank": 3
-    },
-    {
-     "horse": "Mount Mogan",
-     "cloth": 3,
-     "draw": 4,
-     "jockey": "L Morris",
-     "jockey_claim": 0,
-     "trainer": "Mrs L J Mongan",
-     "weight": "9-9",
-     "weight_lbs": 135,
-     "official_rating": 54,
-     "odds": "50/1",
-     "odds_dec": 51.0,
-     "age": 9,
-     "form": "5-51470",
-     "days": 26,
-     "lifetime_aw_wins": 6,
-     "headgear": [
-      "Cheek pieces"
-     ],
-     "last_run": {
-      "date": "2026-11-24",
-      "course": "Lingfield",
-      "distance": "",
-      "position": 11,
-      "class": "6",
-      "comment": "Tracked leaders, pushed along and hampered over 1f out, weakened over 110yds out"
-     },
-     "boxes": {
-      "cd_winner": 5,
-      "distance_winner": 3,
-      "course_winner": 3,
-      "lifetime_aw_wins": 5,
-      "top_weight": 2,
-      "won_fresh": 3,
-      "run_le_31": 1,
-      "recent_form_5": 8,
-      "troubled_lto": 4,
-      "card_number": 3
-     },
-     "details": {
-      "cd_winner": "5 C&D win(s)",
-      "distance_winner": "1 distance win(s)",
-      "course_winner": "1 course win(s)",
-      "lifetime_aw_wins": "6 AW win(s)",
-      "top_weight": "9-9",
-      "won_fresh": "won after 84d break (2023-11-07)",
-      "run_le_31": "26d",
-      "recent_form_5": "117415",
-      "troubled_lto": "hampered",
-      "card_number": "card #3"
-     },
-     "score": 37,
-     "today_result": "4th",
-     "today_pos": 4,
-     "rank": 4
-    },
-    {
-     "horse": "Homme De Fer",
-     "cloth": 7,
-     "draw": 14,
-     "jockey": "William Carson",
-     "jockey_claim": 0,
-     "trainer": "A W Carroll",
-     "weight": "9-5",
-     "weight_lbs": 131,
-     "official_rating": 50,
-     "odds": "9/1",
-     "odds_dec": 10.0,
-     "age": 5,
-     "form": "554494",
-     "days": 18,
-     "lifetime_aw_wins": 2,
-     "headgear": [
-      "Tongue strap"
-     ],
-     "last_run": {
-      "date": "2026-12-02",
-      "course": "Southwell",
-      "distance": "",
-      "position": 4,
-      "class": "6",
-      "comment": "Mid-division, pushed along 2f out and ran on, not clear run 110yds out, went fourth closing stages"
-     },
-     "boxes": {
-      "cd_winner": 5,
-      "distance_winner": 3,
-      "course_winner": 3,
-      "lifetime_aw_wins": 2,
-      "time_of_year": 3,
-      "within_14d": 4,
-      "run_le_21": 2,
-      "run_le_31": 1,
-      "recent_form_5": 7,
-      "troubled_lto": 4
-     },
-     "details": {
-      "cd_winner": "1 C&D win(s)",
-      "distance_winner": "1 distance win(s)",
-      "course_winner": "1 course win(s)",
-      "lifetime_aw_wins": "2 AW win(s)",
-      "time_of_year": "2 prior December AW hcp win(s)",
-      "within_14d": "won 2025-12-22 (near today's date)",
-      "run_le_21": "18d",
-      "run_le_31": "18d",
-      "recent_form_5": "49445",
-      "troubled_lto": "not clear run"
-     },
-     "score": 34,
-     "today_result": "11th",
-     "today_pos": 11,
-     "rank": 5
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Fulford Cross",
@@ -1644,7 +2362,9 @@
      "form": "555852",
      "days": 19,
      "lifetime_aw_wins": 1,
+     "market_rank": 3,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-01",
       "course": "Wolverhampton",
@@ -1658,27 +2378,135 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 1,
+      "market_rank": 3,
       "time_of_year": 3,
       "within_14d": 4,
       "run_le_21": 2,
       "run_le_31": 1,
-      "recent_form_5": 7
+      "recent_form_5": 7,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "market_rank": 3,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       2,
+       5,
+       0,
+       5,
+       5
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "3rd favourite",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2025-12-17 (near today's date)",
       "run_le_21": "19d",
       "run_le_31": "19d",
-      "recent_form_5": "25855"
+      "recent_form_5": "25855",
+      "jockey_course_form": "16.2% at Lingfield (11/68)"
      },
-     "score": 29,
+     "score": 35,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 6
+     "rank": 5,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Homme De Fer",
+     "cloth": 7,
+     "draw": 14,
+     "jockey": "William Carson",
+     "jockey_claim": 0,
+     "trainer": "A W Carroll",
+     "weight": "9-5",
+     "weight_lbs": 131,
+     "official_rating": 50,
+     "odds": "9/1",
+     "odds_dec": 10.0,
+     "age": 5,
+     "form": "554494",
+     "days": 18,
+     "lifetime_aw_wins": 2,
+     "market_rank": 5,
+     "headgear": [
+      "Tongue strap"
+     ],
+     "headgear_codes": [
+      "t"
+     ],
+     "last_run": {
+      "date": "2026-12-02",
+      "course": "Southwell",
+      "distance": "",
+      "position": 4,
+      "class": "6",
+      "comment": "Mid-division, pushed along 2f out and ran on, not clear run 110yds out, went fourth closing stages"
+     },
+     "boxes": {
+      "cd_winner": 5,
+      "distance_winner": 3,
+      "course_winner": 3,
+      "lifetime_aw_wins": 2,
+      "market_rank": 1,
+      "time_of_year": 3,
+      "within_14d": 4,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "recent_form_5": 7,
+      "troubled_lto": 4
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 2,
+      "market_rank": 5,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       4,
+       0,
+       4,
+       4,
+       5
+      ],
+      "troubled_lto": 1
+     },
+     "details": {
+      "cd_winner": "1 C&D win(s)",
+      "distance_winner": "1 distance win(s)",
+      "course_winner": "1 course win(s)",
+      "lifetime_aw_wins": "2 AW win(s)",
+      "market_rank": "5th favourite",
+      "time_of_year": "2 prior December AW hcp win(s)",
+      "within_14d": "won 2025-12-22 (near today's date)",
+      "run_le_21": "18d",
+      "run_le_31": "18d",
+      "recent_form_5": "49445",
+      "troubled_lto": "not clear run"
+     },
+     "score": 35,
+     "today_result": "11th",
+     "today_pos": 11,
+     "rank": 6,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Charlatan",
@@ -1696,7 +2524,9 @@
      "form": "725452",
      "days": 165,
      "lifetime_aw_wins": 3,
+     "market_rank": 6,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-07-08",
       "course": "Yarmouth",
@@ -1716,6 +2546,19 @@
       "troubled_lto": 4,
       "card_number": 2
      },
+     "units": {
+      "course_winner": 1,
+      "lifetime_aw_wins": 3,
+      "claimer": 1,
+      "dropped_distance": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "recent_form_5": [
+       2
+      ],
+      "troubled_lto": 1,
+      "card_number": 4
+     },
      "details": {
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "3 AW win(s)",
@@ -1730,55 +2573,9 @@
      "score": 28,
      "today_result": "3rd",
      "today_pos": 3,
-     "rank": 7
-    },
-    {
-     "horse": "Rainbow Sign",
-     "cloth": 9,
-     "draw": 11,
-     "jockey": "Tyler Heard",
-     "jockey_claim": 0,
-     "trainer": "M Pattinson",
-     "weight": "9-4",
-     "weight_lbs": 130,
-     "official_rating": 49,
-     "odds": "66/1",
-     "odds_dec": 67.0,
-     "age": 8,
-     "form": "273431",
-     "days": 66,
-     "lifetime_aw_wins": 1,
-     "headgear": [
-      "Tongue strap"
-     ],
-     "last_run": {
-      "date": "2026-10-15",
-      "course": "Brighton",
-      "distance": "6f 210y",
-      "position": 1,
-      "class": "6",
-      "comment": "Made all, unchallenged, cosily"
-     },
-     "boxes": {
-      "cd_winner": 5,
-      "distance_winner": 3,
-      "course_winner": 3,
-      "lifetime_aw_wins": 1,
-      "won_lto": 5,
-      "recent_form_5": 5
-     },
-     "details": {
-      "cd_winner": "2 C&D win(s)",
-      "distance_winner": "1 distance win(s)",
-      "course_winner": "1 course win(s)",
-      "lifetime_aw_wins": "1 AW win(s)",
-      "won_lto": "won last time",
-      "recent_form_5": "1"
-     },
-     "score": 22,
-     "today_result": "7th",
-     "today_pos": 7,
-     "rank": 8
+     "rank": 7,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Ararat",
@@ -1796,8 +2593,12 @@
      "form": "667096",
      "days": 4,
      "lifetime_aw_wins": 3,
+     "market_rank": 8,
      "headgear": [
       "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
      ],
      "last_run": {
       "date": "2026-11-19",
@@ -1815,7 +2616,19 @@
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
+      "jockey_course_form": 3,
       "card_number": 1
+     },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 3,
+      "won_fresh": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "jockey_course_form": 1,
+      "card_number": 5
      },
      "details": {
       "distance_winner": "3 distance win(s)",
@@ -1825,12 +2638,79 @@
       "run_le_14": "4d",
       "run_le_21": "4d",
       "run_le_31": "4d",
+      "jockey_course_form": "17.0% at Lingfield (8/47)",
       "card_number": "card #5"
      },
-     "score": 20,
+     "score": 23,
      "today_result": "2nd",
      "today_pos": 2,
-     "rank": 9
+     "rank": 8,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Rainbow Sign",
+     "cloth": 9,
+     "draw": 11,
+     "jockey": "Tyler Heard",
+     "jockey_claim": 0,
+     "trainer": "M Pattinson",
+     "weight": "9-4",
+     "weight_lbs": 130,
+     "official_rating": 49,
+     "odds": "66/1",
+     "odds_dec": 67.0,
+     "age": 8,
+     "form": "273431",
+     "days": 66,
+     "lifetime_aw_wins": 1,
+     "market_rank": 13,
+     "headgear": [
+      "Tongue strap"
+     ],
+     "headgear_codes": [
+      "t"
+     ],
+     "last_run": {
+      "date": "2026-10-15",
+      "course": "Brighton",
+      "distance": "6f 210y",
+      "position": 1,
+      "class": "6",
+      "comment": "Made all, unchallenged, cosily"
+     },
+     "boxes": {
+      "cd_winner": 5,
+      "distance_winner": 3,
+      "course_winner": 3,
+      "lifetime_aw_wins": 1,
+      "won_lto": 5,
+      "recent_form_5": 5
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "won_lto": 1,
+      "recent_form_5": [
+       1
+      ]
+     },
+     "details": {
+      "cd_winner": "2 C&D win(s)",
+      "distance_winner": "1 distance win(s)",
+      "course_winner": "1 course win(s)",
+      "lifetime_aw_wins": "1 AW win(s)",
+      "won_lto": "won last time",
+      "recent_form_5": "1"
+     },
+     "score": 22,
+     "today_result": "7th",
+     "today_pos": 7,
+     "rank": 9,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Nubough",
@@ -1848,9 +2728,14 @@
      "form": "605779",
      "days": 24,
      "lifetime_aw_wins": 4,
+     "market_rank": 12,
      "headgear": [
       "Tongue strap",
       "Visor"
+     ],
+     "headgear_codes": [
+      "t",
+      "v"
      ],
      "last_run": {
       "date": "2026-11-26",
@@ -1869,6 +2754,21 @@
       "run_le_31": 1,
       "recent_form_5": 1
      },
+     "units": {
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 4,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       0,
+       0,
+       5,
+       0
+      ]
+     },
      "details": {
       "distance_winner": "1 distance win(s)",
       "course_winner": "2 course win(s)",
@@ -1881,7 +2781,9 @@
      "score": 19,
      "today_result": "6th",
      "today_pos": 6,
-     "rank": 10
+     "rank": 10,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Mighty Ruler",
@@ -1899,8 +2801,12 @@
      "form": "73F547",
      "days": 101,
      "lifetime_aw_wins": 1,
+     "market_rank": 9,
      "headgear": [
       "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
      ],
      "last_run": {
       "date": "2026-09-10",
@@ -1917,6 +2823,19 @@
       "lifetime_aw_wins": 1,
       "recent_form_5": 6
      },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "recent_form_5": [
+       0,
+       4,
+       5,
+       0,
+       3
+      ]
+     },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
@@ -1927,7 +2846,9 @@
      "score": 18,
      "today_result": "8th",
      "today_pos": 8,
-     "rank": 11
+     "rank": 11,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Real Gold",
@@ -1945,8 +2866,12 @@
      "form": "684710",
      "days": 11,
      "lifetime_aw_wins": 1,
+     "market_rank": 10,
      "headgear": [
       "Blinkers"
+     ],
+     "headgear_codes": [
+      "b"
      ],
      "last_run": {
       "date": "2026-12-09",
@@ -1965,6 +2890,15 @@
       "run_le_21": 2,
       "run_le_31": 1
      },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1
+     },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
@@ -1977,7 +2911,9 @@
      "score": 18,
      "today_result": "5th",
      "today_pos": 5,
-     "rank": 12
+     "rank": 12,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Harry Don't Bite",
@@ -1995,7 +2931,9 @@
      "form": "799670",
      "days": 193,
      "lifetime_aw_wins": 0,
+     "market_rank": 14,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-06-10",
       "course": "Yarmouth",
@@ -2007,17 +2945,30 @@
      "boxes": {
       "claimer": 2,
       "dropped_distance": 3,
+      "mark_drop": 3,
+      "weight_drop": 2,
       "troubled_lto": 4
+     },
+     "units": {
+      "claimer": 1,
+      "dropped_distance": 1,
+      "mark_drop": 1,
+      "weight_drop": 1,
+      "troubled_lto": 1
      },
      "details": {
       "claimer": "3lb claim",
       "dropped_distance": "-1.01f",
+      "mark_drop": "OR 48 → 45 (-3lb)",
+      "weight_drop": "126lb today vs 135lb last time",
       "troubled_lto": "short of room"
      },
-     "score": 9,
+     "score": 14,
      "today_result": "14th",
      "today_pos": 14,
-     "rank": 13
+     "rank": 13,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Henriette Ronner",
@@ -2035,8 +2986,12 @@
      "form": "098527",
      "days": 27,
      "lifetime_aw_wins": 1,
+     "market_rank": 4,
      "headgear": [
       "Blinkers"
+     ],
+     "headgear_codes": [
+      "b"
      ],
      "last_run": {
       "date": "2026-11-23",
@@ -2048,18 +3003,37 @@
      },
      "boxes": {
       "lifetime_aw_wins": 1,
+      "market_rank": 2,
       "run_le_31": 1,
-      "recent_form_5": 5
+      "recent_form_5": 5,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "lifetime_aw_wins": 1,
+      "market_rank": 4,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       2,
+       5,
+       0,
+       0
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "4th favourite",
       "run_le_31": "27d",
-      "recent_form_5": "72589"
+      "recent_form_5": "72589",
+      "jockey_course_form": "16.1% at Lingfield (10/62)"
      },
-     "score": 7,
+     "score": 12,
      "today_result": "9th",
      "today_pos": 9,
-     "rank": 14
+     "rank": 14,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   },
@@ -2083,6 +3057,36 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "Giorgio M",
+    "cloth": 2,
+    "odds": "4/1",
+    "odds_dec": 5.0,
+    "score": 60,
+    "market_rank": 2,
+    "value_pick": true,
+    "today_pos": 2,
+    "today_result": "2nd"
+   },
+   "market_fav": {
+    "horse": "On The Inlet",
+    "cloth": 1,
+    "odds": "11/10",
+    "odds_dec": 2.1,
+    "score": 47,
+    "today_pos": 1,
+    "today_result": "1st"
+   },
    "runners": [
     {
      "horse": "Giorgio M",
@@ -2100,9 +3104,14 @@
      "form": "779112",
      "days": 27,
      "lifetime_aw_wins": 4,
+     "market_rank": 2,
      "headgear": [
       "Cheek pieces",
       "Tongue strap"
+     ],
+     "headgear_codes": [
+      "p",
+      "t"
      ],
      "last_run": {
       "date": "2026-11-23",
@@ -2117,6 +3126,7 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 4,
+      "market_rank": 4,
       "won_fresh": 3,
       "time_of_year": 3,
       "within_14d": 4,
@@ -2125,13 +3135,38 @@
       "won_3rd_last": 2,
       "recent_form_5": 14,
       "top_jockey_month": 4,
+      "jockey_course_form": 3,
       "card_number": 4
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 4,
+      "market_rank": 2,
+      "won_fresh": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_31": 1,
+      "won_2nd_last": 1,
+      "won_3rd_last": 1,
+      "recent_form_5": [
+       2,
+       1,
+       1,
+       0,
+       0
+      ],
+      "top_jockey_month": 1,
+      "jockey_course_form": 1,
+      "card_number": 2
      },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "4 AW win(s)",
+      "market_rank": "2nd favourite",
       "won_fresh": "won after 137d break (2026-11-16)",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2025-12-22 (near today's date)",
@@ -2140,12 +3175,15 @@
       "won_3rd_last": "won 3 starts ago",
       "recent_form_5": "21197",
       "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)",
       "card_number": "card #2"
      },
-     "score": 53,
+     "score": 60,
      "today_result": "2nd",
      "today_pos": 2,
-     "rank": 1
+     "rank": 1,
+     "is_favourite": false,
+     "value_pick": true
     },
     {
      "horse": "Mister Mojito",
@@ -2163,8 +3201,12 @@
      "form": "621315",
      "days": 28,
      "lifetime_aw_wins": 5,
+     "market_rank": 4,
      "headgear": [
       "Tongue strap"
+     ],
+     "headgear_codes": [
+      "t"
      ],
      "last_run": {
       "date": "2026-11-22",
@@ -2179,27 +3221,52 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 5,
+      "market_rank": 2,
       "won_fresh": 3,
       "run_le_31": 1,
       "won_2nd_last": 3,
       "recent_form_5": 18,
+      "jockey_course_form": 3,
       "card_number": 2
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 5,
+      "market_rank": 4,
+      "won_fresh": 1,
+      "run_le_31": 1,
+      "won_2nd_last": 1,
+      "recent_form_5": [
+       5,
+       1,
+       3,
+       1,
+       2
+      ],
+      "jockey_course_form": 1,
+      "card_number": 4
      },
      "details": {
       "cd_winner": "3 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "5 AW win(s)",
+      "market_rank": "4th favourite",
       "won_fresh": "won after 81d break (2026-11-04)",
       "run_le_31": "28d",
       "won_2nd_last": "won 2 starts ago",
       "recent_form_5": "51312",
+      "jockey_course_form": "20.5% at Lingfield (8/39)",
       "card_number": "card #4"
      },
-     "score": 43,
+     "score": 48,
      "today_result": "8th",
      "today_pos": 8,
-     "rank": 2
+     "rank": 2,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "On The Inlet",
@@ -2217,7 +3284,9 @@
      "form": "330401",
      "days": 9,
      "lifetime_aw_wins": 3,
+     "market_rank": 1,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-11",
       "course": "Southwell",
@@ -2229,6 +3298,7 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 3,
+      "market_rank": 5,
       "top_weight": 2,
       "dropped_grade": 3,
       "time_of_year": 3,
@@ -2238,11 +3308,31 @@
       "run_le_31": 1,
       "won_lto": 5,
       "recent_form_5": 5,
+      "jockey_course_form": 3,
       "card_number": 5
+     },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 3,
+      "market_rank": 1,
+      "top_weight": 1,
+      "dropped_grade": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "won_lto": 1,
+      "recent_form_5": [
+       1
+      ],
+      "jockey_course_form": 1,
+      "card_number": 1
      },
      "details": {
       "distance_winner": "2 distance win(s)",
       "lifetime_aw_wins": "3 AW win(s)",
+      "market_rank": "favourite",
       "top_weight": "9-11",
       "dropped_grade": "Cl4 → Cl5",
       "time_of_year": "1 prior December AW hcp win(s)",
@@ -2252,12 +3342,15 @@
       "run_le_31": "9d",
       "won_lto": "won last time",
       "recent_form_5": "1",
+      "jockey_course_form": "16.1% at Lingfield (10/62)",
       "card_number": "card #1"
      },
-     "score": 39,
+     "score": 47,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 3
+     "rank": 3,
+     "is_favourite": true,
+     "value_pick": false
     },
     {
      "horse": "This Farh",
@@ -2275,8 +3368,12 @@
      "form": "566619",
      "days": 13,
      "lifetime_aw_wins": 3,
+     "market_rank": 6,
      "headgear": [
       "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
      ],
      "last_run": {
       "date": "2026-11-22",
@@ -2300,6 +3397,26 @@
       "recent_form_5": 6,
       "card_number": 3
      },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 3,
+      "claimer": 1,
+      "won_fresh": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "won_lto": 1,
+      "recent_form_5": [
+       1,
+       0,
+       0,
+       0,
+       5
+      ],
+      "card_number": 3
+     },
      "details": {
       "cd_winner": "2 C&D win(s)",
       "distance_winner": "1 distance win(s)",
@@ -2317,7 +3434,9 @@
      "score": 39,
      "today_result": "5th",
      "today_pos": 5,
-     "rank": 4
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Port Road",
@@ -2335,7 +3454,9 @@
      "form": "463583",
      "days": 17,
      "lifetime_aw_wins": 3,
+     "market_rank": 3,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-03",
       "course": "Chelmsford City",
@@ -2349,27 +3470,49 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 3,
+      "market_rank": 3,
       "dropped_grade": 3,
       "won_fresh": 3,
       "run_le_21": 2,
       "run_le_31": 1,
       "recent_form_5": 7
      },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 3,
+      "market_rank": 3,
+      "dropped_grade": 1,
+      "won_fresh": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       3,
+       0,
+       5,
+       3,
+       0
+      ]
+     },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "3 AW win(s)",
+      "market_rank": "3rd favourite",
       "dropped_grade": "Cl4 → Cl5",
       "won_fresh": "won after 96d break (2026-04-27)",
       "run_le_21": "17d",
       "run_le_31": "17d",
       "recent_form_5": "38536"
      },
-     "score": 30,
+     "score": 33,
      "today_result": "3rd",
      "today_pos": 3,
-     "rank": 5
+     "rank": 5,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Phoenix Moon",
@@ -2387,7 +3530,9 @@
      "form": "886124",
      "days": 29,
      "lifetime_aw_wins": 5,
+     "market_rank": 7,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-21",
       "course": "Lingfield",
@@ -2404,6 +3549,20 @@
       "won_3rd_last": 2,
       "recent_form_5": 11
      },
+     "units": {
+      "course_winner": 1,
+      "lifetime_aw_wins": 5,
+      "won_fresh": 1,
+      "run_le_31": 1,
+      "won_3rd_last": 1,
+      "recent_form_5": [
+       4,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
      "details": {
       "course_winner": "4 course win(s)",
       "lifetime_aw_wins": "5 AW win(s)",
@@ -2415,7 +3574,9 @@
      "score": 25,
      "today_result": "7th",
      "today_pos": 7,
-     "rank": 6
+     "rank": 6,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Uniting",
@@ -2433,9 +3594,14 @@
      "form": "932000",
      "days": 20,
      "lifetime_aw_wins": 2,
+     "market_rank": 8,
      "headgear": [
       "Cheek pieces",
       "Hood"
+     ],
+     "headgear_codes": [
+      "p",
+      "h"
      ],
      "last_run": {
       "date": "2026-11-30",
@@ -2454,6 +3620,21 @@
       "run_le_31": 1,
       "recent_form_5": 7
      },
+     "units": {
+      "lifetime_aw_wins": 2,
+      "claimer": 1,
+      "dropped_grade": 1,
+      "dropped_distance": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       0,
+       0,
+       2,
+       3
+      ]
+     },
      "details": {
       "lifetime_aw_wins": "2 AW win(s)",
       "claimer": "5lb claim",
@@ -2466,7 +3647,9 @@
      "score": 20,
      "today_result": "6th",
      "today_pos": 6,
-     "rank": 7
+     "rank": 7,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Arantes Nascimento",
@@ -2484,7 +3667,9 @@
      "form": "266572",
      "days": 28,
      "lifetime_aw_wins": 2,
+     "market_rank": 5,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-22",
       "course": "Lingfield",
@@ -2496,23 +3681,42 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 2,
+      "market_rank": 1,
       "claimer": 2,
       "run_le_31": 1,
       "recent_form_5": 5,
       "card_number": 1
      },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 2,
+      "market_rank": 5,
+      "claimer": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       2,
+       0,
+       5,
+       0,
+       0
+      ],
+      "card_number": 5
+     },
      "details": {
       "distance_winner": "2 distance win(s)",
       "lifetime_aw_wins": "2 AW win(s)",
+      "market_rank": "5th favourite",
       "claimer": "7lb claim",
       "run_le_31": "28d",
       "recent_form_5": "27566",
       "card_number": "card #5"
      },
-     "score": 14,
+     "score": 15,
      "today_result": "4th",
      "today_pos": 4,
-     "rank": 8
+     "rank": 8,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   },
@@ -2536,6 +3740,36 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "San Juanito",
+    "cloth": 1,
+    "odds": "11/8",
+    "odds_dec": 2.375,
+    "score": 60,
+    "market_rank": 1,
+    "value_pick": false,
+    "today_pos": 1,
+    "today_result": "1st"
+   },
+   "market_fav": {
+    "horse": "San Juanito",
+    "cloth": 1,
+    "odds": "11/8",
+    "odds_dec": 2.375,
+    "score": 60,
+    "today_pos": 1,
+    "today_result": "1st"
+   },
    "runners": [
     {
      "horse": "San Juanito",
@@ -2553,8 +3787,12 @@
      "form": "821021",
      "days": 8,
      "lifetime_aw_wins": 4,
+     "market_rank": 1,
      "headgear": [
       "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
      ],
      "last_run": {
       "date": "2026-12-01",
@@ -2567,8 +3805,10 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 4,
+      "market_rank": 5,
       "top_weight": 2,
       "dropped_distance": 3,
+      "draw_bias": 3,
       "time_of_year": 3,
       "within_14d": 4,
       "run_le_14": 3,
@@ -2577,13 +3817,40 @@
       "won_3rd_last": 2,
       "recent_form_5": 13,
       "troubled_lto": 4,
+      "jockey_course_form": 3,
       "card_number": 5
+     },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 4,
+      "market_rank": 1,
+      "top_weight": 1,
+      "dropped_distance": 1,
+      "draw_bias": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "won_3rd_last": 1,
+      "recent_form_5": [
+       2,
+       0,
+       1,
+       2,
+       0
+      ],
+      "troubled_lto": 1,
+      "jockey_course_form": 1,
+      "card_number": 1
      },
      "details": {
       "distance_winner": "1 distance win(s)",
       "lifetime_aw_wins": "4 AW win(s)",
+      "market_rank": "favourite",
       "top_weight": "9-12",
       "dropped_distance": "-0.65f",
+      "draw_bias": "high draw band: 14.2% vs 10.9% track average",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2026-12-12 (near today's date)",
       "run_le_14": "8d",
@@ -2592,67 +3859,15 @@
       "won_3rd_last": "won 3 starts ago",
       "recent_form_5": "210128",
       "troubled_lto": "not clear run",
+      "jockey_course_form": "16.2% at Lingfield (11/68)",
       "card_number": "card #1"
      },
-     "score": 49,
+     "score": 60,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 1
-    },
-    {
-     "horse": "Yehudi",
-     "cloth": 3,
-     "draw": 1,
-     "jockey": "Billy Loughnane",
-     "jockey_claim": 0,
-     "trainer": "D M Loughnane",
-     "weight": "9-8",
-     "weight_lbs": 134,
-     "official_rating": 63,
-     "odds": "9/2",
-     "odds_dec": 5.5,
-     "age": 4,
-     "form": "131644",
-     "days": 8,
-     "lifetime_aw_wins": 2,
-     "headgear": [
-      "Tongue strap",
-      "Visor"
-     ],
-     "last_run": {
-      "date": "2026-11-23",
-      "course": "Wolverhampton",
-      "distance": "",
-      "position": 4,
-      "class": "6",
-      "comment": "Prominent, ridden over 1f out, kept on same pace inside final furlong"
-     },
-     "boxes": {
-      "lifetime_aw_wins": 2,
-      "won_fresh": 3,
-      "run_le_14": 3,
-      "run_le_21": 2,
-      "run_le_31": 1,
-      "won_3rd_last": 2,
-      "recent_form_5": 15,
-      "top_jockey_month": 4,
-      "card_number": 3
-     },
-     "details": {
-      "lifetime_aw_wins": "2 AW win(s)",
-      "won_fresh": "won after 141d break (2026-10-23)",
-      "run_le_14": "8d",
-      "run_le_21": "8d",
-      "run_le_31": "8d",
-      "won_3rd_last": "won 3 starts ago",
-      "recent_form_5": "46131",
-      "top_jockey_month": "Billy Loughnane 32.0%",
-      "card_number": "card #3"
-     },
-     "score": 35,
-     "today_result": "2nd",
-     "today_pos": 2,
-     "rank": 2
+     "rank": 1,
+     "is_favourite": true,
+     "value_pick": false
     },
     {
      "horse": "Cixi",
@@ -2670,7 +3885,9 @@
      "form": "763571",
      "days": 10,
      "lifetime_aw_wins": 1,
+     "market_rank": 2,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-10",
       "course": "Chelmsford City",
@@ -2682,7 +3899,9 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 1,
+      "market_rank": 4,
       "dropped_grade": 3,
+      "draw_bias": 3,
       "time_of_year": 3,
       "within_14d": 4,
       "run_le_14": 3,
@@ -2692,10 +3911,29 @@
       "recent_form_5": 5,
       "card_number": 4
      },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 1,
+      "market_rank": 2,
+      "dropped_grade": 1,
+      "draw_bias": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "won_lto": 1,
+      "recent_form_5": [
+       1
+      ],
+      "card_number": 2
+     },
      "details": {
       "distance_winner": "1 distance win(s)",
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "2nd favourite",
       "dropped_grade": "Cl5 → Cl6",
+      "draw_bias": "high draw band: 14.2% vs 10.9% track average",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2026-12-10 (near today's date)",
       "run_le_14": "10d",
@@ -2705,66 +3943,97 @@
       "recent_form_5": "1",
       "card_number": "card #2"
      },
-     "score": 34,
+     "score": 41,
      "today_result": "3rd",
      "today_pos": 3,
-     "rank": 3
+     "rank": 2,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
-     "horse": "Zipwire",
-     "cloth": 5,
-     "draw": 2,
-     "jockey": "S C Cronin",
-     "jockey_claim": 3,
-     "trainer": "J S Moore",
-     "weight": "9-5",
-     "weight_lbs": 131,
-     "official_rating": 61,
-     "odds": "16/1",
-     "odds_dec": 17.0,
-     "age": 3,
-     "form": "654367",
+     "horse": "Yehudi",
+     "cloth": 3,
+     "draw": 1,
+     "jockey": "Billy Loughnane",
+     "jockey_claim": 0,
+     "trainer": "D M Loughnane",
+     "weight": "9-8",
+     "weight_lbs": 134,
+     "official_rating": 63,
+     "odds": "9/2",
+     "odds_dec": 5.5,
+     "age": 4,
+     "form": "131644",
      "days": 8,
      "lifetime_aw_wins": 2,
+     "market_rank": 3,
      "headgear": [
-      "Cheek pieces"
+      "Tongue strap",
+      "Visor"
+     ],
+     "headgear_codes": [
+      "t",
+      "v"
      ],
      "last_run": {
-      "date": "2026-10-26",
-      "course": "Hereford",
+      "date": "2026-11-23",
+      "course": "Wolverhampton",
       "distance": "",
-      "position": 5,
-      "class": "4",
-      "comment": "Held up towards rear, jumped left and awkward 2nd, some headway before 5th, weakened after 2 out"
+      "position": 4,
+      "class": "6",
+      "comment": "Prominent, ridden over 1f out, kept on same pace inside final furlong"
      },
      "boxes": {
       "lifetime_aw_wins": 2,
-      "claimer": 2,
+      "market_rank": 3,
       "won_fresh": 3,
-      "time_of_year": 3,
-      "within_14d": 4,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
-      "recent_form_5": 7,
-      "card_number": 1
+      "won_3rd_last": 2,
+      "recent_form_5": 15,
+      "top_jockey_month": 4,
+      "jockey_course_form": 3,
+      "card_number": 3
+     },
+     "units": {
+      "lifetime_aw_wins": 2,
+      "market_rank": 3,
+      "won_fresh": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "won_3rd_last": 1,
+      "recent_form_5": [
+       4,
+       0,
+       1,
+       3,
+       1
+      ],
+      "top_jockey_month": 1,
+      "jockey_course_form": 1,
+      "card_number": 3
      },
      "details": {
       "lifetime_aw_wins": "2 AW win(s)",
-      "claimer": "3lb claim",
-      "won_fresh": "won after 70d break (2026-03-10)",
-      "time_of_year": "1 prior December AW hcp win(s)",
-      "within_14d": "won 2025-12-30 (near today's date)",
+      "market_rank": "3rd favourite",
+      "won_fresh": "won after 141d break (2026-10-23)",
       "run_le_14": "8d",
       "run_le_21": "8d",
       "run_le_31": "8d",
-      "recent_form_5": "56345",
-      "card_number": "card #5"
+      "won_3rd_last": "won 3 starts ago",
+      "recent_form_5": "46131",
+      "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)",
+      "card_number": "card #3"
      },
-     "score": 28,
-     "today_result": "6th",
-     "today_pos": 6,
-     "rank": 4
+     "score": 41,
+     "today_result": "2nd",
+     "today_pos": 2,
+     "rank": 3,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Under The Sun",
@@ -2782,9 +4051,14 @@
      "form": "355526",
      "days": 8,
      "lifetime_aw_wins": 1,
+     "market_rank": 4,
      "headgear": [
       "Tongue strap",
       "Visor"
+     ],
+     "headgear_codes": [
+      "t",
+      "v"
      ],
      "last_run": {
       "date": "2026-12-03",
@@ -2798,24 +4072,133 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 1,
+      "market_rank": 2,
+      "draw_bias": 3,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
-      "recent_form_5": 10
+      "recent_form_5": 10,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "market_rank": 4,
+      "draw_bias": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       2,
+       5,
+       5,
+       5,
+       3
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "4th favourite",
+      "draw_bias": "high draw band: 14.2% vs 10.9% track average",
       "run_le_14": "8d",
       "run_le_21": "8d",
       "run_le_31": "8d",
-      "recent_form_5": "25553"
+      "recent_form_5": "25553",
+      "jockey_course_form": "18.3% at Lingfield (43/235)"
      },
-     "score": 23,
+     "score": 31,
      "today_result": "4th",
      "today_pos": 4,
-     "rank": 5
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Zipwire",
+     "cloth": 5,
+     "draw": 2,
+     "jockey": "S C Cronin",
+     "jockey_claim": 3,
+     "trainer": "J S Moore",
+     "weight": "9-5",
+     "weight_lbs": 131,
+     "official_rating": 61,
+     "odds": "16/1",
+     "odds_dec": 17.0,
+     "age": 3,
+     "form": "654367",
+     "days": 8,
+     "lifetime_aw_wins": 2,
+     "market_rank": 5,
+     "headgear": [
+      "Cheek pieces"
+     ],
+     "headgear_codes": [
+      "p"
+     ],
+     "last_run": {
+      "date": "2026-10-26",
+      "course": "Hereford",
+      "distance": "",
+      "position": 5,
+      "class": "4",
+      "comment": "Held up towards rear, jumped left and awkward 2nd, some headway before 5th, weakened after 2 out"
+     },
+     "boxes": {
+      "lifetime_aw_wins": 2,
+      "market_rank": 1,
+      "claimer": 2,
+      "won_fresh": 3,
+      "time_of_year": 3,
+      "within_14d": 4,
+      "run_le_14": 3,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "recent_form_5": 7,
+      "card_number": 1
+     },
+     "units": {
+      "lifetime_aw_wins": 2,
+      "market_rank": 5,
+      "claimer": 1,
+      "won_fresh": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       5,
+       0,
+       3,
+       4,
+       5
+      ],
+      "card_number": 5
+     },
+     "details": {
+      "lifetime_aw_wins": "2 AW win(s)",
+      "market_rank": "5th favourite",
+      "claimer": "3lb claim",
+      "won_fresh": "won after 70d break (2026-03-10)",
+      "time_of_year": "1 prior December AW hcp win(s)",
+      "within_14d": "won 2025-12-30 (near today's date)",
+      "run_le_14": "8d",
+      "run_le_21": "8d",
+      "run_le_31": "8d",
+      "recent_form_5": "56345",
+      "card_number": "card #5"
+     },
+     "score": 29,
+     "today_result": "6th",
+     "today_pos": 6,
+     "rank": 5,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Dancing Terror",
@@ -2833,7 +4216,9 @@
      "form": "1/2-0060",
      "days": 138,
      "lifetime_aw_wins": 1,
+     "market_rank": 6,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-08-04",
       "course": "Lingfield",
@@ -2846,20 +4231,38 @@
       "course_winner": 3,
       "lifetime_aw_wins": 1,
       "dropped_grade": 3,
+      "draw_bias": 3,
       "recent_form_5": 4,
       "card_number": 2
+     },
+     "units": {
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "dropped_grade": 1,
+      "draw_bias": 1,
+      "recent_form_5": [
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      "card_number": 4
      },
      "details": {
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "1 AW win(s)",
       "dropped_grade": "Cl5 → Cl6",
+      "draw_bias": "high draw band: 14.2% vs 10.9% track average",
       "recent_form_5": "11612102",
       "card_number": "card #4"
      },
-     "score": 13,
+     "score": 16,
      "today_result": "5th",
      "today_pos": 5,
-     "rank": 6
+     "rank": 6,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   },
@@ -2883,6 +4286,36 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "Duke's Command",
+    "cloth": 2,
+    "odds": "5/2",
+    "odds_dec": 3.5,
+    "score": 52,
+    "market_rank": 2,
+    "value_pick": true,
+    "today_pos": 2,
+    "today_result": "2nd"
+   },
+   "market_fav": {
+    "horse": "Crossbar",
+    "cloth": 3,
+    "odds": "9/4",
+    "odds_dec": 3.25,
+    "score": 28,
+    "today_pos": 4,
+    "today_result": "4th"
+   },
    "runners": [
     {
      "horse": "Duke's Command",
@@ -2900,7 +4333,9 @@
      "form": "836524",
      "days": 6,
      "lifetime_aw_wins": 1,
+     "market_rank": 2,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-22",
       "course": "Lingfield",
@@ -2914,6 +4349,7 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 1,
+      "market_rank": 4,
       "time_of_year": 3,
       "within_14d": 4,
       "run_le_7": 4,
@@ -2922,13 +4358,38 @@
       "run_le_31": 1,
       "recent_form_5": 8,
       "top_jockey_month": 4,
+      "jockey_course_form": 3,
       "card_number": 4
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 1,
+      "market_rank": 2,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_7": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       2,
+       5,
+       0,
+       3,
+       0
+      ],
+      "top_jockey_month": 1,
+      "jockey_course_form": 1,
+      "card_number": 2
      },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "2nd favourite",
       "time_of_year": "1 prior December AW hcp win(s)",
       "within_14d": "won 2025-12-15 (near today's date)",
       "run_le_7": "6d",
@@ -2937,12 +4398,15 @@
       "run_le_31": "6d",
       "recent_form_5": "25638",
       "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)",
       "card_number": "card #2"
      },
-     "score": 45,
+     "score": 52,
      "today_result": "2nd",
      "today_pos": 2,
-     "rank": 1
+     "rank": 1,
+     "is_favourite": false,
+     "value_pick": true
     },
     {
      "horse": "Fallacious Promise",
@@ -2960,7 +4424,9 @@
      "form": "211681",
      "days": 29,
      "lifetime_aw_wins": 4,
+     "market_rank": 4,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-21",
       "course": "Lingfield",
@@ -2974,23 +4440,46 @@
       "distance_winner": 3,
       "course_winner": 3,
       "lifetime_aw_wins": 4,
+      "market_rank": 2,
       "run_le_31": 1,
       "won_lto": 5,
-      "recent_form_5": 15
+      "recent_form_5": 15,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 4,
+      "market_rank": 4,
+      "run_le_31": 1,
+      "won_lto": 1,
+      "recent_form_5": [
+       1,
+       0,
+       0,
+       1,
+       1
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "distance_winner": "1 distance win(s)",
       "course_winner": "1 course win(s)",
       "lifetime_aw_wins": "4 AW win(s)",
+      "market_rank": "4th favourite",
       "run_le_31": "29d",
       "won_lto": "won last time",
-      "recent_form_5": "18611"
+      "recent_form_5": "18611",
+      "jockey_course_form": "18.3% at Lingfield (43/235)"
      },
-     "score": 36,
+     "score": 41,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 2
+     "rank": 2,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "King's Code",
@@ -3008,8 +4497,12 @@
      "form": "888739",
      "days": 25,
      "lifetime_aw_wins": 10,
+     "market_rank": 3,
      "headgear": [
       "Visor"
+     ],
+     "headgear_codes": [
+      "v"
      ],
      "last_run": {
       "date": "2026-11-25",
@@ -3022,6 +4515,7 @@
      "boxes": {
       "distance_winner": 3,
       "lifetime_aw_wins": 5,
+      "market_rank": 3,
       "top_weight": 2,
       "dropped_grade": 3,
       "dropped_distance": 3,
@@ -3031,9 +4525,29 @@
       "recent_form_5": 3,
       "card_number": 5
      },
+     "units": {
+      "distance_winner": 1,
+      "lifetime_aw_wins": 10,
+      "market_rank": 3,
+      "top_weight": 1,
+      "dropped_grade": 1,
+      "dropped_distance": 1,
+      "time_of_year": 1,
+      "within_14d": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       3,
+       0,
+       0,
+       0
+      ],
+      "card_number": 1
+     },
      "details": {
       "distance_winner": "4 distance win(s)",
       "lifetime_aw_wins": "10 AW win(s)",
+      "market_rank": "3rd favourite",
       "top_weight": "10-0",
       "dropped_grade": "Cl2 → Cl4",
       "dropped_distance": "-1.00f",
@@ -3043,54 +4557,12 @@
       "recent_form_5": "93788",
       "card_number": "card #1"
      },
-     "score": 32,
+     "score": 35,
      "today_result": "6th",
      "today_pos": 6,
-     "rank": 3
-    },
-    {
-     "horse": "Crossbar",
-     "cloth": 3,
-     "draw": 6,
-     "jockey": "H Crouch",
-     "jockey_claim": 0,
-     "trainer": "C G Cox",
-     "weight": "9-8",
-     "weight_lbs": 134,
-     "official_rating": 83,
-     "odds": "9/4",
-     "odds_dec": 3.25,
-     "age": 3,
-     "form": "13523",
-     "days": 20,
-     "lifetime_aw_wins": 1,
-     "headgear": [],
-     "last_run": {
-      "date": "2026-11-30",
-      "course": "Kempton",
-      "distance": "",
-      "position": 3,
-      "class": "4",
-      "comment": "Dwelt, rear mid-division, pushed along and improved over 2f out, ridden and disputed second 1f out, kept on same pace"
-     },
-     "boxes": {
-      "lifetime_aw_wins": 1,
-      "run_le_21": 2,
-      "run_le_31": 1,
-      "recent_form_5": 16,
-      "card_number": 3
-     },
-     "details": {
-      "lifetime_aw_wins": "1 AW win(s)",
-      "run_le_21": "20d",
-      "run_le_31": "20d",
-      "recent_form_5": "32531",
-      "card_number": "card #3"
-     },
-     "score": 23,
-     "today_result": "4th",
-     "today_pos": 4,
-     "rank": 4
+     "rank": 3,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Caledonian",
@@ -3108,7 +4580,9 @@
      "form": "551361",
      "days": 11,
      "lifetime_aw_wins": 2,
+     "market_rank": 5,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-09",
       "course": "Lingfield",
@@ -3120,25 +4594,111 @@
      "boxes": {
       "cd_winner": 5,
       "lifetime_aw_wins": 2,
+      "market_rank": 1,
+      "weight_drop": 2,
       "run_le_14": 3,
       "run_le_21": 2,
       "run_le_31": 1,
       "won_lto": 5,
-      "recent_form_5": 5
+      "recent_form_5": 5,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "lifetime_aw_wins": 2,
+      "market_rank": 5,
+      "weight_drop": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "won_lto": 1,
+      "recent_form_5": [
+       1
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "cd_winner": "1 C&D win(s)",
       "lifetime_aw_wins": "2 AW win(s)",
+      "market_rank": "5th favourite",
+      "weight_drop": "126lb today vs 134lb last time",
       "run_le_14": "11d",
       "run_le_21": "11d",
       "run_le_31": "11d",
       "won_lto": "won last time",
-      "recent_form_5": "1"
+      "recent_form_5": "1",
+      "jockey_course_form": "16.2% at Lingfield (11/68)"
      },
-     "score": 23,
+     "score": 29,
      "today_result": "3rd",
      "today_pos": 3,
-     "rank": 5
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Crossbar",
+     "cloth": 3,
+     "draw": 6,
+     "jockey": "H Crouch",
+     "jockey_claim": 0,
+     "trainer": "C G Cox",
+     "weight": "9-8",
+     "weight_lbs": 134,
+     "official_rating": 83,
+     "odds": "9/4",
+     "odds_dec": 3.25,
+     "age": 3,
+     "form": "13523",
+     "days": 20,
+     "lifetime_aw_wins": 1,
+     "market_rank": 1,
+     "headgear": [],
+     "headgear_codes": [],
+     "last_run": {
+      "date": "2026-11-30",
+      "course": "Kempton",
+      "distance": "",
+      "position": 3,
+      "class": "4",
+      "comment": "Dwelt, rear mid-division, pushed along and improved over 2f out, ridden and disputed second 1f out, kept on same pace"
+     },
+     "boxes": {
+      "lifetime_aw_wins": 1,
+      "market_rank": 5,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "recent_form_5": 16,
+      "card_number": 3
+     },
+     "units": {
+      "lifetime_aw_wins": 1,
+      "market_rank": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       3,
+       2,
+       5,
+       3,
+       1
+      ],
+      "card_number": 3
+     },
+     "details": {
+      "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "favourite",
+      "run_le_21": "20d",
+      "run_le_31": "20d",
+      "recent_form_5": "32531",
+      "card_number": "card #3"
+     },
+     "score": 28,
+     "today_result": "4th",
+     "today_pos": 4,
+     "rank": 5,
+     "is_favourite": true,
+     "value_pick": false
     },
     {
      "horse": "Bintaziza",
@@ -3156,7 +4716,9 @@
      "form": "114035",
      "days": 47,
      "lifetime_aw_wins": 2,
+     "market_rank": 6,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-03",
       "course": "Wolverhampton",
@@ -3170,6 +4732,17 @@
       "recent_form_5": 11,
       "card_number": 2
      },
+     "units": {
+      "lifetime_aw_wins": 2,
+      "recent_form_5": [
+       5,
+       3,
+       0,
+       4,
+       1
+      ],
+      "card_number": 4
+     },
      "details": {
       "lifetime_aw_wins": "2 AW win(s)",
       "recent_form_5": "531941",
@@ -3178,7 +4751,9 @@
      "score": 15,
      "today_result": "5th",
      "today_pos": 5,
-     "rank": 6
+     "rank": 6,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Rogue Encore",
@@ -3196,7 +4771,9 @@
      "form": "509065",
      "days": 65,
      "lifetime_aw_wins": 3,
+     "market_rank": 7,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-10-16",
       "course": "Newcastle",
@@ -3210,6 +4787,17 @@
       "recent_form_5": 1,
       "card_number": 1
      },
+     "units": {
+      "lifetime_aw_wins": 3,
+      "recent_form_5": [
+       5,
+       0,
+       0,
+       0,
+       0
+      ],
+      "card_number": 5
+     },
      "details": {
       "lifetime_aw_wins": "3 AW win(s)",
       "recent_form_5": "5614910",
@@ -3218,7 +4806,9 @@
      "score": 5,
      "today_result": "7th",
      "today_pos": 7,
-     "rank": 7
+     "rank": 7,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   },
@@ -3242,6 +4832,36 @@
     "fallback": false,
     "qualifiers": 31
    },
+   "top_trainer": {
+    "month": "2026-12",
+    "top_trainer": "R A Teal",
+    "trainer_key": "rateal",
+    "runs": 15,
+    "wins": 4,
+    "win_pct": 26.7,
+    "min_runs": 15,
+    "fallback": false
+   },
+   "top_pick": {
+    "horse": "Freda",
+    "cloth": 1,
+    "odds": "17/2",
+    "odds_dec": 9.5,
+    "score": 23,
+    "market_rank": 3,
+    "value_pick": true,
+    "today_pos": 2,
+    "today_result": "2nd"
+   },
+   "market_fav": {
+    "horse": "Oppenheimer",
+    "cloth": 7,
+    "odds": "6/4",
+    "odds_dec": 2.5,
+    "score": 18,
+    "today_pos": 8,
+    "today_result": "8th"
+   },
    "runners": [
     {
      "horse": "Freda",
@@ -3259,7 +4879,9 @@
      "form": "615459",
      "days": 72,
      "lifetime_aw_wins": 1,
+     "market_rank": 3,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-10-09",
       "course": "Kempton",
@@ -3270,162 +4892,40 @@
      },
      "boxes": {
       "lifetime_aw_wins": 1,
+      "market_rank": 3,
       "top_weight": 2,
       "dropped_grade": 3,
       "recent_form_5": 9,
       "card_number": 5
      },
+     "units": {
+      "lifetime_aw_wins": 1,
+      "market_rank": 3,
+      "top_weight": 1,
+      "dropped_grade": 1,
+      "recent_form_5": [
+       0,
+       5,
+       4,
+       5,
+       1
+      ],
+      "card_number": 1
+     },
      "details": {
       "lifetime_aw_wins": "1 AW win(s)",
+      "market_rank": "3rd favourite",
       "top_weight": "10-0",
       "dropped_grade": "Cl5 → Cl6",
       "recent_form_5": "95451",
       "card_number": "card #1"
      },
-     "score": 20,
+     "score": 23,
      "today_result": "2nd",
      "today_pos": 2,
-     "rank": 1
-    },
-    {
-     "horse": "Wind Summer",
-     "cloth": 12,
-     "draw": 3,
-     "jockey": "Jack Dace",
-     "jockey_claim": 5,
-     "trainer": "L A Dace",
-     "weight": "9-5",
-     "weight_lbs": 131,
-     "official_rating": 58,
-     "odds": "33/1",
-     "odds_dec": 34.0,
-     "age": 3,
-     "form": "140007",
-     "days": 11,
-     "lifetime_aw_wins": 1,
-     "headgear": [],
-     "last_run": {
-      "date": "2026-11-21",
-      "course": "Lingfield",
-      "distance": "",
-      "position": 10,
-      "class": "5",
-      "comment": "In touch, ridden 3f out, no impression final 2f"
-     },
-     "boxes": {
-      "lifetime_aw_wins": 1,
-      "claimer": 2,
-      "dropped_grade": 3,
-      "run_le_14": 3,
-      "run_le_21": 2,
-      "run_le_31": 1,
-      "recent_form_5": 7
-     },
-     "details": {
-      "lifetime_aw_wins": "1 AW win(s)",
-      "claimer": "5lb claim",
-      "dropped_grade": "Cl5 → Cl6",
-      "run_le_14": "11d",
-      "run_le_21": "11d",
-      "run_le_31": "11d",
-      "recent_form_5": "10111241"
-     },
-     "score": 19,
-     "today_result": "13th",
-     "today_pos": 13,
-     "rank": 2
-    },
-    {
-     "horse": "Platinum Prince",
-     "cloth": 6,
-     "draw": 6,
-     "jockey": "Jason Watson",
-     "jockey_claim": 0,
-     "trainer": "Jamie & Josh Moore",
-     "weight": "9-10",
-     "weight_lbs": 136,
-     "official_rating": 61,
-     "odds": "18/1",
-     "odds_dec": 19.0,
-     "age": 9,
-     "form": "545247",
-     "days": 59,
-     "lifetime_aw_wins": 2,
-     "headgear": [
-      "Blinkers"
-     ],
-     "last_run": {
-      "date": "2026-10-22",
-      "course": "Newmarket",
-      "distance": "1m",
-      "position": 7,
-      "class": "5",
-      "comment": "Switched left to race near side soon after start, held up in rear, headway 2f out, plugged on one pace final furlong"
-     },
-     "boxes": {
-      "cd_winner": 5,
-      "distance_winner": 3,
-      "course_winner": 3,
-      "lifetime_aw_wins": 2,
-      "dropped_grade": 3
-     },
-     "details": {
-      "cd_winner": "1 C&D win(s)",
-      "distance_winner": "1 distance win(s)",
-      "course_winner": "1 course win(s)",
-      "lifetime_aw_wins": "2 AW win(s)",
-      "dropped_grade": "Cl5 → Cl6"
-     },
-     "score": 16,
-     "today_result": "12th",
-     "today_pos": 12,
-     "rank": 3
-    },
-    {
-     "horse": "Somkiyr",
-     "cloth": 2,
-     "draw": 11,
-     "jockey": "Rhys Clutterbuck",
-     "jockey_claim": 0,
-     "trainer": "A Irvine",
-     "weight": "9-13",
-     "weight_lbs": 139,
-     "official_rating": 64,
-     "odds": "7/1",
-     "odds_dec": 8.0,
-     "age": 5,
-     "form": "886042",
-     "days": 19,
-     "lifetime_aw_wins": 0,
-     "headgear": [
-      "Blinkers"
-     ],
-     "last_run": {
-      "date": "2026-12-01",
-      "course": "Kempton",
-      "distance": "1m 2f 219y",
-      "position": 2,
-      "class": "6",
-      "comment": "Tracked leaders, pushed along 2f out, led over 1f out, soon headed and no extra"
-     },
-     "boxes": {
-      "dropped_distance": 3,
-      "run_le_21": 2,
-      "run_le_31": 1,
-      "recent_form_5": 4,
-      "card_number": 4
-     },
-     "details": {
-      "dropped_distance": "-1.00f",
-      "run_le_21": "19d",
-      "run_le_31": "19d",
-      "recent_form_5": "2",
-      "card_number": "card #2"
-     },
-     "score": 14,
-     "today_result": "3rd",
-     "today_pos": 3,
-     "rank": 4
+     "rank": 1,
+     "is_favourite": false,
+     "value_pick": true
     },
     {
      "horse": "Star Of Dubai",
@@ -3443,7 +4943,9 @@
      "form": "86-9500",
      "days": 25,
      "lifetime_aw_wins": 0,
+     "market_rank": 9,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-25",
       "course": "Kempton",
@@ -3455,21 +4957,165 @@
      "boxes": {
       "dropped_grade": 3,
       "dropped_distance": 3,
+      "mark_drop": 3,
       "run_le_31": 1,
       "top_jockey_month": 4,
+      "jockey_course_form": 3,
+      "card_number": 3
+     },
+     "units": {
+      "dropped_grade": 1,
+      "dropped_distance": 1,
+      "mark_drop": 1,
+      "run_le_31": 1,
+      "top_jockey_month": 1,
+      "jockey_course_form": 1,
       "card_number": 3
      },
      "details": {
       "dropped_grade": "Cl5 → Cl6",
       "dropped_distance": "-1.00f",
+      "mark_drop": "OR 65 → 63 (-2lb)",
       "run_le_31": "25d",
       "top_jockey_month": "Billy Loughnane 32.0%",
+      "jockey_course_form": "18.6% at Lingfield (24/129)",
       "card_number": "card #3"
      },
-     "score": 14,
+     "score": 20,
      "today_result": "10th",
      "today_pos": 10,
-     "rank": 5
+     "rank": 2,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Platinum Prince",
+     "cloth": 6,
+     "draw": 6,
+     "jockey": "Jason Watson",
+     "jockey_claim": 0,
+     "trainer": "Jamie & Josh Moore",
+     "weight": "9-10",
+     "weight_lbs": 136,
+     "official_rating": 61,
+     "odds": "18/1",
+     "odds_dec": 19.0,
+     "age": 9,
+     "form": "545247",
+     "days": 59,
+     "lifetime_aw_wins": 2,
+     "market_rank": 10,
+     "headgear": [
+      "Blinkers"
+     ],
+     "headgear_codes": [
+      "b"
+     ],
+     "last_run": {
+      "date": "2026-10-22",
+      "course": "Newmarket",
+      "distance": "1m",
+      "position": 7,
+      "class": "5",
+      "comment": "Switched left to race near side soon after start, held up in rear, headway 2f out, plugged on one pace final furlong"
+     },
+     "boxes": {
+      "cd_winner": 5,
+      "distance_winner": 3,
+      "course_winner": 3,
+      "lifetime_aw_wins": 2,
+      "dropped_grade": 3,
+      "mark_drop": 3
+     },
+     "units": {
+      "cd_winner": 1,
+      "distance_winner": 1,
+      "course_winner": 1,
+      "lifetime_aw_wins": 2,
+      "dropped_grade": 1,
+      "mark_drop": 1
+     },
+     "details": {
+      "cd_winner": "1 C&D win(s)",
+      "distance_winner": "1 distance win(s)",
+      "course_winner": "1 course win(s)",
+      "lifetime_aw_wins": "2 AW win(s)",
+      "dropped_grade": "Cl5 → Cl6",
+      "mark_drop": "OR 63 → 61 (-2lb)"
+     },
+     "score": 19,
+     "today_result": "12th",
+     "today_pos": 12,
+     "rank": 3,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Wind Summer",
+     "cloth": 12,
+     "draw": 3,
+     "jockey": "Jack Dace",
+     "jockey_claim": 5,
+     "trainer": "L A Dace",
+     "weight": "9-5",
+     "weight_lbs": 131,
+     "official_rating": 58,
+     "odds": "33/1",
+     "odds_dec": 34.0,
+     "age": 3,
+     "form": "140007",
+     "days": 11,
+     "lifetime_aw_wins": 1,
+     "market_rank": 12,
+     "headgear": [],
+     "headgear_codes": [],
+     "last_run": {
+      "date": "2026-11-21",
+      "course": "Lingfield",
+      "distance": "",
+      "position": 10,
+      "class": "5",
+      "comment": "In touch, ridden 3f out, no impression final 2f"
+     },
+     "boxes": {
+      "lifetime_aw_wins": 1,
+      "claimer": 2,
+      "dropped_grade": 3,
+      "run_le_14": 3,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "recent_form_5": 7
+     },
+     "units": {
+      "lifetime_aw_wins": 1,
+      "claimer": 1,
+      "dropped_grade": 1,
+      "run_le_14": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       0,
+       0,
+       0,
+       4,
+       1
+      ]
+     },
+     "details": {
+      "lifetime_aw_wins": "1 AW win(s)",
+      "claimer": "5lb claim",
+      "dropped_grade": "Cl5 → Cl6",
+      "run_le_14": "11d",
+      "run_le_21": "11d",
+      "run_le_31": "11d",
+      "recent_form_5": "10111241"
+     },
+     "score": 19,
+     "today_result": "13th",
+     "today_pos": 13,
+     "rank": 4,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Oppenheimer",
@@ -3487,7 +5133,9 @@
      "form": "031144",
      "days": 17,
      "lifetime_aw_wins": 2,
+     "market_rank": 1,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-12-03",
       "course": "Chelmsford City",
@@ -3498,22 +5146,103 @@
      },
      "boxes": {
       "lifetime_aw_wins": 2,
+      "market_rank": 5,
       "dropped_grade": 3,
       "run_le_21": 2,
       "run_le_31": 1,
-      "recent_form_5": 2
+      "recent_form_5": 2,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "lifetime_aw_wins": 2,
+      "market_rank": 1,
+      "dropped_grade": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       4
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "lifetime_aw_wins": "2 AW win(s)",
+      "market_rank": "favourite",
       "dropped_grade": "Cl4 → Cl6",
       "run_le_21": "17d",
       "run_le_31": "17d",
-      "recent_form_5": "4"
+      "recent_form_5": "4",
+      "jockey_course_form": "22.4% at Lingfield (19/85)"
      },
-     "score": 10,
+     "score": 18,
      "today_result": "8th",
      "today_pos": 8,
-     "rank": 6
+     "rank": 5,
+     "is_favourite": true,
+     "value_pick": false
+    },
+    {
+     "horse": "Somkiyr",
+     "cloth": 2,
+     "draw": 11,
+     "jockey": "Rhys Clutterbuck",
+     "jockey_claim": 0,
+     "trainer": "A Irvine",
+     "weight": "9-13",
+     "weight_lbs": 139,
+     "official_rating": 64,
+     "odds": "7/1",
+     "odds_dec": 8.0,
+     "age": 5,
+     "form": "886042",
+     "days": 19,
+     "lifetime_aw_wins": 0,
+     "market_rank": 2,
+     "headgear": [
+      "Blinkers"
+     ],
+     "headgear_codes": [
+      "b"
+     ],
+     "last_run": {
+      "date": "2026-12-01",
+      "course": "Kempton",
+      "distance": "1m 2f 219y",
+      "position": 2,
+      "class": "6",
+      "comment": "Tracked leaders, pushed along 2f out, led over 1f out, soon headed and no extra"
+     },
+     "boxes": {
+      "market_rank": 4,
+      "dropped_distance": 3,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "recent_form_5": 4,
+      "card_number": 4
+     },
+     "units": {
+      "market_rank": 2,
+      "dropped_distance": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "recent_form_5": [
+       2
+      ],
+      "card_number": 2
+     },
+     "details": {
+      "market_rank": "2nd favourite",
+      "dropped_distance": "-1.00f",
+      "run_le_21": "19d",
+      "run_le_31": "19d",
+      "recent_form_5": "2",
+      "card_number": "card #2"
+     },
+     "score": 18,
+     "today_result": "3rd",
+     "today_pos": 3,
+     "rank": 6,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Crimson Rambler",
@@ -3531,8 +5260,12 @@
      "form": "255365",
      "days": 46,
      "lifetime_aw_wins": 2,
+     "market_rank": 4,
      "headgear": [
       "Blinkers"
+     ],
+     "headgear_codes": [
+      "b"
      ],
      "last_run": {
       "date": "2026-11-04",
@@ -3544,216 +5277,34 @@
      },
      "boxes": {
       "lifetime_aw_wins": 2,
-      "recent_form_5": 6
+      "market_rank": 2,
+      "recent_form_5": 6,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "lifetime_aw_wins": 2,
+      "market_rank": 4,
+      "recent_form_5": [
+       5,
+       0,
+       3,
+       5,
+       5
+      ],
+      "jockey_course_form": 1
      },
      "details": {
       "lifetime_aw_wins": "2 AW win(s)",
-      "recent_form_5": "56355"
+      "market_rank": "4th favourite",
+      "recent_form_5": "56355",
+      "jockey_course_form": "16.2% at Lingfield (11/68)"
      },
-     "score": 8,
+     "score": 13,
      "today_result": "1st",
      "today_pos": 1,
-     "rank": 7
-    },
-    {
-     "horse": "Golden Circet",
-     "cloth": 4,
-     "draw": 5,
-     "jockey": "Finley Marsh",
-     "jockey_claim": 0,
-     "trainer": "J & S Best",
-     "weight": "9-11",
-     "weight_lbs": 137,
-     "official_rating": 62,
-     "odds": "12/1",
-     "odds_dec": 13.0,
-     "age": 6,
-     "form": "568850",
-     "days": 51,
-     "lifetime_aw_wins": 0,
-     "headgear": [],
-     "last_run": {
-      "date": "2026-10-30",
-      "course": "Newmarket",
-      "distance": "1m 1f",
-      "position": 12,
-      "class": "5",
-      "comment": "Raced centre, prominent, shaken up over 2f out, soon weakened"
-     },
-     "boxes": {
-      "distance_winner": 3,
-      "dropped_grade": 3,
-      "card_number": 2
-     },
-     "details": {
-      "distance_winner": "2 distance win(s)",
-      "dropped_grade": "Cl5 → Cl6",
-      "card_number": "card #4"
-     },
-     "score": 8,
-     "today_result": "4th",
-     "today_pos": 4,
-     "rank": 8
-    },
-    {
-     "horse": "Senor Campanaro",
-     "cloth": 8,
-     "draw": 9,
-     "jockey": "L Morris",
-     "jockey_claim": 0,
-     "trainer": "D Killahena & G McPherson",
-     "weight": "9-9",
-     "weight_lbs": 135,
-     "official_rating": 62,
-     "odds": "12/1",
-     "odds_dec": 13.0,
-     "age": 3,
-     "form": "1-08296",
-     "days": 16,
-     "lifetime_aw_wins": 1,
-     "headgear": [],
-     "last_run": {
-      "date": "2026-12-04",
-      "course": "Newcastle",
-      "distance": "1m 2f 42y",
-      "position": 6,
-      "class": "6",
-      "comment": "Close up with leaders, switched right and ridden over 1f out, pulled hard but kept on inside final furlong, no extra final 110yds"
-     },
-     "boxes": {
-      "lifetime_aw_wins": 1,
-      "time_of_year": 3,
-      "run_le_21": 2,
-      "run_le_31": 1
-     },
-     "details": {
-      "lifetime_aw_wins": "1 AW win(s)",
-      "time_of_year": "1 prior December AW hcp win(s)",
-      "run_le_21": "16d",
-      "run_le_31": "16d"
-     },
-     "score": 7,
-     "today_result": "9th",
-     "today_pos": 9,
-     "rank": 9
-    },
-    {
-     "horse": "Bobacious",
-     "cloth": 5,
-     "draw": 13,
-     "jockey": "Ashley Lewis",
-     "jockey_claim": 3,
-     "trainer": "M R Hoad",
-     "weight": "9-11",
-     "weight_lbs": 137,
-     "official_rating": 62,
-     "odds": "40/1",
-     "odds_dec": 41.0,
-     "age": 6,
-     "form": "651769",
-     "days": 46,
-     "lifetime_aw_wins": 0,
-     "headgear": [],
-     "last_run": {
-      "date": "2026-11-04",
-      "course": "Kempton",
-      "distance": "1m",
-      "position": 9,
-      "class": "6",
-      "comment": "Led narrowly, headed 4f out, ridden and weakened over 2f out"
-     },
-     "boxes": {
-      "distance_winner": 3,
-      "claimer": 2,
-      "card_number": 1
-     },
-     "details": {
-      "distance_winner": "5 distance win(s)",
-      "claimer": "3lb claim",
-      "card_number": "card #5"
-     },
-     "score": 6,
-     "today_result": "14th",
-     "today_pos": 14,
-     "rank": 10
-    },
-    {
-     "horse": "Phidias Ovation",
-     "cloth": 14,
-     "draw": 1,
-     "jockey": "D Egan",
-     "jockey_claim": 0,
-     "trainer": "D Flood",
-     "weight": "8-9",
-     "weight_lbs": 121,
-     "official_rating": 45,
-     "odds": "80/1",
-     "odds_dec": 81.0,
-     "age": 4,
-     "form": "070007",
-     "days": 18,
-     "lifetime_aw_wins": 0,
-     "headgear": [
-      "Tongue strap"
-     ],
-     "last_run": {
-      "date": "2026-12-02",
-      "course": "Southwell",
-      "distance": "7f 14y",
-      "position": 7,
-      "class": "6",
-      "comment": "Mounted in chute, went to post early, towards rear, pushed along over 2f out, never on terms"
-     },
-     "boxes": {
-      "run_le_21": 2,
-      "run_le_31": 1
-     },
-     "details": {
-      "run_le_21": "18d",
-      "run_le_31": "18d"
-     },
-     "score": 3,
-     "today_result": "11th",
-     "today_pos": 11,
-     "rank": 11
-    },
-    {
-     "horse": "John Harrison",
-     "cloth": 11,
-     "draw": 2,
-     "jockey": "S M Levey",
-     "jockey_claim": 0,
-     "trainer": "A King",
-     "weight": "9-7",
-     "weight_lbs": 133,
-     "official_rating": 60,
-     "odds": "12/1",
-     "odds_dec": 13.0,
-     "age": 3,
-     "form": "433399",
-     "days": 27,
-     "lifetime_aw_wins": 0,
-     "headgear": [
-      "Visor"
-     ],
-     "last_run": {
-      "date": "2026-11-23",
-      "course": "Kempton",
-      "distance": "2m",
-      "position": 8,
-      "class": "4",
-      "comment": "Held up towards rear, no real headway before 2 out"
-     },
-     "boxes": {
-      "run_le_31": 1
-     },
-     "details": {
-      "run_le_31": "27d"
-     },
-     "score": 1,
-     "today_result": "5th",
-     "today_pos": 5,
-     "rank": 12
+     "rank": 7,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Adores",
@@ -3771,7 +5322,9 @@
      "form": "070-495",
      "days": 195,
      "lifetime_aw_wins": 0,
+     "market_rank": 11,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-06-08",
       "course": "Leicester",
@@ -3781,15 +5334,246 @@
       "comment": "Midfield, ridden over 3f out, no impression over 1f out"
      },
      "boxes": {
-      "recent_form_5": 1
+      "mark_drop": 3,
+      "weight_drop": 2,
+      "recent_form_5": 1,
+      "jockey_course_form": 3,
+      "top_trainer_month": 4
+     },
+     "units": {
+      "mark_drop": 1,
+      "weight_drop": 1,
+      "recent_form_5": [
+       5
+      ],
+      "jockey_course_form": 1,
+      "top_trainer_month": 1
      },
      "details": {
-      "recent_form_5": "5"
+      "mark_drop": "OR 55 → 53 (-2lb)",
+      "weight_drop": "126lb today vs 130lb last time",
+      "recent_form_5": "5",
+      "jockey_course_form": "16.1% at Lingfield (10/62)",
+      "top_trainer_month": "R A Teal 26.7% (4/15)"
      },
-     "score": 1,
+     "score": 13,
      "today_result": "6th",
      "today_pos": 6,
-     "rank": 13
+     "rank": 8,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Golden Circet",
+     "cloth": 4,
+     "draw": 5,
+     "jockey": "Finley Marsh",
+     "jockey_claim": 0,
+     "trainer": "J & S Best",
+     "weight": "9-11",
+     "weight_lbs": 137,
+     "official_rating": 62,
+     "odds": "12/1",
+     "odds_dec": 13.0,
+     "age": 6,
+     "form": "568850",
+     "days": 51,
+     "lifetime_aw_wins": 0,
+     "market_rank": 6,
+     "headgear": [],
+     "headgear_codes": [],
+     "last_run": {
+      "date": "2026-10-30",
+      "course": "Newmarket",
+      "distance": "1m 1f",
+      "position": 12,
+      "class": "5",
+      "comment": "Raced centre, prominent, shaken up over 2f out, soon weakened"
+     },
+     "boxes": {
+      "distance_winner": 3,
+      "dropped_grade": 3,
+      "mark_drop": 3,
+      "card_number": 2
+     },
+     "units": {
+      "distance_winner": 1,
+      "dropped_grade": 1,
+      "mark_drop": 1,
+      "card_number": 4
+     },
+     "details": {
+      "distance_winner": "2 distance win(s)",
+      "dropped_grade": "Cl5 → Cl6",
+      "mark_drop": "OR 64 → 62 (-2lb)",
+      "card_number": "card #4"
+     },
+     "score": 11,
+     "today_result": "4th",
+     "today_pos": 4,
+     "rank": 9,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Senor Campanaro",
+     "cloth": 8,
+     "draw": 9,
+     "jockey": "L Morris",
+     "jockey_claim": 0,
+     "trainer": "D Killahena & G McPherson",
+     "weight": "9-9",
+     "weight_lbs": 135,
+     "official_rating": 62,
+     "odds": "12/1",
+     "odds_dec": 13.0,
+     "age": 3,
+     "form": "1-08296",
+     "days": 16,
+     "lifetime_aw_wins": 1,
+     "market_rank": 7,
+     "headgear": [],
+     "headgear_codes": [],
+     "last_run": {
+      "date": "2026-12-04",
+      "course": "Newcastle",
+      "distance": "1m 2f 42y",
+      "position": 6,
+      "class": "6",
+      "comment": "Close up with leaders, switched right and ridden over 1f out, pulled hard but kept on inside final furlong, no extra final 110yds"
+     },
+     "boxes": {
+      "lifetime_aw_wins": 1,
+      "time_of_year": 3,
+      "run_le_21": 2,
+      "run_le_31": 1,
+      "jockey_course_form": 3
+     },
+     "units": {
+      "lifetime_aw_wins": 1,
+      "time_of_year": 1,
+      "run_le_21": 1,
+      "run_le_31": 1,
+      "jockey_course_form": 1
+     },
+     "details": {
+      "lifetime_aw_wins": "1 AW win(s)",
+      "time_of_year": "1 prior December AW hcp win(s)",
+      "run_le_21": "16d",
+      "run_le_31": "16d",
+      "jockey_course_form": "18.3% at Lingfield (43/235)"
+     },
+     "score": 10,
+     "today_result": "9th",
+     "today_pos": 9,
+     "rank": 10,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Bobacious",
+     "cloth": 5,
+     "draw": 13,
+     "jockey": "Ashley Lewis",
+     "jockey_claim": 3,
+     "trainer": "M R Hoad",
+     "weight": "9-11",
+     "weight_lbs": 137,
+     "official_rating": 62,
+     "odds": "40/1",
+     "odds_dec": 41.0,
+     "age": 6,
+     "form": "651769",
+     "days": 46,
+     "lifetime_aw_wins": 0,
+     "market_rank": 13,
+     "headgear": [],
+     "headgear_codes": [],
+     "last_run": {
+      "date": "2026-11-04",
+      "course": "Kempton",
+      "distance": "1m",
+      "position": 9,
+      "class": "6",
+      "comment": "Led narrowly, headed 4f out, ridden and weakened over 2f out"
+     },
+     "boxes": {
+      "distance_winner": 3,
+      "claimer": 2,
+      "mark_drop": 3,
+      "card_number": 1
+     },
+     "units": {
+      "distance_winner": 1,
+      "claimer": 1,
+      "mark_drop": 1,
+      "card_number": 5
+     },
+     "details": {
+      "distance_winner": "5 distance win(s)",
+      "claimer": "3lb claim",
+      "mark_drop": "OR 64 → 62 (-2lb)",
+      "card_number": "card #5"
+     },
+     "score": 9,
+     "today_result": "14th",
+     "today_pos": 14,
+     "rank": 11,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "Phidias Ovation",
+     "cloth": 14,
+     "draw": 1,
+     "jockey": "D Egan",
+     "jockey_claim": 0,
+     "trainer": "D Flood",
+     "weight": "8-9",
+     "weight_lbs": 121,
+     "official_rating": 45,
+     "odds": "80/1",
+     "odds_dec": 81.0,
+     "age": 4,
+     "form": "070007",
+     "days": 18,
+     "lifetime_aw_wins": 0,
+     "market_rank": 14,
+     "headgear": [
+      "Tongue strap"
+     ],
+     "headgear_codes": [
+      "t"
+     ],
+     "last_run": {
+      "date": "2026-12-02",
+      "course": "Southwell",
+      "distance": "7f 14y",
+      "position": 7,
+      "class": "6",
+      "comment": "Mounted in chute, went to post early, towards rear, pushed along over 2f out, never on terms"
+     },
+     "boxes": {
+      "weight_drop": 2,
+      "run_le_21": 2,
+      "run_le_31": 1
+     },
+     "units": {
+      "weight_drop": 1,
+      "run_le_21": 1,
+      "run_le_31": 1
+     },
+     "details": {
+      "weight_drop": "121lb today vs 126lb last time",
+      "run_le_21": "18d",
+      "run_le_31": "18d"
+     },
+     "score": 5,
+     "today_result": "11th",
+     "today_pos": 11,
+     "rank": 12,
+     "is_favourite": false,
+     "value_pick": false
     },
     {
      "horse": "Don Pablo Colina",
@@ -3807,7 +5591,9 @@
      "form": "56834",
      "days": 35,
      "lifetime_aw_wins": 0,
+     "market_rank": 5,
      "headgear": [],
+     "headgear_codes": [],
      "last_run": {
       "date": "2026-11-15",
       "course": "Fontwell",
@@ -3816,12 +5602,74 @@
       "class": "4",
       "comment": "Took keen hold, held up in rear, headway before 3rd, not fluent 4th, mistake 6th, weakened before 3 out, pulled up before 2 out"
      },
-     "boxes": {},
-     "details": {},
-     "score": 0,
+     "boxes": {
+      "market_rank": 1,
+      "weight_drop": 2
+     },
+     "units": {
+      "market_rank": 5,
+      "weight_drop": 1
+     },
+     "details": {
+      "market_rank": "5th favourite",
+      "weight_drop": "134lb today vs 154lb last time"
+     },
+     "score": 3,
      "today_result": "7th",
      "today_pos": 7,
-     "rank": 14
+     "rank": 13,
+     "is_favourite": false,
+     "value_pick": false
+    },
+    {
+     "horse": "John Harrison",
+     "cloth": 11,
+     "draw": 2,
+     "jockey": "S M Levey",
+     "jockey_claim": 0,
+     "trainer": "A King",
+     "weight": "9-7",
+     "weight_lbs": 133,
+     "official_rating": 60,
+     "odds": "12/1",
+     "odds_dec": 13.0,
+     "age": 3,
+     "form": "433399",
+     "days": 27,
+     "lifetime_aw_wins": 0,
+     "market_rank": 8,
+     "headgear": [
+      "Visor"
+     ],
+     "headgear_codes": [
+      "v"
+     ],
+     "last_run": {
+      "date": "2026-11-23",
+      "course": "Kempton",
+      "distance": "2m",
+      "position": 8,
+      "class": "4",
+      "comment": "Held up towards rear, no real headway before 2 out"
+     },
+     "boxes": {
+      "weight_drop": 2,
+      "run_le_31": 1
+     },
+     "units": {
+      "weight_drop": 1,
+      "run_le_31": 1
+     },
+     "details": {
+      "weight_drop": "133lb today vs 154lb last time",
+      "run_le_31": "27d"
+     },
+     "score": 3,
+     "today_result": "5th",
+     "today_pos": 5,
+     "rank": 14,
+     "is_favourite": false,
+     "value_pick": false
     }
    ]
   }
