@@ -808,6 +808,7 @@ ${edgeHtml}
   ${lr ? `<b>${esc(lr.date || "")} · ${esc(lr.course || "")} ${esc(lr.distance || "")} · ${esc(lr.position != null ? ordinal(lr.position) || lr.position : "?")}${lr.class ? ` · Cl${esc(lr.class)}` : ""}</b>
   <p>${esc(lr.comment || "No comment recorded.")}</p>` : `<p>No previous run recorded.</p>`}
 </div>
+${r.commentary ? `<h3>Racecard / Timeform remark</h3><div class="rd-last"><p style="margin-top:0">${esc(r.commentary)}</p></div>` : ""}
 <div class="preset-row" style="margin-top:14px"><button type="button" class="preset-btn" data-close="1">Close breakdown</button></div>`;
   }
 

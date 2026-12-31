@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2026-12-29",
  "date_long": "Tuesday 29 December 2026",
- "generated_at": "2026-12-31T21:27:34+00:00",
+ "generated_at": "2026-12-31T21:39:48+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -694,6 +694,7 @@
      "days": 8,
      "lifetime_aw_wins": 3,
      "market_rank": 1,
+     "commentary": "Gradually found his feet for this yard, winning 3 times on all-weather this autumn, including C&D. Creditable third of 12 in handicap at this course (1½m, 7/1) 8 days ago and will be suited by the step back up in trip.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -776,6 +777,7 @@
      "days": 25,
      "lifetime_aw_wins": 4,
      "market_rank": 2,
+     "commentary": "Positive start for the Grant Tuer yard, winning for a third time in his last 5 starts when seeing off 9 rivals at Newcastle (2m) 25 days ago. Raised another 3 lb but still much respected.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -855,6 +857,7 @@
      "days": 34,
      "lifetime_aw_wins": 3,
      "market_rank": 7,
+     "commentary": "A 3-time C&D winner in 2026, the latest in July. His last couple of hurdle efforts have been disappointing so needs a return to the Flat to spark a revival.",
      "headgear": [
       "Cheek pieces",
       "Tongue strap"
@@ -943,6 +946,7 @@
      "days": 20,
      "lifetime_aw_wins": 10,
      "market_rank": 3,
+     "commentary": "Course winner who served notice that he's ready to add to his tally when narrowly denied at Kempton (1½m) 20 days ago. Leading claims.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1025,6 +1029,7 @@
      "days": 12,
      "lifetime_aw_wins": 0,
      "market_rank": 4,
+     "commentary": "Two wins in the spring. Lost his way subsequently but took a step back in the right direction back from a break with a visor added (retained) when fourth of 8 at Lingfield (2m) 12 days ago. Needs to build on that.",
      "headgear": [
       "Visor"
      ],
@@ -1105,6 +1110,7 @@
      "days": 15,
      "lifetime_aw_wins": 0,
      "market_rank": 5,
+     "commentary": "10/3, first run since leaving Hughie Morrison when seventh of 9 in handicap at this course (16.5f) 15 days ago. Visored first time on the back of that. The sort this yard will get the best out of before long.",
      "headgear": [
       "Visor"
      ],
@@ -1182,6 +1188,7 @@
      "days": 27,
      "lifetime_aw_wins": 3,
      "market_rank": 6,
+     "commentary": "Course winner. Five wins from 18 runs this year, the latest at Lingfield in August. Respectable fifth of 9 in handicap at Southwell (1¾m) 27 days ago.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1305,6 +1312,7 @@
      "days": 22,
      "lifetime_aw_wins": 2,
      "market_rank": 1,
+     "commentary": "Not seen out this season until October but landed 9-runner handicap over C&D 22 days ago. Up 4 lb but scored cosily there and another bold showing is on the cards.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1387,6 +1395,7 @@
      "days": 10,
      "lifetime_aw_wins": 3,
      "market_rank": 4,
+     "commentary": "Gained a second success of the season at Chelmsford in December. Not disgraced when a close sixth of 8 in handicap here (5f) 10 days ago. Possibilities.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1466,6 +1475,7 @@
      "days": 12,
      "lifetime_aw_wins": 0,
      "market_rank": 2,
+     "commentary": "Yet to score this season but looked better than ever when a head second of 7 in handicap at Lingfield (6f, all-weather) 12 days ago. Very much one to consider nudged up 1 lb.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1539,6 +1549,7 @@
      "days": 155,
      "lifetime_aw_wins": 0,
      "market_rank": 5,
+     "commentary": "Made a highly encouraging start for new yard when placed here and at Nottingham in the spring but disappointed twice after. Has since had a breathing operation and also fitted with a first-time tongue tie.",
      "headgear": [
       "Tongue strap"
      ],
@@ -1610,6 +1621,7 @@
      "days": 24,
      "lifetime_aw_wins": 0,
      "market_rank": 3,
+     "commentary": "Doubled his tally for 2026 at Windsor in July but largely below par since and only sixth of 9 in handicap at Newcastle (5f) 24 days ago. Hood goes on for the first time.",
      "headgear": [
       "Hood"
      ],
@@ -1681,6 +1693,7 @@
      "days": 27,
      "lifetime_aw_wins": 1,
      "market_rank": 6,
+     "commentary": "Scored at Chepstow in May but arrives out of sorts, last of 9 in handicap at Southwell (6f) 27 days ago.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1804,6 +1817,7 @@
      "days": 3,
      "lifetime_aw_wins": 1,
      "market_rank": 1,
+     "commentary": "Stamina questioned over 7f at Kempton but found improvement when dropped to minimum trip on second start for current yard, winning a novice by 5 lengths here 3 days ago. Now makes nursery debut back up to 6f under a penalty but has the pedigree to go on improving.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1891,6 +1905,7 @@
      "days": 15,
      "lifetime_aw_wins": 0,
      "market_rank": 3,
+     "commentary": "Ran his best race when second of 9 over C&D in November but not so good when third of 6 at Lingfield 15 days ago. Place claims back at this venue and eased back slightly in grade.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -1961,6 +1976,7 @@
      "days": 12,
      "lifetime_aw_wins": 0,
      "market_rank": 9,
+     "commentary": "Won ordinary nursery at Chepstow over 6f in July but was then off for 5 months before finishing last of 4 over 5f at Chelmsford 12 days ago. Possibly needed that run and is now back up to 6f but progress required.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2034,6 +2050,7 @@
      "days": 21,
      "lifetime_aw_wins": 1,
      "market_rank": 8,
+     "commentary": "Won at Lingfield in August and was consistent after for Harry Charlton. Not so good on debut for this yard when fourth of 12 in a handicap at Wolverhampton last time, but that came over 7f and now drops back to 6f, though draw isn't helpful.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2104,6 +2121,7 @@
      "days": 21,
      "lifetime_aw_wins": 1,
      "market_rank": 2,
+     "commentary": "Off the mark in a 6f handicap at Lingfield 35 days ago when dropped in grade and backed it up with second of 8 at Southwell this month, just bumping into an improver. Can be competitive again off this mark.",
      "headgear": [
       "Hood",
       "Tongue strap"
@@ -2177,6 +2195,7 @@
      "days": 22,
      "lifetime_aw_wins": 0,
      "market_rank": 4,
+     "commentary": "Shaped well when third of 7 on nursery debut over 5f at Lingfield 22 days ago, slowly into stride and short of room 2f out but finished well. Can improve back up in trip with a cleaner run.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2240,6 +2259,7 @@
      "days": 8,
      "lifetime_aw_wins": 0,
      "market_rank": 6,
+     "commentary": "Second of 7 in a handicap at Wolverhampton 8 days ago over 5f, shaping as if needing further. Back up to 6f today, which should suit better and could unlock some progress.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2301,6 +2321,7 @@
      "days": 22,
      "lifetime_aw_wins": 0,
      "market_rank": 5,
+     "commentary": "Showed promise when fourth at Nottingham in June but hasn't built on that, most recently fifth of 7 in a nursery at Lingfield over 5f 22 days ago. Back up in trip here but needs a lot more.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2362,6 +2383,7 @@
      "days": 22,
      "lifetime_aw_wins": 0,
      "market_rank": 7,
+     "commentary": "Third of 9 over C&D in November but followed that with a poor effort over 5f and others are preferred.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2473,6 +2495,7 @@
      "days": 21,
      "lifetime_aw_wins": 0,
      "market_rank": 2,
+     "commentary": "Returned from 4-month break after gelding and ran best recent race when sixth of 8 over 7f at Lingfield in November. Struggled twice at 6f since and now steps up to 1m with first-time cheekpieces applied. Questions to answer but drop to 0-65 company and booking of Billy Loughnane pricks the ears.",
      "headgear": [
       "Cheek pieces"
      ],
@@ -2544,6 +2567,7 @@
      "days": 11,
      "lifetime_aw_wins": 0,
      "market_rank": 4,
+     "commentary": "Yet to win but not long with this yard and has come third last 2 starts when making the running. Back up to 1m with place claims once more.",
      "headgear": [
       "Tongue strap"
      ],
@@ -2612,6 +2636,7 @@
      "days": 11,
      "lifetime_aw_wins": 0,
      "market_rank": 3,
+     "commentary": "Second of 14 at Newcastle over 7f 24 days ago when chasing home a thriving rival gives her a good chance and latest ninth of 14 at Southwell 11 days ago is best excused having met trouble. Step up to 1m will suit and she's one to take seriously.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2676,6 +2701,7 @@
      "days": 10,
      "lifetime_aw_wins": 0,
      "market_rank": 8,
+     "commentary": "Best effort when second of 10 in a handicap at Wolverhampton 10 days ago over 9.5f. Back down in trip and another step forward required.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2737,6 +2763,7 @@
      "days": 89,
      "lifetime_aw_wins": 0,
      "market_rank": 1,
+     "commentary": "Hinted at promise in qualifying for a mark and is now back up to 1m with cheekpieces applied for nursery debut so could show more. Also has been gelded.",
      "headgear": [
       "Cheek pieces"
      ],
@@ -2793,6 +2820,7 @@
      "days": 11,
      "lifetime_aw_wins": 0,
      "market_rank": 10,
+     "commentary": "Third of 11 at Chelmsford over 7f in November but ran no sort of race when tailed off last of 14 at Southwell 11 days ago. Now steps back up to 1m and hard to be confident about.",
      "headgear": [
       "Cheek pieces"
      ],
@@ -2861,6 +2889,7 @@
      "days": 29,
      "lifetime_aw_wins": 0,
      "market_rank": 7,
+     "commentary": "Modest form prior to finishing tailed off when last of 9 in a maiden at Kempton over 1m 29 days ago, carrying head awkwardly. Makes nursery debut with hood applied.",
      "headgear": [
       "Hood"
      ],
@@ -2924,6 +2953,7 @@
      "days": 34,
      "lifetime_aw_wins": 1,
      "market_rank": 6,
+     "commentary": "Has had plenty of racing for one of her age but ran well when third of 14 in a handicap at Kempton over 1m in November, the drop back in trip looking in her favour. Can prove competitive again.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -2979,6 +3009,7 @@
      "days": 52,
      "lifetime_aw_wins": 0,
      "market_rank": 5,
+     "commentary": "Probably brought along with nurseries in mind and longer trip after gelding operation could unlock progress but hard to be confident about.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3031,6 +3062,7 @@
      "days": 35,
      "lifetime_aw_wins": 0,
      "market_rank": 9,
+     "commentary": "Offered little on return from 4 months off having been gelded when last of 11 at Lingfield over 6f on nursery debut in November. Now steps up in trip.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3085,6 +3117,7 @@
      "days": 55,
      "lifetime_aw_wins": 0,
      "market_rank": 11,
+     "commentary": "Shown little to date and now makes nursery debut in first-time cheekpieces from a poor draw.",
      "headgear": [
       "Cheek pieces"
      ],
@@ -3191,6 +3224,7 @@
      "days": 12,
      "lifetime_aw_wins": 10,
      "market_rank": 3,
+     "commentary": "Won over C&D in June and in excellent form when narrowly beaten last 2 starts. Bound to go close in current heart.",
      "headgear": [
       "Cheek pieces",
       "Tongue strap"
@@ -3285,6 +3319,7 @@
      "days": 7,
      "lifetime_aw_wins": 5,
      "market_rank": 1,
+     "commentary": "Completed a 5-timer over 6f last month before busy spell caught up with him. Recent second on return from a few weeks off was a step back to form but proved no match for easy winner and another step forward required to defy this mark. Also now drops back to 5f.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3370,6 +3405,7 @@
      "days": 12,
      "lifetime_aw_wins": 9,
      "market_rank": 7,
+     "commentary": "Had been competitive before 9-month break but only ninth of 10 at Chelmsford 12 days ago on return when caught wide. Back at Wolverhampton where has 2 C&D wins so may come on for that outing and is 6 lb below last winning mark.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3455,6 +3491,7 @@
      "days": 7,
      "lifetime_aw_wins": 2,
      "market_rank": 5,
+     "commentary": "Won over C&D last month but raced too freely next 2 starts, including when third of 9 here 7 days ago. Needs to settle to regain winning form.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3540,6 +3577,7 @@
      "days": 12,
      "lifetime_aw_wins": 0,
      "market_rank": 2,
+     "commentary": "Yet to win this year but in form when third of 6 in a handicap over 6f at Chelmsford 12 days ago, not getting a clear run. Drop back in trip won't be an issue and she can be competitive again.",
      "headgear": [
       "Cheek pieces"
      ],
@@ -3623,6 +3661,7 @@
      "days": 15,
      "lifetime_aw_wins": 1,
      "market_rank": 4,
+     "commentary": "Lightly raced by sprint handicap standards and has been third at Southwell before second of 10 at Lingfield this month. Upped slightly in grade here but progress not ruled out.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3699,6 +3738,7 @@
      "days": 113,
      "lifetime_aw_wins": 0,
      "market_rank": 6,
+     "commentary": "Won at Brighton in June but not in much form when last seen in September. Now returns to all-weather which he's yet to prove himself on.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3807,6 +3847,7 @@
      "days": 87,
      "lifetime_aw_wins": 0,
      "market_rank": 1,
+     "commentary": "Fair 1m winner who signed off for William Haggas with a good fourth of 14 in handicap at Redcar (1m, good to soft) in October. Not out of things on yard/tapeta debut after a break.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -3874,6 +3915,7 @@
      "days": 11,
      "lifetime_aw_wins": 0,
      "market_rank": 4,
+     "commentary": "Still a maiden but improved when runner-up in 1m maidens at Nottingham in the summer. Off 5 months, shaped as if very much in need of the run when sixth of 8 in handicap at Southwell (11f) 11 days ago. Can go very well off a 2 lb lower mark back down in trip.",
      "headgear": [
       "Hood"
      ],
@@ -3951,6 +3993,7 @@
      "days": 8,
      "lifetime_aw_wins": 0,
      "market_rank": 2,
+     "commentary": "Fair ex-Irish maiden who got back on track for her new yard with fourth of 6 in handicap over C&D 8 days ago. In the mix in a first-time tongue tie.",
      "headgear": [
       "Tongue strap"
      ],
@@ -4028,6 +4071,7 @@
      "days": 68,
      "lifetime_aw_wins": 0,
      "market_rank": 5,
+     "commentary": "Got off the mark at Thirsk (1m) in August but well below par when ninth of 15 in handicap at Newmarket (1m, good to soft) in October on her final run for William Haggas. Makes tapeta debut with more required for new handler.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -4089,6 +4133,7 @@
      "days": 76,
      "lifetime_aw_wins": 1,
      "market_rank": 3,
+     "commentary": "Lightly-raced sort who scored at Kempton in September. Backed it up with a creditable fourth of 9 there (1m) following month for John Butler. Since changed hands for 26,000 guineas and not ruled out for her new stable.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -4150,6 +4195,7 @@
      "days": 222,
      "lifetime_aw_wins": 0,
      "market_rank": 6,
+     "commentary": "Twice fourth over 7f at Redcar and Newcastle last autumn. Off 6 months, last of 5 in novice at Haydock (7f, soft) in May. Cheekpieces go on for her handicap debut after another lay-off with more required.",
      "headgear": [
       "Cheek pieces"
      ],
@@ -4260,6 +4306,7 @@
      "days": 14,
      "lifetime_aw_wins": 6,
      "market_rank": 5,
+     "commentary": "Won twice over C&D last winter and showed form when placed twice in November. Things didn't suit so well when fourth of 7 here 14 days ago and he's now back down to last winning mark so needs respect.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -4351,6 +4398,7 @@
      "days": 2,
      "lifetime_aw_wins": 4,
      "market_rank": 1,
+     "commentary": "Three-time winner over C&D and was second of 9 here in November, leaving the impression he had more to give. Failed to stay upped in trip when fourth of 6 here at the start of this month and shaped as though back in good form over C&D on Sunday, denied a clear run.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -4442,6 +4490,7 @@
      "days": 21,
      "lifetime_aw_wins": 3,
      "market_rank": 7,
+     "commentary": "Second twice in October but last of 12 in a handicap here 21 days ago when wasn't seen to best effect (refitted with cheekpieces and raced wide). Cheekpieces removed and claimer back on board so could fare better.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {
@@ -4530,6 +4579,7 @@
      "days": 20,
      "lifetime_aw_wins": 2,
      "market_rank": 6,
+     "commentary": "Won at Lingfield (turf) in May then second under penalty 10 days later, but then off 6 months and not seen to best effect on all-weather since. Could fare better granted more luck.",
      "headgear": [
       "Hood"
      ],
@@ -4610,6 +4660,7 @@
      "days": 19,
      "lifetime_aw_wins": 0,
      "market_rank": 2,
+     "commentary": "Fair juvenile for Karl Burke but disappointing both starts since joining this yard and now makes handicap debut with a fair bit to prove. Now tried in first-time hood and has raced freely so that could help.",
      "headgear": [
       "Hood"
      ],
@@ -4683,6 +4734,7 @@
      "days": 20,
      "lifetime_aw_wins": 0,
      "market_rank": 3,
+     "commentary": "Last won at Sandown in August but shaped quite well down at this level when fourth of 12 at Lingfield 20 days ago. Cheekpieces back on so remains to be seen if backing that effort up.",
      "headgear": [
       "Cheek pieces",
       "Tongue strap"
@@ -4762,6 +4814,7 @@
      "days": 14,
      "lifetime_aw_wins": 0,
      "market_rank": 4,
+     "commentary": "Came last of 7 in a handicap at Wolverhampton 14 days ago, continuing to fall in the weights without taking advantage. Dropped 5 lb and Billy Loughnane takes over but still needs a leap of faith to support.",
      "headgear": [],
      "headgear_codes": [],
      "last_run": {

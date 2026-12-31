@@ -137,15 +137,39 @@ Definitions:
   preset unless changed manually. The backtest is descriptive, in-sample
   tuning on the train split only; it is not a guarantee.
 
+## Probability pick & edge
+
+With **default weights**, a logistic model trained on the historical detailed
+sample converts each runner's box score, score gap/rank and market probability
+into a **win probability**, **fair odds** and **edge vs the market**.
+
+- Each race header shows the **Box pick** (top box score), the **Probability
+  pick** (highest model win probability, tagged `MODEL PICK` in the table) and
+  the **Market fav**.
+- Runner breakdowns show model win%, fair odds, market probability and edge.
+- Custom weights disable the probability layer (the model is calibrated to
+  default box scores).
+- Current backtest (before the full 10-year rebuild): simple probability model
+  out-of-sample test 37.3% win / +7.1% ROI vs market favourite 37.6% win /
+  +6.2% ROI. On the 15 most recent live days: probability pick 60/156 (38.5%)
+  **ROI +9.6%**, vs box pick 35/156 (22.4%) ROI −10.7% and market fav 53/156
+  ROI −10.8%.
+
 ## Results / ROI tracker
 
-`data/tracker.json` aggregates the top box-scored runner for every race across
-the stored day files:
-- default model picks: wins, places, win%, place%, P/L and ROI at SP;
-- value picks (top pick was not the market favourite) and market favourites
-  for comparison.
-Shown in the app's tracker strip; day files keep settled results from AW
-Improvers cards. The tracker covers only loaded days and uses default weights.
+`data/tracker.json` aggregates picks for every race across the stored day
+files:
+- **probability picks** (highest model probability) — wins, places, P/L, ROI;
+- **box picks** (top box score) — wins, places, P/L, ROI;
+- **value box picks** (top box pick not favourite) and **market favourites**
+  for comparison;
+- history lists for the tracker tables, odds-band performance and cumulative
+  P/L chart.
+
+Shown in the tracker strip and the **Tracker** modal. Day files keep settled
+results from AW Improvers cards; the evening cron rebuilds today + yesterday so
+results settle. The tracker is always default weights only and covers only
+loaded days.
 
 ## App features
 
@@ -154,15 +178,24 @@ Improvers cards. The tracker covers only loaded days and uses default weights.
   plus 1024/512/192/180/152/32/maskable PNGs).
 - **Race cards**: 29-column swipeable box matrix with sticky runner and Score
   columns; top 3 ranks styled; row tooltips show last run.
-- **Pick summary**: Box pick, market favourite, VALUE tag when the box pick is
-  not the favourite, and settled result badges (`1st`, `2nd` etc.) when
-  results are in.
+- **Pick summary**: Box pick, probability pick with model win%/edge, market
+  favourite, VALUE tag when the box pick is not the favourite, and settled
+  result badges (`1st`, `2nd` etc.) when results are in.
+- **Runner breakdown modal**: tap/click any runner row for full score reasons
+  with bars, runner details, last-run comment, racecard/Timeform remark and
+  probability/edge panel.
+- **Column group filter**: All / Proven / Market / Conditions / Timing / Form /
+  Jockey / Trainer / Card — filters visible columns without changing total
+  Score.
 - **Weights editor**: edit any fixed category weight or the five tier inputs
   for Lifetime AW wins / Market rank / Card # / Form 5; scores and order
   recalculate live; saved in browser localStorage. Presets: Default, Scale
   FORM 5 to 3-2-1-0-0, and Apply backtest-tuned weights.
-- **Backtest lab**: cards for default vs tuned vs market favourite plus the
-  tuned weight changes table.
+- **Backtest lab**: cards for probability pick vs default box weights vs
+  tuned box weights vs market favourite, win-probability model calibration
+  (log loss / Brier vs market) and the tuned weight changes table.
+- **Tracker modal**: summary cards, cumulative P/L chart, odds-band ROI table
+  and pick history (latest 80).
 - **How boxes work** and **Category archive** tabs explain every definition,
   sample size and rate.
 - PWA: manifest, service worker (cache v3), installable; 15 recent December
