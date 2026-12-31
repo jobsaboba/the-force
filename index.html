@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04060f">
+<title>THE FORCE — AW Handicap Boxes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="hero">
+    <div class="brand">
+      <img class="hero-icon" src="icons/icon-192.png" alt="The Force — Yoda with lightsaber">
+      <div class="brand-text">
+        <p class="kicker">ALL-WEATHER HANDICAP BOX RATINGS</p>
+        <h1>THE <span>FORCE</span></h1>
+        <p class="tagline">May the form be with you.</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="icon-btn" type="button" title="Refresh data" aria-label="Refresh data">⟳</button>
+  </header>
+
+  <div class="saber-rule" aria-hidden="true"><span></span></div>
+
+  <div class="datebar" aria-label="Meeting dates">
+    <button id="prevDate" class="nav-btn" type="button" aria-label="Previous date">‹</button>
+    <div id="dateTabs" class="date-tabs"></div>
+    <button id="nextDate" class="nav-btn" type="button" aria-label="Next date">›</button>
+  </div>
+
+  <main id="app" aria-live="polite">
+    <div class="loading"><div class="spinner"></div><p>Aligning the stars…</p></div>
+  </main>
+
+  <footer class="footer">
+    <p><b>THE FORCE</b> scores every runner in every all-weather handicap: each glowing box is points awarded, and the score is the sum of its boxes, ranked top to bottom.</p>
+    <p>Historical win% across the top of each race = share of past all-weather handicap winners with that factor. Play points only — not a guarantee.</p>
+  </footer>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" data-close="1" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

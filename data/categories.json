@@ -1,0 +1,436 @@
+{
+  "generated": "2026-12-31T20:40:08",
+  "eval_start": "2016-12-31",
+  "eval_end": "2026-12-31",
+  "method": "Win % = share of historical AW handicap winners who had the category going into the race. Simple proven/seasonal categories use the 10-year UK AW handicap winners archive; runner-level categories use the detailed 2021-2026 sample with cached result pages and full run history.",
+  "categories": [
+    {
+      "id": "cd_winner",
+      "short": "C&D",
+      "label": "Previous C&D winner",
+      "group": "proven",
+      "kind": "fixed",
+      "points": 5,
+      "stat_source": "10y",
+      "flag_col": "cd_winner",
+      "hits": 4261,
+      "n": 19125,
+      "win_pct": 22.3,
+      "description": "Won previously at today's course and distance (AW handicap history).",
+      "extra": {
+        "n": 19125,
+        "hits": 4261
+      }
+    },
+    {
+      "id": "distance_winner",
+      "short": "DIST",
+      "label": "Distance winner",
+      "group": "proven",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "10y",
+      "flag_col": "distance_winner",
+      "hits": 6633,
+      "n": 19125,
+      "win_pct": 34.7,
+      "description": "Won previously over today's distance at any course (AW handicap history).",
+      "extra": {
+        "n": 19125,
+        "hits": 6633
+      }
+    },
+    {
+      "id": "course_winner",
+      "short": "COURSE",
+      "label": "Course winner",
+      "group": "proven",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "10y",
+      "flag_col": "course_winner",
+      "hits": 5868,
+      "n": 19125,
+      "win_pct": 30.7,
+      "description": "Won previously at today's course (AW handicap history).",
+      "extra": {
+        "n": 19125,
+        "hits": 5868
+      }
+    },
+    {
+      "id": "lifetime_aw_wins",
+      "short": "AW WINS",
+      "label": "Lifetime AW wins",
+      "group": "proven",
+      "kind": "tier",
+      "points": "1-5",
+      "stat_source": "10y",
+      "flag_col": "lifetime_aw_wins_hit",
+      "hits": 10095,
+      "n": 19125,
+      "win_pct": 52.8,
+      "description": "Prior AW wins: 1 win=1pt, 2=2, 3=3, 4=4, 5+ =5pts.",
+      "extra": {
+        "n": 19125,
+        "hits": 10095,
+        "avg_prior_aw_wins": 1.19
+      }
+    },
+    {
+      "id": "claimer",
+      "short": "CLAIM",
+      "label": "Claiming jockey",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 2,
+      "stat_source": "detailed",
+      "flag_col": "claimer",
+      "hits": 562,
+      "n": 3188,
+      "win_pct": 17.6,
+      "description": "Today's jockey claims an allowance.",
+      "extra": {
+        "n": 3188,
+        "hits": 562
+      }
+    },
+    {
+      "id": "top_weight",
+      "short": "TOP WT",
+      "label": "Top weight",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 2,
+      "stat_source": "detailed",
+      "flag_col": "top_weight",
+      "hits": 674,
+      "n": 3188,
+      "win_pct": 21.1,
+      "description": "Carries joint-highest weight in the race.",
+      "extra": {
+        "n": 3188,
+        "hits": 674
+      }
+    },
+    {
+      "id": "dropped_grade",
+      "short": "DROP GR",
+      "label": "Dropped in grade",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "dropped_grade",
+      "hits": 439,
+      "n": 2503,
+      "win_pct": 17.5,
+      "description": "Today's class is lower grade than last run (e.g. Cl4 -> Cl5).",
+      "extra": {
+        "n": 2503,
+        "hits": 439
+      }
+    },
+    {
+      "id": "dropped_distance",
+      "short": "DROP DIST",
+      "label": "Dropped in distance",
+      "group": "conditions",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "dropped_distance",
+      "hits": 550,
+      "n": 2512,
+      "win_pct": 21.9,
+      "description": "Today's trip is shorter than last run by at least 0.25f.",
+      "extra": {
+        "n": 2512,
+        "hits": 550
+      }
+    },
+    {
+      "id": "won_fresh",
+      "short": "FRESH",
+      "label": "Won fresh",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "won_fresh",
+      "hits": 516,
+      "n": 2527,
+      "win_pct": 20.4,
+      "description": "Has won first time out after a 60+ day break.",
+      "extra": {
+        "n": 2527,
+        "hits": 516
+      }
+    },
+    {
+      "id": "time_of_year",
+      "short": "SEASON",
+      "label": "Wins this time of year",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "10y",
+      "flag_col": "time_of_year",
+      "hits": 2553,
+      "n": 19125,
+      "win_pct": 13.3,
+      "description": "Has won an AW handicap in this calendar month before.",
+      "extra": {
+        "n": 19125,
+        "hits": 2553
+      }
+    },
+    {
+      "id": "within_14d",
+      "short": "±14 DAYS",
+      "label": "Won within 14 days either side of today",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 4,
+      "stat_source": "10y",
+      "flag_col": "within_14d",
+      "hits": 2567,
+      "n": 19125,
+      "win_pct": 13.4,
+      "description": "Has won an AW handicap on a calendar date within 14 days of today's date.",
+      "extra": {
+        "n": 19125,
+        "hits": 2567
+      }
+    },
+    {
+      "id": "run_le_7",
+      "short": "≤7 DAYS",
+      "label": "Ran ≤7 days ago (fit)",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 4,
+      "stat_source": "detailed",
+      "flag_col": "run_le_7",
+      "hits": 286,
+      "n": 2527,
+      "win_pct": 11.3,
+      "description": "Last run was 7 or fewer days ago.",
+      "extra": {
+        "n": 2527,
+        "hits": 286
+      }
+    },
+    {
+      "id": "run_le_14",
+      "short": "≤14 DAYS",
+      "label": "Ran ≤14 days ago",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "run_le_14",
+      "hits": 884,
+      "n": 2527,
+      "win_pct": 35.0,
+      "description": "Last run was 14 or fewer days ago.",
+      "extra": {
+        "n": 2527,
+        "hits": 884
+      }
+    },
+    {
+      "id": "run_le_21",
+      "short": "≤21 DAYS",
+      "label": "Ran ≤21 days ago",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 2,
+      "stat_source": "detailed",
+      "flag_col": "run_le_21",
+      "hits": 1435,
+      "n": 2527,
+      "win_pct": 56.8,
+      "description": "Last run was 21 or fewer days ago.",
+      "extra": {
+        "n": 2527,
+        "hits": 1435
+      }
+    },
+    {
+      "id": "run_le_31",
+      "short": "≤31 DAYS",
+      "label": "Ran ≤31 days ago",
+      "group": "timing",
+      "kind": "fixed",
+      "points": 1,
+      "stat_source": "detailed",
+      "flag_col": "run_le_31",
+      "hits": 1911,
+      "n": 2527,
+      "win_pct": 75.6,
+      "description": "Last run was 31 or fewer days ago.",
+      "extra": {
+        "n": 2527,
+        "hits": 1911
+      }
+    },
+    {
+      "id": "won_lto",
+      "short": "WON LTO",
+      "label": "Won last time",
+      "group": "form",
+      "kind": "fixed",
+      "points": 5,
+      "stat_source": "detailed",
+      "flag_col": "won_lto",
+      "hits": 507,
+      "n": 2527,
+      "win_pct": 20.1,
+      "description": "Won most recent start.",
+      "extra": {
+        "n": 2527,
+        "hits": 507
+      }
+    },
+    {
+      "id": "won_2nd_last",
+      "short": "WON 2ND",
+      "label": "Won second last time",
+      "group": "form",
+      "kind": "fixed",
+      "points": 3,
+      "stat_source": "detailed",
+      "flag_col": "won_2nd_last",
+      "hits": 382,
+      "n": 2527,
+      "win_pct": 15.1,
+      "description": "Won two starts ago.",
+      "extra": {
+        "n": 2527,
+        "hits": 382
+      }
+    },
+    {
+      "id": "won_3rd_last",
+      "short": "WON 3RD",
+      "label": "Won third last time",
+      "group": "form",
+      "kind": "fixed",
+      "points": 2,
+      "stat_source": "detailed",
+      "flag_col": "won_3rd_last",
+      "hits": 362,
+      "n": 2527,
+      "win_pct": 14.3,
+      "description": "Won three starts ago.",
+      "extra": {
+        "n": 2527,
+        "hits": 362
+      }
+    },
+    {
+      "id": "troubled_lto",
+      "short": "TROUBLE",
+      "label": "Hampered / not clear run / short of room",
+      "group": "form",
+      "kind": "fixed",
+      "points": 4,
+      "stat_source": "detailed",
+      "flag_col": "troubled_lto",
+      "hits": 169,
+      "n": 2527,
+      "win_pct": 6.7,
+      "description": "Last run comment mentions hampered, not clear run, short of room, denied run, checked etc.",
+      "extra": {
+        "n": 2527,
+        "hits": 169
+      }
+    },
+    {
+      "id": "recent_form_5",
+      "short": "FORM 5",
+      "label": "Recent form (last 5 runs)",
+      "group": "form",
+      "kind": "tier",
+      "points": "0-25",
+      "stat_source": "detailed",
+      "flag_col": "recent_form_hit",
+      "hits": 2441,
+      "n": 2527,
+      "win_pct": 96.6,
+      "description": "Points for last five finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed).",
+      "extra": {
+        "n": 2527,
+        "hits": 2441,
+        "avg_form_pts": 9.7
+      }
+    },
+    {
+      "id": "top_jockey_month",
+      "short": "TOP JOC",
+      "label": "Top jockey this month",
+      "group": "jockey",
+      "kind": "fixed",
+      "points": 4,
+      "stat_source": "detailed",
+      "flag_col": "top_jockey_month",
+      "hits": 51,
+      "n": 1336,
+      "win_pct": 3.8,
+      "description": "Jockey is #1 by win% this month (min 20 rides).",
+      "extra": {
+        "n": 1336,
+        "hits": 51
+      }
+    },
+    {
+      "id": "card_number",
+      "short": "CARD #",
+      "label": "Low card number",
+      "group": "other",
+      "kind": "tier",
+      "points": "1-5",
+      "stat_source": "detailed",
+      "flag_col": "card_hit",
+      "hits": 2017,
+      "n": 3188,
+      "win_pct": 63.3,
+      "description": "Card/cloth number: 1=5pts, 2=4, 3=3, 4=2, 5=1, 6+ =0.",
+      "extra": {
+        "n": 3188,
+        "hits": 2017,
+        "card_winners": {
+          "1": 468,
+          "2": 442,
+          "3": 393,
+          "4": 371,
+          "5": 343,
+          "6": 329,
+          "7": 238,
+          "8": 198,
+          "9": 162,
+          "10": 88,
+          "11": 70,
+          "12": 51,
+          "13": 21,
+          "14": 13,
+          "16": 1
+        }
+      }
+    }
+  ],
+  "meta": {
+    "built_at": "2026-12-31T20:40:08",
+    "eval_start": "2016-12-31",
+    "eval_end": "2026-12-31",
+    "awdb_races": "21757",
+    "detailed_races": "3211",
+    "raw_parsed": "3211",
+    "winner_rows": "21822",
+    "raw_entries": "31875",
+    "min_jockey_rides": "20",
+    "fresh_days": "60",
+    "distance_drop_min_f": "0.25"
+  }
+}
