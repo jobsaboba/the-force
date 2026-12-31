@@ -5,24 +5,34 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
   const els = {
-    app: $("#app"),
-    tabs: $("#dateTabs"),
-    prev: $("#prevDate"),
-    next: $("#nextDate"),
-    refresh: $("#refreshBtn"),
-    modal: $("#modal"),
-    modalBody: $("#modalBody"),
+    app: $("#app"), tabs: $("#dateTabs"), prev: $("#prevDate"), next: $("#nextDate"),
+    refresh: $("#refreshBtn"), modal: $("#modal"), modalBody: $("#modalBody"),
   };
-  const state = { index: null, date: null, day: null, cats: new Map(), modalTab: "rules", loading: false };
+  const WEIGHT_KEY = "theforce.weights.v1";
+  const DEFAULT_TIERS = {
+    lifetime_aw_wins: [1, 2, 3, 4, 5],
+    market_rank: [5, 4, 3, 2, 1],
+    card_number: [5, 4, 3, 2, 1],
+    recent_form_5: [5, 4, 3, 2, 1],
+  };
+  const TIER_IDS = Object.keys(DEFAULT_TIERS);
+  const state = {
+    index: null, date: null, day: null, cats: new Map(), loading: false,
+    modalTab: "rules", tracker: null, backtest: null,
+    weights: loadWeights(),
+  };
   const GROUP_LABEL = {
-    proven: "Proven", conditions: "Conditions", timing: "Timing",
-    form: "Form", jockey: "Jockey", other: "Card",
+    proven: "Proven", market: "Market", conditions: "Conditions", timing: "Timing",
+    form: "Form", jockey: "Jockey", trainer: "Trainer", other: "Card",
   };
+  const GROUP_ORDER = ["proven", "market", "conditions", "timing", "form", "jockey", "trainer", "other"];
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
   const fmtPct = (v) => `${Number(v || 0).toFixed(1)}%`;
+  const round2 = (v) => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+  const signed = (v, dec = 2) => (Number(v) > 0 ? "+" : Number(v) < 0 ? "−" : "") + Math.abs(Number(v) || 0).toFixed(dec);
   function ordinal(n) {
     n = Number(n);
     if (!n) return "";
@@ -43,6 +53,11 @@
       weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
     });
   }
+  function monthName(ym) {
+    const [y, m] = String(ym || "").split("-").map(Number);
+    if (!y || !m) return ym || "";
+    return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  }
   function toast(msg) {
     $$(".toast").forEach((x) => x.remove());
     const t = document.createElement("div");
@@ -57,38 +72,156 @@
     return res.json();
   }
 
+  /* ---------------- weights ---------------- */
+  function loadWeights() {
+    try {
+      const raw = localStorage.getItem(WEIGHT_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        fixed: (parsed && typeof parsed.fixed === "object" && parsed.fixed) || {},
+        tier: (parsed && typeof parsed.tier === "object" && parsed.tier) || {},
+      };
+    } catch (_) {
+      return { fixed: {}, tier: {} };
+    }
+  }
+  function saveWeights() {
+    try { localStorage.setItem(WEIGHT_KEY, JSON.stringify(state.weights)); } catch (_) {}
+  }
+  function hasCustomWeights() {
+    return Object.keys(state.weights.fixed || {}).length > 0 ||
+      Object.keys(state.weights.tier || {}).length > 0;
+  }
+  function defaultTier(c) {
+    if (Array.isArray(c.tier) && c.tier.length) return c.tier.map(Number);
+    return (DEFAULT_TIERS[c.id] || [1, 1, 1, 1, 1]).slice();
+  }
+  function resolveTier(c) {
+    const custom = (state.weights.tier || {})[c.id];
+    if (Array.isArray(custom) && custom.length === 5) return custom.map((x) => Number(x) || 0);
+    return defaultTier(c);
+  }
+  function resolveFixed(c) {
+    const custom = (state.weights.fixed || {})[c.id];
+    if (custom != null && Number.isFinite(Number(custom))) return Number(custom);
+    return Number(c.points) || 0;
+  }
+  function resetWeights() {
+    state.weights = { fixed: {}, tier: {} };
+    saveWeights();
+  }
+  function applyPreset(name) {
+    if (name === "default") {
+      resetWeights();
+    } else if (name === "balanced") {
+      resetWeights();
+      state.weights.tier.recent_form_5 = [3, 2, 1, 0, 0];
+      saveWeights();
+    } else if (name === "tuned" && state.backtest && state.backtest.tuned_weights) {
+      const tw = state.backtest.tuned_weights;
+      state.weights = {
+        fixed: { ...(tw.fixed || {}) },
+        tier: Object.fromEntries(Object.entries(tw.tier || {}).map(([k, v]) => [k, [...v]])),
+      };
+      saveWeights();
+    } else return;
+    toast(name === "default" ? "Default weights restored" : `Applied ${name} weights`);
+    renderDay();
+    renderModal();
+  }
+  function tierLabel(c) {
+    const t = resolveTier(c);
+    const last = t[t.length - 1];
+    if (c.id === "lifetime_aw_wins") return `${t[0]}→${last}`;
+    if (c.id === "recent_form_5") return `${t[0]}→${last}×5`;
+    return `${t[0]}→${last}`;
+  }
+  function ptsLabel(c) {
+    if (c.kind === "tier") return tierLabel(c);
+    return `${resolveFixed(c)} pts`;
+  }
+  function computeRunner(r, cats) {
+    const boxes = {};
+    let score = 0;
+    const orig = r.boxes || {};
+    const units = r.units || {};
+    for (const c of cats) {
+      let pts = 0;
+      if (c.kind === "fixed") {
+        if (Number(orig[c.id] || 0) > 0) pts = resolveFixed(c);
+      } else {
+        const tier = resolveTier(c);
+        if (c.id === "lifetime_aw_wins") {
+          const n = Number(units.lifetime_aw_wins ?? r.lifetime_aw_wins ?? 0);
+          if (n > 0) pts = tier[Math.min(n, tier.length) - 1];
+        } else if (c.id === "market_rank") {
+          const n = Number(units.market_rank ?? r.market_rank ?? 0);
+          if (n >= 1 && n <= tier.length) pts = tier[n - 1];
+        } else if (c.id === "card_number") {
+          const n = Number(units.card_number ?? r.cloth ?? 0);
+          if (n >= 1 && n <= tier.length) pts = tier[n - 1];
+        } else if (c.id === "recent_form_5") {
+          const arr = Array.isArray(units.recent_form_5) ? units.recent_form_5 : null;
+          if (arr) {
+            for (const p of arr) {
+              const pi = Number(p);
+              if (pi >= 1 && pi <= tier.length) pts += tier[pi - 1];
+            }
+          } else {
+            pts = Number(orig.recent_form_5 || 0);
+          }
+        }
+      }
+      pts = Number(pts) || 0;
+      if (pts > 0) {
+        boxes[c.id] = pts;
+        score += pts;
+      }
+    }
+    return { ...r, boxes, score: round2(score) };
+  }
+  function prepRunners(runners, cats) {
+    const scored = (runners || []).map((r) => computeRunner(r, cats));
+    scored.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      const ao = a.odds_dec == null ? 9999 : Number(a.odds_dec);
+      const bo = b.odds_dec == null ? 9999 : Number(b.odds_dec);
+      if (ao !== bo) return ao - bo;
+      return (a.cloth || 99) - (b.cloth || 99);
+    });
+    scored.forEach((x, i) => {
+      x.rank = i + 1;
+      x.is_favourite = x.market_rank === 1;
+      x.value_pick = i === 0 && x.market_rank != null && x.market_rank !== 1;
+    });
+    return scored;
+  }
+
   /* ---------------- starfield ---------------- */
   function startStars() {
     const canvas = $("#stars");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, dpr = 1, stars = [], meteor = null;
-    let nextMeteorAt = 0;
-
+    let w = 0, h = 0, dpr = 1, stars = [], meteor = null, nextMeteorAt = 0;
     function buildStars() {
-      const n = Math.max(110, Math.min(360, Math.round((w * h) / 5600)));
+      const n = Math.max(110, Math.min(380, Math.round((w * h) / 5400)));
       stars = Array.from({ length: n }, () => {
         const z = 0.25 + Math.random() * 0.85;
         const palette = Math.random() < 0.16 ? "#a7ffd0" : (Math.random() < 0.14 ? "#b9d4ff" : "#f4fbff");
         return {
           x: Math.random() * w, y: Math.random() * h, z,
           r: 0.35 + Math.random() * 1.35 * z + (Math.random() < 0.06 ? 1.0 : 0),
-          ph: Math.random() * Math.PI * 2,
-          tw: 0.35 + Math.random() * 1.6,
-          base: 0.32 + Math.random() * 0.62,
-          hue: palette,
+          ph: Math.random() * Math.PI * 2, tw: 0.35 + Math.random() * 1.6,
+          base: 0.32 + Math.random() * 0.62, hue: palette,
         };
       });
     }
     function resize() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       buildStars();
       draw(performance.now(), true);
@@ -110,9 +243,7 @@
         if (meteor) {
           const dt = Math.min(0.05, (now - (meteor.last || now)) / 1000 || 0.016);
           meteor.last = now;
-          meteor.x += meteor.vx * dt;
-          meteor.y += meteor.vy * dt;
-          meteor.life += dt;
+          meteor.x += meteor.vx * dt; meteor.y += meteor.vy * dt; meteor.life += dt;
           if (meteor.life > meteor.max) meteor = null;
         }
       }
@@ -127,14 +258,10 @@
         }
         ctx.globalAlpha = alpha;
         ctx.fillStyle = s.hue;
-        ctx.beginPath();
-        ctx.arc(x, y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
         if (s.r > 1.35) {
           ctx.globalAlpha = alpha * 0.34;
-          ctx.beginPath();
-          ctx.arc(x, y, s.r * 3.2, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, s.r * 3.2, 0, Math.PI * 2); ctx.fill();
         }
       }
       if (meteor) {
@@ -147,19 +274,12 @@
         grad.addColorStop(1, `rgba(255,255,255,${0.95 * fade})`);
         ctx.globalAlpha = 1;
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.1;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(meteor.x, meteor.y);
-        ctx.stroke();
+        ctx.lineWidth = 2.1; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(tailX, tailY); ctx.lineTo(meteor.x, meteor.y); ctx.stroke();
       }
       ctx.globalAlpha = 1;
     }
-    function loop(now) {
-      draw(now, false);
-      requestAnimationFrame(loop);
-    }
+    function loop(now) { draw(now, false); requestAnimationFrame(loop); }
     window.addEventListener("resize", resize, { passive: true });
     resize();
     if (!reduce) requestAnimationFrame(loop);
@@ -172,7 +292,6 @@
     bindGlobal();
     await loadIndex();
   }
-
   function registerSW() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -180,11 +299,16 @@
       });
     }
   }
-
   async function loadIndex() {
     try {
-      const index = await fetchJSON("data/index.json");
+      const [index, tracker, backtest] = await Promise.all([
+        fetchJSON("data/index.json"),
+        fetchJSON("data/tracker.json").catch(() => null),
+        fetchJSON("data/backtest.json").catch(() => null),
+      ]);
       state.index = index;
+      state.tracker = tracker;
+      state.backtest = backtest;
       const params = new URLSearchParams(location.search);
       const wanted = params.get("date");
       const dates = index.dates || [];
@@ -196,7 +320,6 @@
       els.app.innerHTML = `<div class="empty">Could not load The Force data.<br><small>${esc(err.message || err)}</small></div>`;
     }
   }
-
   async function loadDay(date) {
     if (state.loading) return;
     state.loading = true;
@@ -212,8 +335,6 @@
       url.searchParams.set("date", date);
       history.replaceState(null, "", url.toString());
       window.scrollTo({ top: 0, behavior: "auto" });
-      // warm the category metadata cache after first paint
-      fetchJSON("data/categories.json").catch(() => {});
     } catch (err) {
       els.app.innerHTML = `<div class="empty">No scores for ${esc(date)} yet.<br><small>${esc(err.message || err)}</small></div>`;
     } finally {
@@ -221,16 +342,13 @@
       setTimeout(() => els.refresh.classList.remove("spin"), 350);
     }
   }
-
   function renderDateTabs(dates, active) {
     els.tabs.innerHTML = (dates || []).map((d) =>
       `<button type="button" class="date-tab ${d === active ? "on" : ""}" data-date="${esc(d)}">${esc(tabDate(d))}</button>`
     ).join("");
-    // keep active tab visible
     const on = $(".date-tab.on", els.tabs);
     if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
   }
-
   function adjacentDate(step) {
     const dates = (state.index && state.index.dates) || [];
     const i = dates.indexOf(state.date);
@@ -239,29 +357,49 @@
   }
 
   /* ---------------- rendering ---------------- */
-  function ptsLabel(c) {
-    if (c.id === "card_number") return "5→1";
-    if (c.id === "lifetime_aw_wins") return "1→5";
-    if (c.id === "recent_form_5") return "5→1 ×5";
-    return `${c.points} pts`;
-  }
-  function sampleShort(c) {
-    return c.stat_source === "10y" ? "10y" : "detail";
-  }
+  function sampleShort(c) { return c.stat_source === "10y" ? "10y" : "detail"; }
   function ptsRule(c) {
-    if (c.id === "card_number") return "Card #1=5, #2=4, #3=3, #4=2, #5=1 (6+ = 0)";
-    if (c.id === "lifetime_aw_wins") return "1 win=1 pt, 2=2, 3=3, 4=4, 5+ =5 pts";
-    if (c.id === "recent_form_5") return "Last 5 finishes: 1st=5, 2nd=4, 3rd=3, 4th=2, 5th=1 (summed)";
-    return `${c.points} pts`;
+    if (c.id === "card_number") return `Card #1=${resolveTier(c)[0]}, #2=${resolveTier(c)[1]}, #3=${resolveTier(c)[2]}, #4=${resolveTier(c)[3]}, #5=${resolveTier(c)[4]} (6+ = 0)`;
+    if (c.id === "market_rank") return `Betting market: 1st fav=${resolveTier(c)[0]}, 2nd=${resolveTier(c)[1]}, 3rd=${resolveTier(c)[2]}, 4th=${resolveTier(c)[3]}, 5th=${resolveTier(c)[4]}, 6th+ = 0`;
+    if (c.id === "lifetime_aw_wins") return `1 win=${resolveTier(c)[0]}, 2=${resolveTier(c)[1]}, 3=${resolveTier(c)[2]}, 4=${resolveTier(c)[3]}, 5+ =${resolveTier(c)[4]}`;
+    if (c.id === "recent_form_5") return `Last 5 finishes: 1st=${resolveTier(c)[0]}, 2nd=${resolveTier(c)[1]}, 3rd=${resolveTier(c)[2]}, 4th=${resolveTier(c)[3]}, 5th=${resolveTier(c)[4]} (summed)`;
+    return `${resolveFixed(c)} pts`;
   }
-  function sortRunners(runners) {
-    return [...(runners || [])].sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      const ao = a.odds_dec == null ? 9999 : Number(a.odds_dec);
-      const bo = b.odds_dec == null ? 9999 : Number(b.odds_dec);
-      if (ao !== bo) return ao - bo;
-      return (a.cloth || 99) - (b.cloth || 99);
-    });
+  function resultBadge(r) {
+    if (!r) return "";
+    const pos = Number(r.today_pos || 0);
+    const txt = String(r.today_result || "").trim();
+    if (!txt && !pos) return "";
+    const label = txt || ordinal(pos);
+    const cls = pos === 1 ? "win" : (pos >= 2 && pos <= 3) ? "place" : "loss";
+    return `<span class="res-badge ${cls}">${esc(label)}</span>`;
+  }
+  function settledPos(item) {
+    if (!item) return null;
+    const pos = Number(item.today_pos || 0);
+    const res = String(item.today_result || "").trim();
+    if (pos > 0) return pos;
+    if (res) return 0;
+    return null;
+  }
+
+  function renderTracker() {
+    const t = state.tracker;
+    if (!t || !t.picks || !t.picks.settled) return "";
+    const p = t.picks;
+    const v = t.value_picks || {};
+    const f = t.market_favourites || {};
+    const pnlCls = (x) => Number(x) >= 0 ? "up" : "dn";
+    const parts = [
+      `<span class="t-title">★ BOX PICKS · DEFAULT MODEL</span>`,
+      `<span class="pill"><b>${p.wins}/${p.settled}</b> wins · ${fmtPct(p.win_pct)} · places ${fmtPct(p.place_pct)}</span>`,
+      `<span class="pill">P/L <b class="${pnlCls(p.pnl)}">${signed(p.pnl)}u</b> · ROI <b class="${pnlCls(p.roi_pct)}">${signed(p.roi_pct, 1)}%</b></span>`,
+    ];
+    if (v.settled) parts.push(`<span class="pill">Value (non-fav): <b>${v.wins}/${v.settled}</b> · ${fmtPct(v.win_pct)} · ROI ${signed(v.roi_pct, 1)}%</span>`);
+    if (f.settled) parts.push(`<span class="pill">Market fav: <b>${f.wins}/${f.settled}</b> · ${fmtPct(f.win_pct)}</span>`);
+    parts.push(`<span class="pill">${t.days_with_results || 0} day${t.days_with_results === 1 ? "" : "s"} · ${t.races} races</span>`);
+    parts.push(`<button type="button" class="tracker-btn" data-modal="backtest">Backtest lab →</button>`);
+    return `<section class="tracker-card" aria-label="Default box pick results">${parts.join("")}</section>`;
   }
 
   function renderDay() {
@@ -271,41 +409,48 @@
     const runnerCount = races.reduce((n, r) => n + (r.runners || []).length, 0);
     const tj = day.top_jockey;
     const jockeyChip = tj
-      ? `<span class="chip jockey" title="${esc(tj.month || "")}${tj.fallback ? " (most recent completed month)" : ""} · min ${20} rides"><span>★ Top jockey ${esc(tj.month ? monthName(tj.month) : "this month")}</span><b>${esc(tj.jockey)}</b><span>${fmtPct(tj.win_pct)} · ${tj.wins}/${tj.rides}</span></span>`
+      ? `<span class="chip jockey" title="${esc(tj.month || "")}${tj.fallback ? " (most recent completed month)" : ""} · min 20 rides">★ Top jockey ${esc(tj.month ? monthName(tj.month) : "this month")}: <b>${esc(tj.jockey)}</b> ${fmtPct(tj.win_pct)} · ${tj.wins}/${tj.rides}</span>`
+      : "";
+    const tt = day.top_trainer;
+    const trainerChip = tt
+      ? `<span class="chip trainer" title="${esc(tt.month || "")} · min ${tt.min_runs || 15} runs">◆ Top trainer ${esc(tt.month ? monthName(tt.month) : "this month")}: <b>${esc(tt.top_trainer)}</b> ${fmtPct(tt.win_pct)} · ${tt.wins}/${tt.runs}</span>`
+      : "";
+    const custom = hasCustomWeights();
+    const customBit = custom
+      ? `<span class="chip" style="border-color:rgba(255,232,31,.45);color:#ffe98a"><b>Custom weights</b></span><button type="button" class="ghost-btn" data-preset="default">Reset weights</button>`
       : "";
     const head = `
 <div class="day-head">
   <div class="day-head-left">
     <h2 class="day-title">${esc(day.date_long || longDate(day.date))}</h2>
-    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · sorted top score to bottom</p>
+    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · sorted top score to bottom · ${(day.categories || []).length} categories</p>
   </div>
   <div class="day-chips">
-    ${jockeyChip}
+    ${jockeyChip}${trainerChip}${customBit}
     <button type="button" class="ghost-btn" data-modal="rules">How boxes work</button>
     <button type="button" class="ghost-btn" data-modal="archive">Category archive</button>
+    <button type="button" class="ghost-btn" data-modal="weights">Weights</button>
+    <button type="button" class="ghost-btn" data-modal="backtest">Backtest lab</button>
   </div>
 </div>`;
 
     if (!races.length) {
-      els.app.innerHTML = head + `<div class="empty">No all-weather handicaps found for this date.</div>`;
+      els.app.innerHTML = renderTracker() + head + `<div class="empty">No all-weather handicaps found for this date.</div>`;
       return;
     }
     const jump = `
 <div class="race-jump" aria-label="Jump to race">
   ${races.map((r, i) => `<button type="button" class="jump-chip" data-jump="race-${i}"><b>${esc(r.time)}</b>${esc(r.meeting)} <span style="opacity:.65">· ${r.field_size} ran</span></button>`).join("")}
 </div>`;
-    els.app.innerHTML = head + jump + races.map((r, i) => renderRace(r, i)).join("");
-  }
-
-  function monthName(ym) {
-    const [y, m] = String(ym).split("-").map(Number);
-    if (!y || !m) return ym;
-    return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+    els.app.innerHTML = renderTracker() + head + jump + races.map((r, i) => renderRace(r, i)).join("");
   }
 
   function renderRace(race, raceIndex) {
     const cats = (state.day.categories || []);
-    // header cells
+    const runners = prepRunners(race.runners, cats);
+    const top = runners[0];
+    const fav = runners.find((x) => x.market_rank === 1) || null;
+
     const catHeads = cats.map((c) => {
       const title = `${c.label} — historical win rate ${fmtPct(c.win_pct)} (${c.hits}/${c.n}, ${sampleShort(c)} sample) — ${ptsRule(c)}`;
       return `<th scope="col" class="cat-head g-${esc(c.group)}" data-cat="${esc(c.id)}" title="${esc(title)}">
@@ -315,7 +460,6 @@
       </th>`;
     }).join("");
 
-    const runners = sortRunners(race.runners);
     const rows = runners.map((r, idx) => {
       const rank = idx + 1;
       const jockey = r.jockey ? `${esc(r.jockey)}${r.jockey_claim ? ` <span class="clm">(${r.jockey_claim}lb)</span>` : ""}` : "—";
@@ -327,6 +471,7 @@
       ].filter(Boolean).join(" · ");
       const sub2 = [
         jockey,
+        r.market_rank ? `<span class="mkt">mkt #${r.market_rank}</span>` : "",
         r.lifetime_aw_wins ? `${r.lifetime_aw_wins} AW win${r.lifetime_aw_wins === 1 ? "" : "s"}` : "",
         r.draw ? `st ${r.draw}` : "",
       ].filter(Boolean).join(" · ");
@@ -334,6 +479,11 @@
       const rowTitle = lr && lr.date
         ? `Last run: ${lr.date} ${lr.course || ""} ${lr.distance || ""} — ${ordinal(lr.position) || lr.position || "?"}${lr.class ? ` (Cl${lr.class})` : ""}${lr.comment ? ` · ${lr.comment}` : ""}`
         : "";
+      const tags = [
+        rank === 1 && r.value_pick ? `<span class="tag-value">VALUE</span>` : "",
+        r.is_favourite ? `<span class="tag-fav">FAV</span>` : "",
+        resultBadge(r),
+      ].join("");
       const cells = cats.map((c) => {
         const pts = Number((r.boxes || {})[c.id] || 0);
         if (!pts) return `<td class="box-cell"><span class="box-miss" aria-hidden="true">·</span></td>`;
@@ -347,7 +497,7 @@
             <span class="rank rank-${rank <= 3 ? rank : "n"}">${rank}</span>
             <span class="cloth">#${esc(r.cloth || "?")}</span>
             <span class="runner-main">
-              <span class="runner-name">${esc(r.horse)}</span>
+              <span class="runner-name">${esc(r.horse)}${tags}</span>
               <span class="runner-sub">${meta}</span>
               <span class="runner-sub">${sub2}</span>
             </span>
@@ -367,17 +517,33 @@
       race.surface ? esc(String(race.surface).toLowerCase()) : "",
       race.going ? esc(race.going) : "",
     ].filter(Boolean).join(" · ");
+    const topPos = settledPos(top);
+    const topResult = resultBadge(top);
+    const favResult = fav ? resultBadge(fav) : "";
+    const pickBits = [];
+    if (top) {
+      pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(top.horse)}</b> · ${top.score} pts · ${esc(top.odds || "")}${top.market_rank ? ` · market #${top.market_rank}` : ""}${top.value_pick ? ` <span class="tag-value">VALUE</span>` : ""}${topResult ? ` ${topResult}` : ""}</span>`);
+    }
+    if (fav) {
+      pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")} · ${fav.score} pts${favResult ? ` ${favResult}` : ""}</span>`);
+    }
+    if (top && top.value_pick) {
+      pickBits.push(`<span class="pick-chip value">Box pick is not the market favourite</span>`);
+    }
     const tj = race.top_jockey || (state.day && state.day.top_jockey);
+    const tt = race.top_trainer || (state.day && state.day.top_trainer);
     return `
 <section class="race-card" id="race-${raceIndex}" aria-label="${esc(race.time)} ${esc(race.meeting)}">
   <div class="race-head">
     <div class="race-head-main">
       <div class="race-line1"><span class="race-time">${esc(race.time)}</span><span class="race-meet">${esc(race.meeting)}</span><span class="race-tags">${tags}</span></div>
       <div class="race-title">${esc(race.name || "")}</div>
+      <div class="pick-summary">${pickBits.join("")}</div>
     </div>
     <div class="race-head-side">
       <span class="chip"><b>${race.field_size}</b> runner${race.field_size === 1 ? "" : "s"}</span>
       ${tj ? `<span class="chip jockey" title="Top jockey this month by win%"><span>★</span><b>${esc(tj.jockey)}</b><span>${fmtPct(tj.win_pct)}</span></span>` : ""}
+      ${tt ? `<span class="chip trainer" title="Top trainer this month by win%"><span>◆</span><b>${esc(tt.top_trainer)}</b><span>${fmtPct(tt.win_pct)}</span></span>` : ""}
       <span class="scroll-hint">swipe boxes →</span>
     </div>
   </div>
@@ -411,45 +577,51 @@
     els.modal.hidden = true;
     document.body.style.overflow = "";
   }
+  function modalTabs() {
+    const tabs = [["rules", "How boxes work"], ["archive", "Category archive"], ["weights", "Weights"], ["backtest", "Backtest lab"]];
+    return `<div class="modal-tabs">${tabs.map(([id, label]) =>
+      `<button type="button" class="modal-tab ${state.modalTab === id ? "on" : ""}" data-modal-tab="${id}">${label}</button>`).join("")}</div>`;
+  }
   function renderModal() {
     const cats = (state.day && state.day.categories) || [];
-    const tabs = `
-<div class="modal-tabs">
-  <button type="button" class="modal-tab ${state.modalTab === "rules" ? "on" : ""}" data-modal-tab="rules">How boxes work</button>
-  <button type="button" class="modal-tab ${state.modalTab === "archive" ? "on" : ""}" data-modal-tab="archive">Historical category archive</button>
-</div>`;
+    const tabs = modalTabs();
     if (state.modalTab === "rules") {
       els.modalBody.innerHTML = `
 <h2 id="modalTitle">How THE FORCE scores</h2>
 ${tabs}
 <p>Every runner in every all-weather handicap gets a glowing box for each category that applies. The number inside the box is the <b>points awarded</b> (not a percentage). Add the boxes and you get the runner's <b>Score</b>; runners are listed top score first. Equal scores are separated by shorter betting odds.</p>
 <h3>Across the top of each race</h3>
-<p>Each category header shows its <b>historical win%</b> — the share of past all-weather handicap winners that had that factor going into the race — plus the points it awards. Simple proven/seasonal factors use the 10-year UK all-weather handicap winners archive (races from 31 Dec 2016 to 31 Dec 2026, with 2015–16 as history). Runner-level factors use the detailed 2021–2026 sample with cached result pages and full run history.</p>
+<p>Each category header shows its <b>historical win%</b> — the share of past all-weather handicap winners that had that factor going into the race — plus the points it awards. Simple proven/seasonal factors use the 10-year UK all-weather handicap winners archive (races from 31 Dec 2016 to 31 Dec 2026, with 2015–16 as history). Runner-level factors use the detailed 2021–2026 sample with cached result pages and full run history (mostly 2024–26).</p>
 <h3>Points allocation</h3>
 <ul>
+  <li><b>Betting market rank:</b> 1st favourite = 5 pts, 2nd = 4, 3rd = 3, 4th = 2, 5th = 1; 6th+ = 0.</li>
   <li><b>Lifetime AW wins:</b> 1 win = 1 pt, 2 = 2 pts, 3 = 3 pts, 4 = 4 pts, 5+ wins = 5 pts.</li>
   <li><b>Card number:</b> #1 = 5 pts, #2 = 4, #3 = 3, #4 = 2, #5 = 1; #6+ = 0.</li>
   <li><b>Recent form (last 5 runs):</b> each finish scores 1st = 5, 2nd = 4, 3rd = 3, 4th = 2, 5th = 1 (summed, max 25).</li>
   <li><b>Won last time / 2nd last / 3rd last:</b> 5 / 3 / 2 pts.</li>
   <li><b>Proven:</b> previous C&amp;D winner 5, distance winner 3, course winner 3.</li>
-  <li><b>Conditions:</b> claimer 2, top weight 2, dropped in grade 3, dropped in distance 3.</li>
+  <li><b>Conditions:</b> claimer 2, top weight 2, dropped in grade 3, dropped in distance 3, handicap mark dropped 3, weight dropped 2, headgear changed 2, strong draw band 3.</li>
   <li><b>Timing:</b> won fresh 3, wins this time of year 3, won within 14 days either side of today 4, ran ≤7 / ≤14 / ≤21 / ≤31 days ago = 4 / 3 / 2 / 1.</li>
-  <li><b>Other:</b> hampered / not clear run / short of room last time 4, top jockey this month 4.</li>
+  <li><b>Form / connections:</b> troubled last time 4, top jockey this month 4, jockey course strike-rate 3, top trainer this month 4.</li>
 </ul>
-<p>For the three graded categories, the header win% is the share of past winners who scored in that category at all: any prior AW win for <b>Lifetime AW wins</b>, card 1–5 for <b>Card #</b>, and at least one win in the last five starts for <b>Form 5</b> (box points still vary by the runner's count/finishes).</p>
+<p>For graded categories, the header win% is the share of past winners who scored in that category at all: any prior AW win for <b>Lifetime AW wins</b>, top-5 market for <b>Market</b>, card 1–5 for <b>Card #</b>, and at least one win in the last five starts for <b>Form 5</b> (box points still vary by the runner's count/rank/finishes).</p>
 <h3>Definitions used</h3>
 <ul>
   <li><b>Dropped in grade:</b> today's class is a lower grade than the last run (e.g. Cl4 → Cl5).</li>
   <li><b>Dropped in distance:</b> today's trip is at least 0.25f shorter than the last flat run.</li>
+  <li><b>Handicap mark dropped:</b> official rating is at least 2lb lower than the last run.</li>
+  <li><b>Weight dropped:</b> declared weight is at least 2lb less than the last run where the previous weight is known.</li>
+  <li><b>Headgear changed:</b> today's headgear symbols differ from the last run (All Info previous-run record).</li>
+  <li><b>Strong draw band:</b> runner is in a low (1–4) or high (last four stalls) draw band that historically beats this course/distance baseline by 12%+ with 60+ runs in the band and 150+ runs overall.</li>
+  <li><b>Jockey course strike-rate:</b> jockey wins at 15%+ at today's course with at least 10 rides there.</li>
+  <li><b>Top jockey / top trainer this month:</b> #1 by win% this calendar month — jockey min 20 rides, trainer min 15 runs; falls back to the most recent completed month early in a new month.</li>
   <li><b>Won fresh:</b> has previously won first time out after a 60+ day break.</li>
-  <li><b>Wins this time of year:</b> has won an AW handicap in this calendar month before.</li>
-  <li><b>Within 14 days either side of today:</b> has won an AW handicap on a calendar date within ±14 days of today's date.</li>
-  <li><b>Hampered / not clear run / short of room:</b> last-run comment mentions hampered, not clear run, no clear run, short of room, denied a run, squeezed, blocked, checked, no room, etc.</li>
-  <li><b>Top jockey this month:</b> #1 jockey by win% this calendar month with at least 20 rides (falls back to the most recent completed month if the new month has too few rides).</li>
-  <li><b>Ran ≤N days ago:</b> cumulative — a runner who raced 5 days ago qualifies for ≤7, ≤14, ≤21 and ≤31 and gets all four boxes.</li>
+  <li><b>Wins this time of year / ±14 days:</b> has won an AW handicap in this calendar month / on a calendar date within ±14 days of today before.</li>
+  <li><b>Hampered / not clear run / short of room:</b> last-run comment mentions hampered, not clear run, short of room, denied run, checked, squeezed, blocked, no room etc.</li>
+  <li><b>Ran ≤N days ago:</b> cumulative — a runner out 5 days ago gets all four boxes for ≤7, ≤14, ≤21, ≤31.</li>
 </ul>
 <div class="note-box"><b>Play points only.</b> These are historical strike-rates and allocated points, not probabilities or a guarantee. Always check non-runners, going and latest market before betting. 18+.</div>`;
-    } else {
+    } else if (state.modalTab === "archive") {
       const rows = cats.map((c) => `
 <tr>
   <td><b>${esc(c.label)}</b><br><span style="color:#8fa6a0;font-size:10px">${esc(c.description || "")}</span></td>
@@ -468,8 +640,90 @@ ${tabs}
   <tbody>${rows}</tbody>
 </table>
 </div>
-<div class="note-box">Header percentages update only when the historical database is rebuilt. The number in each runner box is the allocated point value for that runner, not the historical percentage.</div>`;
+<div class="note-box">The number in each runner box is the allocated point value for that runner, not the historical percentage. Weight/mark/headgear sample sizes are smaller because the previous run must be in the detailed archive.</div>`;
+    } else if (state.modalTab === "weights") {
+      renderWeightsModal(tabs);
+    } else if (state.modalTab === "backtest") {
+      renderBacktestModal(tabs);
     }
+  }
+
+  function renderWeightsModal(tabs) {
+    const cats = (state.day && state.day.categories) || [];
+    const order = [...cats].sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
+    const rows = order.map((c) => {
+      let control;
+      if (c.kind === "fixed") {
+        const val = resolveFixed(c);
+        control = `<input class="w-input" type="number" step="0.5" min="0" max="25" value="${val}" data-fixed-id="${esc(c.id)}" aria-label="${esc(c.label)} points">`;
+      } else {
+        const tier = resolveTier(c);
+        control = `<span class="tier-inputs">${tier.map((v, i) =>
+          `<input class="w-input tier" type="number" step="0.5" min="0" max="30" value="${v}" data-tier-id="${esc(c.id)}" data-tier-idx="${i}" aria-label="${esc(c.label)} tier ${i + 1}">`).join("")}</span>`;
+      }
+      return `<tr>
+        <td><b>${esc(c.label)}</b><br><span style="color:#8fa6a0;font-size:10px">${esc(c.description || "")}</span></td>
+        <td><span class="pill-group g-${esc(c.group)}">${esc(GROUP_LABEL[c.group] || c.group)}</span></td>
+        <td class="num">${esc(ptsLabel(c))}</td>
+        <td>${control}</td>
+      </tr>`;
+    }).join("");
+    const tunedBtn = state.backtest && state.backtest.tuned_weights
+      ? `<button type="button" class="preset-btn" data-preset="tuned">Apply backtest-tuned weights</button>` : "";
+    els.modalBody.innerHTML = `
+<h2 id="modalTitle">Weights &amp; tuning</h2>
+${tabs}
+<p>Change any box value or tier; scores and rankings recalculate immediately on this device. For tier categories the five inputs are the point values for levels 1→5: <b>Lifetime AW wins</b> (1,2,3,4,5+ wins), <b>Market rank</b> (1st–5th in betting), <b>Card #</b> (#1–#5), <b>Form 5</b> (finish 1st–5th; summed).</p>
+<div class="preset-row">
+  <button type="button" class="preset-btn" data-preset="default">Default weights</button>
+  <button type="button" class="preset-btn" data-preset="balanced">Scale FORM 5 to 3-2-1-0-0</button>
+  ${tunedBtn}
+</div>
+<div class="legend-scroll">
+<table class="legend-table weight-table">
+  <thead><tr><th>Category</th><th>Group</th><th>Points</th><th>Edit value</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+</div>
+<div class="note-box">Custom weights are saved in this browser only. Header percentages still show the historical winner rates; the box numbers and final Score use your weights. Use <b>Backtest lab</b> to see how the default and tuned presets performed historically.</div>`;
+  }
+
+  function renderBacktestModal(tabs) {
+    const b = state.backtest;
+    if (!b) {
+      els.modalBody.innerHTML = `<h2 id="modalTitle">Backtest lab</h2>${tabs}<p>No backtest file yet. Run the backtest builder to generate <code>data/backtest.json</code>.</p>`;
+      return;
+    }
+    const card = (label, s, cls = "") => `
+<div class="bt-card ${cls}">
+  <div class="bt-label">${esc(label)}</div>
+  <div class="bt-big">${fmtPct(s.win_pct)} <span>win</span></div>
+  <div class="bt-line"><b>${s.wins}/${s.settled}</b> winners · places ${fmtPct(s.place_pct)}</div>
+  <div class="bt-line">ROI <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct, 1)}%</b> · P/L ${signed(s.pnl)}u</div>
+</div>`;
+    const sample = b.sample || {};
+    const tuned = b.tuned || {};
+    const def = b.default || {};
+    const fav = b.market_favourite || {};
+    const tunedBtn = b.tuned_weights ? `<button type="button" class="preset-btn" data-preset="tuned">Apply tuned weights</button>` : "";
+    const weightsRows = (b.weights_table || []).map((w) => `<tr>
+      <td><b>${esc(w.label)}</b></td><td><span class="pill-group g-${esc(w.group)}">${esc(GROUP_LABEL[w.group] || w.group)}</span></td>
+      <td class="num">${esc(w.default)}</td><td class="num">${esc(w.tuned)}</td><td class="num">${esc(w.delta)}</td>
+    </tr>`).join("");
+    els.modalBody.innerHTML = `
+<h2 id="modalTitle">Backtest lab</h2>
+${tabs}
+<p>${esc(b.note || "Historical backtest on detailed races.")}</p>
+<div class="bt-grid">
+  ${card("Default weights", def)}
+  ${card("Tuned weights", tuned, "tuned")}
+  ${card("Market favourite baseline", fav, "fav")}
+</div>
+<p class="bt-meta"><b>Sample:</b> ${sample.races || 0} races · ${sample.runners || 0} runners · ${esc(sample.date_min || "")} → ${esc(sample.date_max || "")}${sample.coverage_note ? ` · ${esc(sample.coverage_note)}` : ""}</p>
+<div class="preset-row">${tunedBtn}<button type="button" class="preset-btn" data-preset="default">Reset to default</button></div>
+${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
+<div class="legend-scroll"><table class="legend-table"><thead><tr><th>Category</th><th>Group</th><th>Default</th><th>Tuned</th><th>Δ</th></tr></thead><tbody>${weightsRows}</tbody></table></div>` : ""}
+<div class="note-box"><b>Caveat:</b> the backtest is descriptive and uses the detailed history sample where runner history coverage is available. It is not a promise of future profit. Market favourite baseline = backing the shortest-priced runner in every sampled race.</div>`;
   }
 
   /* ---------------- events ---------------- */
@@ -479,7 +733,7 @@ ${tabs}
       if (btn && btn.dataset.date !== state.date) loadDay(btn.dataset.date);
     });
     els.prev.addEventListener("click", () => {
-      const d = adjacentDate(1); // dates newest-first, +1 = older
+      const d = adjacentDate(1);
       if (d) loadDay(d);
     });
     els.next.addEventListener("click", () => {
@@ -497,13 +751,51 @@ ${tabs}
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
+      const preset = e.target.closest("[data-preset]");
+      if (preset) { applyPreset(preset.dataset.preset); return; }
       const mb = e.target.closest("[data-modal]");
       if (mb) openModal(mb.dataset.modal);
     });
     els.modal.addEventListener("click", (e) => {
       if (e.target.closest("[data-close]")) { closeModal(); return; }
+      const preset = e.target.closest("[data-preset]");
+      if (preset) { applyPreset(preset.dataset.preset); return; }
       const tab = e.target.closest("[data-modal-tab]");
       if (tab) { state.modalTab = tab.dataset.modalTab; renderModal(); }
+    });
+    els.modal.addEventListener("input", (e) => {
+      const el = e.target;
+      if (!el || !el.matches) return;
+      if (el.matches("[data-fixed-id]")) {
+        const id = el.dataset.fixedId;
+        const val = Number(el.value);
+        if (Number.isFinite(val) && val >= 0) {
+          state.weights.fixed = state.weights.fixed || {};
+          state.weights.fixed[id] = val;
+          saveWeights();
+          renderDay();
+          // keep the "Points" summary in this row in sync without rebuilding inputs
+          const tr = el.closest("tr");
+          const sum = tr && tr.querySelector("td.num");
+          if (sum) sum.textContent = `${val} pts`;
+        }
+      } else if (el.matches("[data-tier-id]")) {
+        const id = el.dataset.tierId;
+        const idx = Number(el.dataset.tierIdx);
+        const val = Number(el.value);
+        if (Number.isFinite(val) && val >= 0) {
+          const cur = resolveTier(state.cats.get(id) || { id });
+          cur[idx] = val;
+          state.weights.tier = state.weights.tier || {};
+          state.weights.tier[id] = cur;
+          saveWeights();
+          renderDay();
+          const c = state.cats.get(id);
+          const tr = el.closest("tr");
+          const sum = tr && tr.querySelector("td.num");
+          if (sum && c) sum.textContent = ptsLabel(c);
+        }
+      }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !els.modal.hidden) closeModal();
