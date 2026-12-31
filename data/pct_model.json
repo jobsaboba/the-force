@@ -1,0 +1,1147 @@
+{
+  "app": "the-force",
+  "generated": "2026-12-31T23:10:55",
+  "method": "Each stat analysed separately over the full 10-year archive. Win% = winners / qualifying runners. Expected win% = average race-normalised market implied probability. Lift = actual wins / market-expected wins. Chance% starts from market implied probability and adjusts by exp(alpha * sum(log lifts)), normalised to 100% per race; alpha tuned on validation.",
+  "alpha": 0.55,
+  "smoothing": 10.0,
+  "splits": {
+    "train_races": 11198,
+    "val_races": 2801,
+    "test_races": 4661,
+    "date_min": "2016-12-31",
+    "date_max": "2026-12-30"
+  },
+  "eval": {
+    "val_market_logloss": 0.29712,
+    "val_model_logloss": 0.29662,
+    "val_market_brier": 0.08648,
+    "val_model_brier": 0.08639,
+    "test_market_logloss": 0.29643,
+    "test_model_logloss": 0.29651,
+    "test_market_brier": 0.08628,
+    "test_model_brier": 0.08632,
+    "chance_pick_test": {
+      "settled": 4661,
+      "wins": 1413,
+      "places": 2974,
+      "win_pct": 30.32,
+      "place_pct": 63.81,
+      "pnl": -1084.16,
+      "roi_pct": -23.26,
+      "fair_roi_pct": -0.21
+    },
+    "market_pick_test": {
+      "settled": 4661,
+      "wins": 1495,
+      "places": 3079,
+      "win_pct": 32.07,
+      "place_pct": 66.06,
+      "pnl": -798.0,
+      "roi_pct": -17.12,
+      "fair_roi_pct": 7.96
+    }
+  },
+  "factors": {
+    "cd_winner": {
+      "short": "C&D",
+      "label": "Previous C&D winner",
+      "group": "proven",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 144184,
+          "wins": 14452,
+          "win_pct": 10.02,
+          "expected_win_pct": 9.93,
+          "lift": 1.0091
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 34276,
+          "wins": 4263,
+          "win_pct": 12.44,
+          "expected_win_pct": 12.66,
+          "lift": 0.9826
+        }
+      }
+    },
+    "distance_winner": {
+      "short": "DIST",
+      "label": "Distance winner",
+      "group": "proven",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 130220,
+          "wins": 12909,
+          "win_pct": 9.91,
+          "expected_win_pct": 9.78,
+          "lift": 1.0133
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 48240,
+          "wins": 5806,
+          "win_pct": 12.04,
+          "expected_win_pct": 12.27,
+          "lift": 0.9807
+        }
+      }
+    },
+    "course_winner": {
+      "short": "COURSE",
+      "label": "Course winner",
+      "group": "proven",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 129998,
+          "wins": 12827,
+          "win_pct": 9.87,
+          "expected_win_pct": 9.79,
+          "lift": 1.0078
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 48462,
+          "wins": 5888,
+          "win_pct": 12.15,
+          "expected_win_pct": 12.24,
+          "lift": 0.9925
+        }
+      }
+    },
+    "claimer": {
+      "short": "CLAIM",
+      "label": "Claiming jockey",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 135711,
+          "wins": 14939,
+          "win_pct": 11.01,
+          "expected_win_pct": 10.88,
+          "lift": 1.012
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 42749,
+          "wins": 3776,
+          "win_pct": 8.83,
+          "expected_win_pct": 9.12,
+          "lift": 0.9687
+        }
+      }
+    },
+    "top_weight": {
+      "short": "TOP WT",
+      "label": "Top weight",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 152180,
+          "wins": 14879,
+          "win_pct": 9.78,
+          "expected_win_pct": 9.78,
+          "lift": 0.9998
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 26280,
+          "wins": 3836,
+          "win_pct": 14.6,
+          "expected_win_pct": 14.37,
+          "lift": 1.0154
+        }
+      }
+    },
+    "dropped_grade": {
+      "short": "DROP GR",
+      "label": "Dropped in grade",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 151161,
+          "wins": 15823,
+          "win_pct": 10.47,
+          "expected_win_pct": 10.47,
+          "lift": 0.9996
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 27299,
+          "wins": 2892,
+          "win_pct": 10.59,
+          "expected_win_pct": 10.37,
+          "lift": 1.0219
+        }
+      }
+    },
+    "dropped_distance": {
+      "short": "DROP DIST",
+      "label": "Dropped in distance",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 142222,
+          "wins": 14903,
+          "win_pct": 10.48,
+          "expected_win_pct": 10.55,
+          "lift": 0.9928
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 36238,
+          "wins": 3812,
+          "win_pct": 10.52,
+          "expected_win_pct": 10.07,
+          "lift": 1.0447
+        }
+      }
+    },
+    "mark_drop": {
+      "short": "MARK DROP",
+      "label": "Handicap mark dropped",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 127272,
+          "wins": 15265,
+          "win_pct": 11.99,
+          "expected_win_pct": 11.81,
+          "lift": 1.0155
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 51188,
+          "wins": 3450,
+          "win_pct": 6.74,
+          "expected_win_pct": 7.09,
+          "lift": 0.951
+        }
+      }
+    },
+    "weight_drop": {
+      "short": "WT DROP",
+      "label": "Weight dropped",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 122401,
+          "wins": 13861,
+          "win_pct": 11.32,
+          "expected_win_pct": 11.1,
+          "lift": 1.0206
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 56059,
+          "wins": 4854,
+          "win_pct": 8.66,
+          "expected_win_pct": 9.06,
+          "lift": 0.9558
+        }
+      }
+    },
+    "headgear_change": {
+      "short": "GEAR CHG",
+      "label": "Headgear change",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 145942,
+          "wins": 16096,
+          "win_pct": 11.03,
+          "expected_win_pct": 10.91,
+          "lift": 1.011
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 32518,
+          "wins": 2619,
+          "win_pct": 8.05,
+          "expected_win_pct": 8.42,
+          "lift": 0.956
+        }
+      }
+    },
+    "draw_bias": {
+      "short": "DRAW",
+      "label": "Strong draw band",
+      "group": "conditions",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 134357,
+          "wins": 13360,
+          "win_pct": 9.94,
+          "expected_win_pct": 9.96,
+          "lift": 0.9987
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 44103,
+          "wins": 5355,
+          "win_pct": 12.14,
+          "expected_win_pct": 11.98,
+          "lift": 1.0137
+        }
+      }
+    },
+    "won_fresh": {
+      "short": "FRESH",
+      "label": "Won fresh",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 152880,
+          "wins": 15814,
+          "win_pct": 10.34,
+          "expected_win_pct": 10.32,
+          "lift": 1.0019
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 25580,
+          "wins": 2901,
+          "win_pct": 11.34,
+          "expected_win_pct": 11.24,
+          "lift": 1.009
+        }
+      }
+    },
+    "time_of_year": {
+      "short": "SEASON",
+      "label": "Wins this time of year",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 159191,
+          "wins": 16160,
+          "win_pct": 10.15,
+          "expected_win_pct": 10.08,
+          "lift": 1.0067
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 19269,
+          "wins": 2555,
+          "win_pct": 13.26,
+          "expected_win_pct": 13.54,
+          "lift": 0.9796
+        }
+      }
+    },
+    "within_14d": {
+      "short": "±14 DAYS",
+      "label": "Won within 14 days either side of today",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 160010,
+          "wins": 16149,
+          "win_pct": 10.09,
+          "expected_win_pct": 10.06,
+          "lift": 1.0029
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 18450,
+          "wins": 2566,
+          "win_pct": 13.91,
+          "expected_win_pct": 13.86,
+          "lift": 1.0035
+        }
+      }
+    },
+    "run_le_7": {
+      "short": "≤7 DAYS",
+      "label": "Ran ≤7 days ago (fit)",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 168746,
+          "wins": 17112,
+          "win_pct": 10.14,
+          "expected_win_pct": 10.12,
+          "lift": 1.0018
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 9714,
+          "wins": 1603,
+          "win_pct": 16.5,
+          "expected_win_pct": 16.25,
+          "lift": 1.0154
+        }
+      }
+    },
+    "run_le_14": {
+      "short": "≤14 DAYS",
+      "label": "Ran ≤14 days ago",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 141455,
+          "wins": 13916,
+          "win_pct": 9.84,
+          "expected_win_pct": 9.81,
+          "lift": 1.0028
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 37005,
+          "wins": 4799,
+          "win_pct": 12.97,
+          "expected_win_pct": 12.92,
+          "lift": 1.0034
+        }
+      }
+    },
+    "run_le_21": {
+      "short": "≤21 DAYS",
+      "label": "Ran ≤21 days ago",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 113997,
+          "wins": 10950,
+          "win_pct": 9.61,
+          "expected_win_pct": 9.55,
+          "lift": 1.0054
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 64463,
+          "wins": 7765,
+          "win_pct": 12.05,
+          "expected_win_pct": 12.05,
+          "lift": 0.9995
+        }
+      }
+    },
+    "run_le_31": {
+      "short": "≤31 DAYS",
+      "label": "Ran ≤31 days ago",
+      "group": "timing",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 89739,
+          "wins": 8210,
+          "win_pct": 9.15,
+          "expected_win_pct": 9.18,
+          "lift": 0.9966
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 88721,
+          "wins": 10505,
+          "win_pct": 11.84,
+          "expected_win_pct": 11.75,
+          "lift": 1.0079
+        }
+      }
+    },
+    "won_lto": {
+      "short": "WON LTO",
+      "label": "Won last time",
+      "group": "form",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 161370,
+          "wins": 15508,
+          "win_pct": 9.61,
+          "expected_win_pct": 9.65,
+          "lift": 0.9962
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 17090,
+          "wins": 3207,
+          "win_pct": 18.77,
+          "expected_win_pct": 18.1,
+          "lift": 1.0368
+        }
+      }
+    },
+    "won_2nd_last": {
+      "short": "WON 2ND",
+      "label": "Won second last time",
+      "group": "form",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 162821,
+          "wins": 16419,
+          "win_pct": 10.08,
+          "expected_win_pct": 10.09,
+          "lift": 0.9995
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 15639,
+          "wins": 2296,
+          "win_pct": 14.68,
+          "expected_win_pct": 14.27,
+          "lift": 1.0287
+        }
+      }
+    },
+    "won_3rd_last": {
+      "short": "WON 3RD",
+      "label": "Won third last time",
+      "group": "form",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 164260,
+          "wins": 16967,
+          "win_pct": 10.33,
+          "expected_win_pct": 10.3,
+          "lift": 1.0025
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 14200,
+          "wins": 1748,
+          "win_pct": 12.31,
+          "expected_win_pct": 12.23,
+          "lift": 1.0069
+        }
+      }
+    },
+    "troubled_lto": {
+      "short": "TROUBLE",
+      "label": "Hampered / not clear run / short of room",
+      "group": "form",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 169210,
+          "wins": 17670,
+          "win_pct": 10.44,
+          "expected_win_pct": 10.41,
+          "lift": 1.0027
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 9250,
+          "wins": 1045,
+          "win_pct": 11.3,
+          "expected_win_pct": 11.21,
+          "lift": 1.0075
+        }
+      }
+    },
+    "top_jockey_month": {
+      "short": "TOP JOC",
+      "label": "Top jockey this month",
+      "group": "jockey",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 175945,
+          "wins": 18379,
+          "win_pct": 10.45,
+          "expected_win_pct": 10.4,
+          "lift": 1.0046
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 2515,
+          "wins": 336,
+          "win_pct": 13.36,
+          "expected_win_pct": 14.49,
+          "lift": 0.9218
+        }
+      }
+    },
+    "jockey_course_form": {
+      "short": "JOC CRS",
+      "label": "Jockey course strike-rate",
+      "group": "jockey",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 151136,
+          "wins": 14947,
+          "win_pct": 9.89,
+          "expected_win_pct": 9.86,
+          "lift": 1.0033
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 27324,
+          "wins": 3768,
+          "win_pct": 13.79,
+          "expected_win_pct": 13.77,
+          "lift": 1.0017
+        }
+      }
+    },
+    "top_trainer_month": {
+      "short": "TOP TRN",
+      "label": "Top trainer this month",
+      "group": "trainer",
+      "type": "binary",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "No",
+          "runners": 176495,
+          "wins": 18448,
+          "win_pct": 10.45,
+          "expected_win_pct": 10.43,
+          "lift": 1.0023
+        },
+        "1": {
+          "key": 1,
+          "label": "Yes",
+          "runners": 1965,
+          "wins": 267,
+          "win_pct": 13.59,
+          "expected_win_pct": 12.93,
+          "lift": 1.0509
+        }
+      }
+    },
+    "market_rank": {
+      "short": "MKT",
+      "label": "Betting market rank",
+      "group": "market",
+      "type": "graded",
+      "levels": {
+        "1": {
+          "key": 1,
+          "label": "1st fav",
+          "runners": 18660,
+          "wins": 5549,
+          "win_pct": 29.74,
+          "expected_win_pct": 28.46,
+          "lift": 1.0448
+        },
+        "2": {
+          "key": 2,
+          "label": "2nd fav",
+          "runners": 18660,
+          "wins": 3618,
+          "win_pct": 19.39,
+          "expected_win_pct": 18.99,
+          "lift": 1.0212
+        },
+        "3": {
+          "key": 3,
+          "label": "3rd fav",
+          "runners": 18660,
+          "wins": 2626,
+          "win_pct": 14.07,
+          "expected_win_pct": 14.2,
+          "lift": 0.9913
+        },
+        "4": {
+          "key": 4,
+          "label": "4th fav",
+          "runners": 18660,
+          "wins": 2090,
+          "win_pct": 11.2,
+          "expected_win_pct": 10.93,
+          "lift": 1.0248
+        },
+        "5": {
+          "key": 5,
+          "label": "5th fav",
+          "runners": 18660,
+          "wins": 1586,
+          "win_pct": 8.5,
+          "expected_win_pct": 8.44,
+          "lift": 1.0068
+        },
+        "6": {
+          "key": 6,
+          "label": "6th+",
+          "runners": 85160,
+          "wins": 3246,
+          "win_pct": 3.81,
+          "expected_win_pct": 4.16,
+          "lift": 0.9164
+        }
+      }
+    },
+    "lifetime_aw_wins": {
+      "short": "AW WINS",
+      "label": "Lifetime AW wins",
+      "group": "proven",
+      "type": "graded",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "0",
+          "runners": 94177,
+          "wins": 8753,
+          "win_pct": 9.29,
+          "expected_win_pct": 9.24,
+          "lift": 1.0056
+        },
+        "1": {
+          "key": 1,
+          "label": "1",
+          "runners": 34514,
+          "wins": 4343,
+          "win_pct": 12.58,
+          "expected_win_pct": 12.46,
+          "lift": 1.0102
+        },
+        "2": {
+          "key": 2,
+          "label": "2",
+          "runners": 19965,
+          "wins": 2379,
+          "win_pct": 11.92,
+          "expected_win_pct": 12.12,
+          "lift": 0.9831
+        },
+        "3": {
+          "key": 3,
+          "label": "3",
+          "runners": 11428,
+          "wins": 1380,
+          "win_pct": 12.08,
+          "expected_win_pct": 11.61,
+          "lift": 1.0404
+        },
+        "4": {
+          "key": 4,
+          "label": "4",
+          "runners": 7325,
+          "wins": 797,
+          "win_pct": 10.88,
+          "expected_win_pct": 11.01,
+          "lift": 0.9887
+        },
+        "5": {
+          "key": 5,
+          "label": "5+",
+          "runners": 11051,
+          "wins": 1063,
+          "win_pct": 9.62,
+          "expected_win_pct": 9.99,
+          "lift": 0.9629
+        }
+      }
+    },
+    "card_number": {
+      "short": "CARD #",
+      "label": "Card number",
+      "group": "other",
+      "type": "graded",
+      "levels": {
+        "1": {
+          "key": 1,
+          "label": "#1",
+          "runners": 17616,
+          "wins": 2747,
+          "win_pct": 15.59,
+          "expected_win_pct": 15.17,
+          "lift": 1.0277
+        },
+        "2": {
+          "key": 2,
+          "label": "#2",
+          "runners": 17691,
+          "wins": 2354,
+          "win_pct": 13.31,
+          "expected_win_pct": 13.39,
+          "lift": 0.9936
+        },
+        "3": {
+          "key": 3,
+          "label": "#3",
+          "runners": 17604,
+          "wins": 2262,
+          "win_pct": 12.85,
+          "expected_win_pct": 12.62,
+          "lift": 1.018
+        },
+        "4": {
+          "key": 4,
+          "label": "#4",
+          "runners": 17672,
+          "wins": 2120,
+          "win_pct": 12.0,
+          "expected_win_pct": 12.01,
+          "lift": 0.9991
+        },
+        "5": {
+          "key": 5,
+          "label": "#5",
+          "runners": 17618,
+          "wins": 1992,
+          "win_pct": 11.31,
+          "expected_win_pct": 11.27,
+          "lift": 1.0036
+        },
+        "6": {
+          "key": 6,
+          "label": "#6+",
+          "runners": 90259,
+          "wins": 7240,
+          "win_pct": 8.02,
+          "expected_win_pct": 8.08,
+          "lift": 0.9933
+        }
+      }
+    },
+    "recent_form_5": {
+      "short": "FORM 5",
+      "label": "Recent form (last 5)",
+      "group": "form",
+      "type": "graded",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "0 pts",
+          "runners": 45506,
+          "wins": 3613,
+          "win_pct": 7.94,
+          "expected_win_pct": 8.04,
+          "lift": 0.9879
+        },
+        "1": {
+          "key": 1,
+          "label": "1-4 pts",
+          "runners": 37554,
+          "wins": 3289,
+          "win_pct": 8.76,
+          "expected_win_pct": 8.85,
+          "lift": 0.9897
+        },
+        "2": {
+          "key": 2,
+          "label": "5-8 pts",
+          "runners": 40218,
+          "wins": 4401,
+          "win_pct": 10.94,
+          "expected_win_pct": 10.9,
+          "lift": 1.0037
+        },
+        "3": {
+          "key": 3,
+          "label": "9-12 pts",
+          "runners": 30678,
+          "wins": 3774,
+          "win_pct": 12.3,
+          "expected_win_pct": 12.13,
+          "lift": 1.0139
+        },
+        "4": {
+          "key": 4,
+          "label": "13-16 pts",
+          "runners": 16981,
+          "wins": 2404,
+          "win_pct": 14.16,
+          "expected_win_pct": 13.78,
+          "lift": 1.0273
+        },
+        "5": {
+          "key": 5,
+          "label": "17-20 pts",
+          "runners": 6365,
+          "wins": 1017,
+          "win_pct": 15.98,
+          "expected_win_pct": 15.94,
+          "lift": 1.0023
+        },
+        "6": {
+          "key": 6,
+          "label": "21+ pts",
+          "runners": 1158,
+          "wins": 217,
+          "win_pct": 18.74,
+          "expected_win_pct": 18.83,
+          "lift": 0.995
+        }
+      }
+    },
+    "trainer_14d": {
+      "short": "TRN 14D",
+      "label": "Trainer wins last 14 days",
+      "group": "trainer",
+      "type": "graded",
+      "levels": {
+        "0": {
+          "key": 0,
+          "label": "0 wins",
+          "runners": 111105,
+          "wins": 10382,
+          "win_pct": 9.34,
+          "expected_win_pct": 9.38,
+          "lift": 0.996
+        },
+        "1": {
+          "key": 1,
+          "label": "1 win",
+          "runners": 39310,
+          "wins": 4752,
+          "win_pct": 12.09,
+          "expected_win_pct": 11.74,
+          "lift": 1.0298
+        },
+        "2": {
+          "key": 2,
+          "label": "2 wins",
+          "runners": 15880,
+          "wins": 2014,
+          "win_pct": 12.68,
+          "expected_win_pct": 12.52,
+          "lift": 1.0129
+        },
+        "3": {
+          "key": 3,
+          "label": "3+ wins",
+          "runners": 12165,
+          "wins": 1567,
+          "win_pct": 12.88,
+          "expected_win_pct": 13.43,
+          "lift": 0.9594
+        }
+      }
+    }
+  },
+  "model_lifts": {
+    "cd_winner": {
+      "0": 1.0096,
+      "1": 0.97929
+    },
+    "distance_winner": {
+      "0": 1.01494,
+      "1": 0.97531
+    },
+    "course_winner": {
+      "0": 1.01028,
+      "1": 0.98529
+    },
+    "claimer": {
+      "0": 1.01415,
+      "1": 0.96149
+    },
+    "top_weight": {
+      "0": 0.9991,
+      "1": 1.01956
+    },
+    "dropped_grade": {
+      "0": 0.99965,
+      "1": 1.01974
+    },
+    "dropped_distance": {
+      "0": 0.99279,
+      "1": 1.04513
+    },
+    "mark_drop": {
+      "0": 1.019,
+      "1": 0.93822
+    },
+    "weight_drop": {
+      "0": 1.02061,
+      "1": 0.95727
+    },
+    "headgear_change": {
+      "0": 1.00847,
+      "1": 0.97193
+    },
+    "draw_bias": {
+      "0": 0.99677,
+      "1": 1.01849
+    },
+    "won_fresh": {
+      "0": 1.0046,
+      "1": 0.99408
+    },
+    "time_of_year": {
+      "0": 1.00907,
+      "1": 0.96186
+    },
+    "within_14d": {
+      "0": 1.00544,
+      "1": 0.98524
+    },
+    "run_le_7": {
+      "0": 1.002,
+      "1": 1.01109
+    },
+    "run_le_14": {
+      "0": 1.00465,
+      "1": 0.99829
+    },
+    "run_le_21": {
+      "0": 1.01101,
+      "1": 0.99004
+    },
+    "run_le_31": {
+      "0": 1.00833,
+      "1": 0.99845
+    },
+    "won_lto": {
+      "0": 0.99694,
+      "1": 1.03008
+    },
+    "won_2nd_last": {
+      "0": 1.00118,
+      "1": 1.01303
+    },
+    "won_3rd_last": {
+      "0": 1.00422,
+      "1": 0.98965
+    },
+    "troubled_lto": {
+      "0": 1.003,
+      "1": 1.00011
+    },
+    "top_jockey_month": {
+      "0": 1.00404,
+      "1": 0.94425
+    },
+    "jockey_course_form": {
+      "0": 1.00267,
+      "1": 1.00452
+    },
+    "top_trainer_month": {
+      "0": 1.00262,
+      "1": 1.04075
+    },
+    "market_rank": {
+      "1": 1.05851,
+      "2": 1.02896,
+      "3": 0.99646,
+      "4": 1.00626,
+      "5": 1.00816,
+      "6": 0.89933
+    },
+    "lifetime_aw_wins": {
+      "0": 1.01119,
+      "1": 1.01401,
+      "2": 0.98051,
+      "3": 1.03156,
+      "4": 0.95048,
+      "5": 0.92783
+    },
+    "card_number": {
+      "1": 1.03511,
+      "2": 0.99257,
+      "3": 1.02904,
+      "4": 0.99811,
+      "5": 1.00294,
+      "6": 0.9882
+    },
+    "recent_form_5": {
+      "0": 1.01011,
+      "1": 0.98793,
+      "2": 1.00981,
+      "3": 0.99898,
+      "4": 1.0239,
+      "5": 0.96743,
+      "6": 0.97575
+    },
+    "trainer_14d": {
+      "0": 0.99576,
+      "1": 1.02541,
+      "2": 1.02564,
+      "3": 0.95637
+    }
+  },
+  "derived": {
+    "trainer_2wins_14d": {
+      "runners": 28045,
+      "wins": 3581,
+      "win_pct": 12.77,
+      "expected_win_pct": 12.91,
+      "lift": 0.9888
+    }
+  }
+}

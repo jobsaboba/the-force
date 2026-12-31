@@ -1005,3 +1005,32 @@ li.runner-row .score-btn .score-unit { font-size: 7.5px; letter-spacing: .05em; 
   .stat-label { font-size: 9.5px; }
   .stat-detail { font-size: 9px; }
 }
+
+/* ---------- % chance sort controls ---------- */
+.sort-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  margin: 0 0 8px; padding: 6px 10px; border: 1px solid rgba(96,165,250,.16);
+  border-radius: 11px; background: rgba(6,14,28,.72);
+}
+.sort-label { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sort-chip {
+  border: 1px solid rgba(96,165,250,.25); background: rgba(8,18,36,.82);
+  color: #c6d9f4; border-radius: 99px; padding: 4px 11px; font-size: 10.5px;
+  font-weight: 800; cursor: pointer;
+}
+.sort-chip.on { background: linear-gradient(135deg, #93c5fd, #3b82f6); color: #021024; border-color: rgba(191,219,254,.8); box-shadow: 0 0 14px rgba(59,130,246,.35); }
+.sort-hint { color: #8fa6c4; font-size: 10px; line-height: 1.35; flex: 1 1 260px; }
+.tag-box {
+  display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 5px;
+  font-size: 8.5px; font-weight: 900; letter-spacing: .04em;
+  background: rgba(147,197,253,.16); color: #bfdbfe; border: 1px solid rgba(147,197,253,.32);
+  vertical-align: 1px;
+}
+.rd-score b { font-size: 24px; }
+.rd-score span { max-width: 110px; line-height: 1.25; }
+@media (max-width: 720px) {
+  .sort-row { padding: 6px 8px; gap: 5px 6px; }
+  .sort-hint { flex-basis: 100%; font-size: 9px; }
+  li.runner-row .score-btn { min-width: 70px; }
+  li.runner-row .score-btn .score-val { font-size: 18px; }
+}

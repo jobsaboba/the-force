@@ -90,7 +90,7 @@ validation / 4,661 out-of-sample test.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Default box pick (top score) | 4,661 | 19.76% | 50.44% | −26.58% | −2.28% |
 | Tuned box weights | 4,661 | 19.61% | 49.99% | −26.22% | −1.65% |
-| Probability pick (highest model win%) | 4,661 | 30.23% | 63.44% | −23.75% | −0.61% |
+| Chance % model pick (market + stat lifts) | 4,661 | 30.32% | 63.81% | −23.26% | −0.21% |
 | Market favourite | 4,661 | 32.07% | 66.06% | −17.12% | +7.96% |
 | **★ ROI filter (selective)** | **311** | **25.08%** | **59.16%** | **+9.25%** | **+26.63%** |
 
@@ -106,9 +106,9 @@ runners**. It was positive in every split and almost every year:
 - recent 15 Dec 2026 days: only 11 qualifiers, 2 wins, −24.3% (tiny sample — variance).
 
 **What this means:** bookmaker SP in this archive carries ~22% average
-overround. General box/probability/market-favourite strategies lose at SP over
+overround. General box/chance/market-favourite strategies lose at SP over
 the full 10 years; the earlier small-sample positive ROI was noise. Tuning
-fixed box weights did not fix ROI (tuned ≈ default). The probability pick is
+fixed box weights did not fix ROI (tuned ≈ default). The Chance % model pick is
 roughly fair-odds breakeven. The selective ROI filter is the one rule that
 held up across train/val/test. The app therefore now:
 - shows **★ ROI filter qualifier** chip and **ROI FILTER** tag whenever a race
@@ -119,20 +119,57 @@ held up across train/val/test. The app therefore now:
   otherwise **NO VALUE** — no forced bets;
 - shows SP ROI, fair-odds ROI and ROI-filter stats in the Backtest lab.
 
-## Probability pick & edge
+## FORCE % Chance model — each stat analysed separately
 
-With default weights, a logistic model trained on the historical full-archive
-sample converts each runner's box score, score gap/rank and normalized market
-probability into a win probability, fair odds, edge and EV. Highest model
-probability = **MODEL PICK**; highest box score = **Box pick**. The probability
-layer uses default weights only (it is calibrated to default scores).
+`the_force_pct_model.py` analyses every stat level across the full archive:
+
+- **Win%** = winners ÷ runners with that stat level (actual strike rate, not
+  share of winners).
+- **Expected win%** = average race-normalised market implied probability.
+- **Lift** = actual wins ÷ market-expected wins.
+- **Chance%** starts from normalized market implied probability (so 20/1+
+  horses stay low), adjusts by `exp(alpha × sum(log lifts))` across all
+  applicable stat levels, and is normalised to 100% per race. `alpha = 0.55`
+  was selected on validation.
+
+Examples from the full 10-year archive (valid priced runners):
+
+| Factor level | Runners | Win% | Expected% | Lift |
+| --- | ---: | ---: | ---: | ---: |
+| 1st favourite | 18,660 | 29.74% | 28.46% | 1.045 |
+| 2nd favourite | 18,660 | 19.39% | 18.99% | 1.021 |
+| 3rd favourite | 18,660 | 14.07% | 14.20% | 0.991 |
+| 4th favourite | 18,660 | 11.20% | 10.93% | 1.025 |
+| 5th favourite | 18,660 | 8.50% | 8.44% | 1.007 |
+| 6th+ in market | 85,160 | 3.81% | 4.16% | 0.916 |
+| Won last time | 17,090 | 18.77% | 18.10% | 1.037 |
+| Trainer 2+ wins last 14d (aggregate) | 28,045 | 12.77% | 12.91% | 0.989 |
+| Trainer exact 2 wins last 14d | 15,880 | 12.68% | 12.52% | 1.013 |
+| Trainer 3+ wins last 14d | 12,165 | 12.88% | 13.43% | 0.959 |
+
+Out-of-sample check on 4,661 test races:
+
+- validation log loss: **0.29662** vs market **0.29712**;
+- test log loss: **0.29651** vs market **0.29643** (essentially no edge over
+  closing SP; factors are already reflected in the market);
+- chance-pick test: 30.32% win, ROI −23.26% at SP (−0.21% at fair odds) vs
+  market favourite −17.12% at SP.
+
+The table is intentionally honest: **In-form trainer 2+ wins in 14 days wins
+12.77% vs 12.91% expected — no edge over market**. Each stat's actual win% and
+lift is shown in the 29 + trainer stat tiles. The main screen defaults to
+**% Chance** ranking (toggle **Box pts**), and the big button on each runner
+shows their Chance% with box pts below; tap it to open the stat tiles.
+
+The old logistic score+market model remains in the Backtest lab for
+comparison.
 
 ## Results / ROI tracker
 
 `data/tracker.json` aggregates picks across stored day files (last 15 days =
 156 races):
 - ROI filter qualifiers: 2/11 (18.2%), ROI −24.3% (tiny sample);
-- probability picks: 52/156 (33.3%), ROI −12.7%;
+- chance picks: 53/156 (34.0%), ROI −9.8%;
 - box picks: 42/156 (26.9%), ROI −3.8%;
 - non-favourite box picks: 19/95 (20.0%), ROI +3.0%;
 - market favourites: 53/156 (34.0%), ROI −10.8%.
@@ -148,21 +185,23 @@ paper P/L at recorded odds.
   Yoda-with-blue-lightsaber image cropped into all icon sizes
   (`icons/icon-192.png`, `512`, `1024`, `180`, `152`, `32`, maskable).
 - **Compact race cards**: each runner is a clean row with rank, cloth, form,
-  jockey/market/EV meta and a **Score box** showing total points. No 29-column
-  matrix on the main screen. **Tap any score box** to open all **29 stat
-  boxes** for that runner (awarded boxes glow, missed boxes dim; each shows
-  points, historical win%, label and reason).
-- **Pick summary**: Box pick, Probability pick with win%/fair odds/EV/VALUE or
+  jockey/market/EV meta and a big **Chance %** button (box pts below). Default
+  ranking is **% Chance**; toggle **Box pts** beside the race jump chips. No
+  29-column matrix on screen. **Tap any Chance%/score box** to open the **29
+  stat boxes + trainer-14d tile** for that runner (awarded boxes glow, missed
+  boxes dim; each shows the runner-level win% for that stat, lift, points, label and reason).
+- **Pick summary**: Box pick, Chance pick with win% / fair odds / EV / VALUE or
   NO VALUE, market favourite, ROI filter qualifier when applicable, result
   badges.
-- **Runner breakdown modal**: all 29 stat boxes, full meta, Timeform stars,
-  last-run comment, racecard/Timeform remark, probability/EV panel.
+- **Runner breakdown modal**: all 29 stat boxes + trainer-14d tile with
+  runner-level strike rates/lifts, FORCE chance / fair odds / EV panel, full
+  meta, Timeform stars, last-run comment and racecard/Timeform remark.
 - **Weights editor**: edit fixed weights and tier ladders; live recalculation;
   localStorage per device; Default, Scale FORM 5 (3-2-1-0-0) and tuned presets.
-- **Backtest lab**: ROI filter vs probability pick vs default/tuned box
+- **Backtest lab**: ROI filter vs Chance % model pick vs default/tuned box
   weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
-  model log loss/Brier vs market and weight changes.
-- **PWA**: manifest, service worker (blue theme cache v6), installable.
+  chance-model log loss/Brier vs market and weight changes.
+- **PWA**: manifest, service worker (blue theme cache v7), installable.
 
 ## Automation
 
