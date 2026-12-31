@@ -19,6 +19,7 @@
   const state = {
     index: null, date: null, day: null, cats: new Map(), loading: false,
     modalTab: "rules", tracker: null, backtest: null,
+    groupFilter: "all", runnerDetail: null,
     weights: loadWeights(),
   };
   const GROUP_LABEL = {
@@ -195,6 +196,57 @@
       x.value_pick = i === 0 && x.market_rank != null && x.market_rank !== 1;
     });
     return scored;
+  }
+
+  function attachModel(runners) {
+    const m = state.backtest && state.backtest.model;
+    if (!m || hasCustomWeights() || !runners.length) return runners;
+    const scores = runners.map((r) => Number(r.score) || 0);
+    const n = scores.length;
+    const top = Math.max(...scores);
+    const mean = scores.reduce((a, b) => a + b, 0) / n;
+    const std = Math.sqrt(scores.reduce((a, s) => a + (s - mean) * (s - mean), 0) / n) || 1;
+    const raws = runners.map((r) => {
+      const od = Number(r.odds_dec);
+      return od > 1 ? 1 / od : 0;
+    });
+    const sumraw = raws.reduce((a, b) => a + b, 0);
+    const probs = sumraw > 0 ? raws.map((x) => x / sumraw) : raws.map(() => 1 / n);
+    runners.forEach((r, i) => {
+      const sc = scores[i];
+      const f = [
+        sc, sc - top, (sc - mean) / std, sc === top ? 1 : 0,
+        Math.log(Math.max(probs[i], 0.004)), probs[i], n,
+      ];
+      let z = Number(m.intercept) || 0;
+      for (let j = 0; j < f.length; j++) {
+        const x = (f[j] - Number(m.mean[j] || 0)) / (Number(m.std[j]) || 1);
+        z += x * Number(m.coef[j] || 0);
+      }
+      z = Math.max(-30, Math.min(30, z));
+      const p = 1 / (1 + Math.exp(-z));
+      r.model_prob = p;
+      r.market_prob = probs[i];
+      r.edge = p - probs[i];
+      r.fair_odds = p > 0 ? 1 / p : null;
+    });
+    return runners;
+  }
+
+  function prepRace(race) {
+    const allCats = (state.day && state.day.categories) || [];
+    const runners = attachModel(prepRunners(race.runners, allCats));
+    let modelPick = null;
+    if (runners.some((r) => r.model_prob != null)) {
+      modelPick = [...runners].sort((a, b) => {
+        if (b.model_prob !== a.model_prob) return b.model_prob - a.model_prob;
+        const ao = a.odds_dec == null ? 9999 : Number(a.odds_dec);
+        const bo = b.odds_dec == null ? 9999 : Number(b.odds_dec);
+        return ao - bo;
+      })[0];
+      if (modelPick) modelPick.is_model_pick = true;
+    }
+    return { allCats, runners, modelPick };
   }
 
   /* ---------------- starfield ---------------- */
@@ -387,19 +439,20 @@
     const t = state.tracker;
     if (!t || !t.picks || !t.picks.settled) return "";
     const p = t.picks;
+    const mp = t.model_picks || {};
     const v = t.value_picks || {};
     const f = t.market_favourites || {};
     const pnlCls = (x) => Number(x) >= 0 ? "up" : "dn";
-    const parts = [
-      `<span class="t-title">★ BOX PICKS · DEFAULT MODEL</span>`,
-      `<span class="pill"><b>${p.wins}/${p.settled}</b> wins · ${fmtPct(p.win_pct)} · places ${fmtPct(p.place_pct)}</span>`,
-      `<span class="pill">P/L <b class="${pnlCls(p.pnl)}">${signed(p.pnl)}u</b> · ROI <b class="${pnlCls(p.roi_pct)}">${signed(p.roi_pct, 1)}%</b></span>`,
-    ];
-    if (v.settled) parts.push(`<span class="pill">Value (non-fav): <b>${v.wins}/${v.settled}</b> · ${fmtPct(v.win_pct)} · ROI ${signed(v.roi_pct, 1)}%</span>`);
+    const parts = [`<span class="t-title">★ TRACKER · DEFAULT WEIGHTS</span>`];
+    if (mp.settled) {
+      parts.push(`<span class="pill model"><b>Probability pick</b> <b>${mp.wins}/${mp.settled}</b> · ${fmtPct(mp.win_pct)} · P/L <b class="${pnlCls(mp.pnl)}">${signed(mp.pnl)}u</b> · ROI <b class="${pnlCls(mp.roi_pct)}">${signed(mp.roi_pct, 1)}%</b></span>`);
+    }
+    parts.push(`<span class="pill">Box pick: <b>${p.wins}/${p.settled}</b> · ${fmtPct(p.win_pct)} · ROI <b class="${pnlCls(p.roi_pct)}">${signed(p.roi_pct, 1)}%</b></span>`);
+    if (v.settled) parts.push(`<span class="pill">Value (non-fav): <b>${v.wins}/${v.settled}</b> · ROI ${signed(v.roi_pct, 1)}%</span>`);
     if (f.settled) parts.push(`<span class="pill">Market fav: <b>${f.wins}/${f.settled}</b> · ${fmtPct(f.win_pct)}</span>`);
-    parts.push(`<span class="pill">${t.days_with_results || 0} day${t.days_with_results === 1 ? "" : "s"} · ${t.races} races</span>`);
-    parts.push(`<button type="button" class="tracker-btn" data-modal="backtest">Backtest lab →</button>`);
-    return `<section class="tracker-card" aria-label="Default box pick results">${parts.join("")}</section>`;
+    parts.push(`<span class="pill">${t.days_with_results || 0}d · ${t.races} races</span>`);
+    parts.push(`<button type="button" class="tracker-btn" data-modal="tracker">Tracker →</button><button type="button" class="tracker-btn" data-modal="backtest">Backtest lab →</button>`);
+    return `<section class="tracker-card" aria-label="Model and box pick results">${parts.join("")}</section>`;
   }
 
   function renderDay() {
@@ -419,35 +472,49 @@
     const customBit = custom
       ? `<span class="chip" style="border-color:rgba(255,232,31,.45);color:#ffe98a"><b>Custom weights</b></span><button type="button" class="ghost-btn" data-preset="default">Reset weights</button>`
       : "";
+    const allCats = day.categories || [];
+    const presentGroups = GROUP_ORDER.filter((g) => allCats.some((c) => c.group === g));
+    if (state.groupFilter !== "all" && !presentGroups.includes(state.groupFilter)) state.groupFilter = "all";
+    const groupBar = `
+<div class="group-filter" aria-label="Filter category columns">
+  <span class="gf-label">Columns</span>
+  <button type="button" class="gf-chip ${state.groupFilter === "all" ? "on" : ""}" data-group-filter="all">All <b>${allCats.length}</b></button>
+  ${presentGroups.map((g) => {
+    const n = allCats.filter((c) => c.group === g).length;
+    return `<button type="button" class="gf-chip g-${g} ${state.groupFilter === g ? "on" : ""}" data-group-filter="${g}">${esc(GROUP_LABEL[g] || g)} <b>${n}</b></button>`;
+  }).join("")}
+</div>`;
     const head = `
 <div class="day-head">
   <div class="day-head-left">
     <h2 class="day-title">${esc(day.date_long || longDate(day.date))}</h2>
-    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · sorted top score to bottom · ${(day.categories || []).length} categories</p>
+    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · sorted top score to bottom · ${allCats.length} categories · tap any runner for full breakdown</p>
   </div>
   <div class="day-chips">
     ${jockeyChip}${trainerChip}${customBit}
     <button type="button" class="ghost-btn" data-modal="rules">How boxes work</button>
     <button type="button" class="ghost-btn" data-modal="archive">Category archive</button>
     <button type="button" class="ghost-btn" data-modal="weights">Weights</button>
+    <button type="button" class="ghost-btn" data-modal="tracker">Tracker</button>
     <button type="button" class="ghost-btn" data-modal="backtest">Backtest lab</button>
   </div>
 </div>`;
 
     if (!races.length) {
-      els.app.innerHTML = renderTracker() + head + `<div class="empty">No all-weather handicaps found for this date.</div>`;
+      els.app.innerHTML = renderTracker() + head + groupBar + `<div class="empty">No all-weather handicaps found for this date.</div>`;
       return;
     }
     const jump = `
 <div class="race-jump" aria-label="Jump to race">
   ${races.map((r, i) => `<button type="button" class="jump-chip" data-jump="race-${i}"><b>${esc(r.time)}</b>${esc(r.meeting)} <span style="opacity:.65">· ${r.field_size} ran</span></button>`).join("")}
 </div>`;
-    els.app.innerHTML = renderTracker() + head + jump + races.map((r, i) => renderRace(r, i)).join("");
+    els.app.innerHTML = renderTracker() + head + groupBar + jump + races.map((r, i) => renderRace(r, i)).join("");
   }
 
   function renderRace(race, raceIndex) {
-    const cats = (state.day.categories || []);
-    const runners = prepRunners(race.runners, cats);
+    const { allCats, runners, modelPick } = prepRace(race);
+    let cats = state.groupFilter === "all" ? allCats : allCats.filter((c) => c.group === state.groupFilter);
+    if (!cats.length) cats = allCats;
     const top = runners[0];
     const fav = runners.find((x) => x.market_rank === 1) || null;
 
@@ -469,9 +536,11 @@
         r.days != null ? `${r.days}d` : "",
         r.form ? `form ${esc(r.form)}` : "",
       ].filter(Boolean).join(" · ");
+      const edgeClass = r.edge != null ? (r.edge >= 0 ? "edge-up" : "edge-down") : "";
       const sub2 = [
         jockey,
         r.market_rank ? `<span class="mkt">mkt #${r.market_rank}</span>` : "",
+        r.edge != null ? `<span class="${edgeClass}">edge ${signed(r.edge * 100, 1)}%</span>` : "",
         r.lifetime_aw_wins ? `${r.lifetime_aw_wins} AW win${r.lifetime_aw_wins === 1 ? "" : "s"}` : "",
         r.draw ? `st ${r.draw}` : "",
       ].filter(Boolean).join(" · ");
@@ -481,6 +550,7 @@
         : "";
       const tags = [
         rank === 1 && r.value_pick ? `<span class="tag-value">VALUE</span>` : "",
+        r.is_model_pick ? `<span class="tag-model">MODEL PICK</span>` : "",
         r.is_favourite ? `<span class="tag-fav">FAV</span>` : "",
         resultBadge(r),
       ].join("");
@@ -491,7 +561,7 @@
         const title = `${c.label}: +${pts} pts · historical win% ${fmtPct(c.win_pct)} (${c.hits}/${c.n})${detail ? ` · ${detail}` : ""}`;
         return `<td class="box-cell"><span class="box-hit g-${esc(c.group)} pts-${Math.min(25, pts)}" title="${esc(title)}" aria-label="${esc(c.short)} ${pts} points">${pts}</span></td>`;
       }).join("");
-      return `<tr class="${rank === 1 ? "top-runner" : ""}" ${rowTitle ? `title="${esc(rowTitle)}"` : ""}>
+      return `<tr class="runner-row ${rank === 1 ? "top-runner" : ""} ${r.is_model_pick ? "model-pick-row" : ""}" data-race="${raceIndex}" data-runner="${idx}" ${rowTitle ? `title="${esc(rowTitle)}"` : ""}>
         <th scope="row" class="sticky-horse">
           <div class="runner-cell">
             <span class="rank rank-${rank <= 3 ? rank : "n"}">${rank}</span>
@@ -523,13 +593,21 @@
     const pickBits = [];
     if (top) {
       pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(top.horse)}</b> · ${top.score} pts · ${esc(top.odds || "")}${top.market_rank ? ` · market #${top.market_rank}` : ""}${top.value_pick ? ` <span class="tag-value">VALUE</span>` : ""}${topResult ? ` ${topResult}` : ""}</span>`);
+      if (top.model_prob != null) {
+        const cls = top.edge >= 0 ? "value" : "fav";
+        pickBits.push(`<span class="pick-chip ${cls}">Probability ${fmtPct(top.model_prob * 100)} vs market ${fmtPct(top.market_prob * 100)} · edge ${signed(top.edge * 100, 1)}%</span>`);
+      }
+    }
+    if (modelPick) {
+      const mpResult = resultBadge(modelPick);
+      pickBits.push(`<span class="pick-chip model">◆ Probability pick: <b>${esc(modelPick.horse)}</b> · ${fmtPct(modelPick.model_prob * 100)} win · fair ${modelPick.fair_odds ? modelPick.fair_odds.toFixed(1) : "—"} · ${esc(modelPick.odds || "")} · edge ${signed(modelPick.edge * 100, 1)}%${mpResult ? ` ${mpResult}` : ""}</span>`);
     }
     if (fav) {
       pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")} · ${fav.score} pts${favResult ? ` ${favResult}` : ""}</span>`);
     }
-    if (top && top.value_pick) {
-      pickBits.push(`<span class="pick-chip value">Box pick is not the market favourite</span>`);
-    }
+    const filteredNote = state.groupFilter !== "all"
+      ? `<span><b>Columns:</b> ${esc(GROUP_LABEL[state.groupFilter] || state.groupFilter)} only — Score still sums all ${allCats.length} categories.</span>`
+      : `<span><b>How to read:</b> number in a box = points; <b>Score</b> = sum of boxes. Ties broken by shorter odds.</span>`;
     const tj = race.top_jockey || (state.day && state.day.top_jockey);
     const tt = race.top_trainer || (state.day && state.day.top_trainer);
     return `
@@ -560,7 +638,7 @@
     </table>
   </div>
   <div class="race-foot">
-    <span><b>How to read:</b> number in a box = points; <b>Score</b> = sum of boxes. Ties broken by shorter odds.</span>
+    ${filteredNote}
     <span>Header % = historical AW handicap winner rate for that factor.</span>
   </div>
 </section>`;
@@ -578,7 +656,7 @@
     document.body.style.overflow = "";
   }
   function modalTabs() {
-    const tabs = [["rules", "How boxes work"], ["archive", "Category archive"], ["weights", "Weights"], ["backtest", "Backtest lab"]];
+    const tabs = [["rules", "How boxes work"], ["archive", "Category archive"], ["weights", "Weights"], ["tracker", "Tracker"], ["backtest", "Backtest lab"]];
     return `<div class="modal-tabs">${tabs.map(([id, label]) =>
       `<button type="button" class="modal-tab ${state.modalTab === id ? "on" : ""}" data-modal-tab="${id}">${label}</button>`).join("")}</div>`;
   }
@@ -605,6 +683,8 @@ ${tabs}
   <li><b>Form / connections:</b> troubled last time 4, top jockey this month 4, jockey course strike-rate 3, top trainer this month 4.</li>
 </ul>
 <p>For graded categories, the header win% is the share of past winners who scored in that category at all: any prior AW win for <b>Lifetime AW wins</b>, top-5 market for <b>Market</b>, card 1–5 for <b>Card #</b>, and at least one win in the last five starts for <b>Form 5</b> (box points still vary by the runner's count/rank/finishes).</p>
+<h3>Probability pick &amp; edge</h3>
+<p>With default weights, a logistic model trained on historical runners converts each runner's box score, score gap/rank and market probability into a <b>win probability</b>, <b>fair odds</b> and <b>edge vs the market</b>. The runner with the highest model probability is tagged <b>MODEL PICK</b> in each race; the highest-scoring box runner remains the <b>Box pick</b>. The tracker shows both records separately. The probability layer uses default weights only.</p>
 <h3>Definitions used</h3>
 <ul>
   <li><b>Dropped in grade:</b> today's class is a lower grade than the last run (e.g. Cl4 → Cl5).</li>
@@ -643,9 +723,184 @@ ${tabs}
 <div class="note-box">The number in each runner box is the allocated point value for that runner, not the historical percentage. Weight/mark/headgear sample sizes are smaller because the previous run must be in the detailed archive.</div>`;
     } else if (state.modalTab === "weights") {
       renderWeightsModal(tabs);
+    } else if (state.modalTab === "tracker") {
+      renderTrackerModal(tabs);
     } else if (state.modalTab === "backtest") {
       renderBacktestModal(tabs);
+    } else if (state.modalTab === "runner") {
+      renderRunnerModal();
     }
+  }
+
+  function openRunnerDetail(raceIndex, runnerIndex) {
+    const race = state.day && (state.day.races || [])[raceIndex];
+    if (!race) return;
+    const { allCats, runners } = prepRace(race);
+    const runner = runners[runnerIndex];
+    if (!runner) return;
+    state.runnerDetail = { runner, race, raceIndex, allCats };
+    openModal("runner");
+  }
+
+  function renderRunnerModal() {
+    const d = state.runnerDetail;
+    if (!d) { closeModal(); return; }
+    const { runner: r, race, allCats } = d;
+    const catById = new Map(allCats.map((c) => [c.id, c]));
+    const boxes = Object.entries(r.boxes || {}).map(([id, pts]) => ({
+      c: catById.get(id), pts: Number(pts),
+    })).filter((x) => x.c && x.pts > 0).sort((a, b) => b.pts - a.pts || (a.c.label < b.c.label ? -1 : 1));
+    const maxPts = boxes.length ? boxes[0].pts : 1;
+    const reasons = boxes.slice(0, 4).map((x) => `${x.c.short} +${x.pts}`).join(" · ") || "No boxes";
+    const metaItems = [
+      ["Jockey", r.jockey ? `${r.jockey}${r.jockey_claim ? ` (${r.jockey_claim}lb claim)` : ""}` : "—"],
+      ["Trainer", r.trainer || "—"],
+      ["Weight", r.weight || "—"],
+      ["Official rating", r.official_rating != null ? r.official_rating : "—"],
+      ["Days since last run", r.days != null ? r.days : "—"],
+      ["Form (last 6)", r.form || "—"],
+      ["Draw", r.draw != null ? r.draw : "—"],
+      ["Lifetime AW wins", r.lifetime_aw_wins != null ? r.lifetime_aw_wins : "—"],
+      ["Market rank", r.market_rank ? `#${r.market_rank}` : "—"],
+      ["Headgear", (r.headgear || []).join(", ") || "none"],
+    ];
+    const lr = r.last_run;
+    const edgeHtml = r.model_prob != null ? `
+<div class="rd-edge ${r.edge >= 0 ? "pos" : "neg"}">
+  <div><span>Model win probability</span><b>${fmtPct(r.model_prob * 100)}</b></div>
+  <div><span>Fair odds</span><b>${r.fair_odds ? r.fair_odds.toFixed(1) : "—"}</b></div>
+  <div><span>Market probability</span><b>${fmtPct(r.market_prob * 100)}</b></div>
+  <div><span>Edge vs market</span><b>${signed(r.edge * 100, 1)}%</b></div>
+</div>` : `<div class="note-box">Probability edge is shown when using the default weights (the logistic model was trained on default box scores + market).</div>`;
+    els.modalBody.innerHTML = `
+<button type="button" class="preset-btn rd-back" data-modal-tab="rules">← Back</button>
+<div class="rd-head">
+  <div>
+    <div class="rd-kicker">#${esc(r.cloth || "?")} · ${esc(race.meeting)} ${esc(race.time)} · rank ${r.rank} of ${race.field_size}</div>
+    <h2 id="modalTitle" style="margin-top:3px">${esc(r.horse)} ${resultBadge(r)}</h2>
+    <div class="rd-sub">${esc(race.name || "")}</div>
+  </div>
+  <div class="rd-score"><b>${r.score}</b><span>pts</span></div>
+</div>
+<div class="rd-chips">
+  <span class="pill">${esc(r.odds || "—")}${r.market_rank ? ` · market #${r.market_rank}` : ""}</span>
+  <span class="pill">${esc(reasons)}</span>
+  ${r.value_pick ? `<span class="tag-value" style="font-size:10px;padding:3px 7px">BOX VALUE PICK</span>` : ""}
+  ${r.is_favourite ? `<span class="tag-fav" style="font-size:10px;padding:3px 7px">MARKET FAVOURITE</span>` : ""}
+</div>
+${edgeHtml}
+<h3>Why this score</h3>
+<div class="rd-box-list">
+  ${boxes.map((x) => `
+  <div class="rd-box-row">
+    <div class="rd-box-label"><b>${esc(x.c.short)}</b> <span>${esc(x.c.label)}</span></div>
+    <div class="rd-bar"><i class="g-${esc(x.c.group)}" style="width:${Math.max(6, Math.round(100 * x.pts / maxPts))}%"></i></div>
+    <div class="rd-box-pts">+${x.pts}<small>${fmtPct(x.c.win_pct)}</small></div>
+    <div class="rd-box-detail">${esc((r.details || {})[x.c.id] || x.c.description || "")}</div>
+  </div>`).join("") || `<p>No categories qualified.</p>`}
+</div>
+<h3>Runner details</h3>
+<div class="rd-meta">
+  ${metaItems.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}
+</div>
+<h3>Last run</h3>
+<div class="rd-last">
+  ${lr ? `<b>${esc(lr.date || "")} · ${esc(lr.course || "")} ${esc(lr.distance || "")} · ${esc(lr.position != null ? ordinal(lr.position) || lr.position : "?")}${lr.class ? ` · Cl${esc(lr.class)}` : ""}</b>
+  <p>${esc(lr.comment || "No comment recorded.")}</p>` : `<p>No previous run recorded.</p>`}
+</div>
+<div class="preset-row" style="margin-top:14px"><button type="button" class="preset-btn" data-close="1">Close breakdown</button></div>`;
+  }
+
+  function renderTrackerModal(tabs) {
+    const t = state.tracker;
+    if (!t) {
+      els.modalBody.innerHTML = `<h2 id="modalTitle">Tracker</h2>${tabs}<p>No tracker data yet.</p>`;
+      return;
+    }
+    const card = (label, s, cls = "") => `
+<div class="bt-card ${cls}">
+  <div class="bt-label">${esc(label)}</div>
+  <div class="bt-big">${fmtPct(s.win_pct || 0)} <span>win</span></div>
+  <div class="bt-line"><b>${s.wins || 0}/${s.settled || 0}</b> winners · places ${fmtPct(s.place_pct || 0)}</div>
+  <div class="bt-line">ROI <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct || 0, 1)}%</b> · P/L ${signed(s.pnl || 0)}u</div>
+</div>`;
+    const mp = t.model_picks || {};
+    const p = t.picks || {};
+    const v = t.value_picks || {};
+    const f = t.market_favourites || {};
+    const active = (mp.settled ? mp : p);
+    const activeLabel = mp.settled ? "Probability pick" : "Box pick";
+    const activeHistory = (t.model_history && t.model_history.length ? t.model_history : t.history) || [];
+    const sourceHistory = t.history || [];
+    // cumulative P/L chart from by_day
+    const byDay = active.by_day || [];
+    let chart = "<p>No settled picks yet.</p>";
+    if (byDay.length) {
+      const W = 640, H = 150, pad = 12;
+      let cum = 0;
+      const series = byDay.map((d) => { cum += Number(d.pnl || 0); return { d: d.date, y: cum }; });
+      const vals = series.map((x) => x.y);
+      const minY = Math.min(0, ...vals), maxY = Math.max(0, ...vals);
+      const span = (maxY - minY) || 1;
+      const xOf = (i) => pad + (series.length === 1 ? 0.5 : i / (series.length - 1)) * (W - pad * 2);
+      const yOf = (v) => pad + (1 - (v - minY) / span) * (H - pad * 2);
+      const pts = series.map((x, i) => `${xOf(i).toFixed(1)},${yOf(x.y).toFixed(1)}`).join(" ");
+      const zeroY = yOf(0).toFixed(1);
+      const last = series[series.length - 1];
+      const color = last.y >= 0 ? "#5cff8f" : "#ff8f8f";
+      chart = `<div class="tr-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Cumulative P/L">
+        <line x1="${pad}" y1="${zeroY}" x2="${W - pad}" y2="${zeroY}" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 4"/>
+        <polyline fill="none" stroke="${color}" stroke-width="2.4" points="${pts}" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${xOf(series.length - 1).toFixed(1)}" cy="${yOf(last.y).toFixed(1)}" r="4" fill="${color}"/>
+      </svg>
+      <div class="tr-chart-meta"><span>${esc(series[0].d)}</span><span>${esc(last.d)} · <b style="color:${color}">${signed(last.y)}u</b> cumulative (${esc(activeLabel)})</span></div></div>`;
+    }
+    // odds bands for probability picks or box picks
+    const bands = [["≤3.0", 0, 3.0], ["3.1–6.0", 3.0001, 6.0], ["6.1–10.0", 6.0001, 10.0], [">10.0", 10.0001, 99999]];
+    const bandStats = bands.map(([label, lo, hi]) => {
+      const arr = activeHistory.filter((h) => Number(h.odds_dec) >= lo && Number(h.odds_dec) <= hi);
+      const wins = arr.filter((h) => h.won).length;
+      const pnl = arr.reduce((a, h) => a + Number(h.pnl || 0), 0);
+      return { label, n: arr.length, wins, win: arr.length ? 100 * wins / arr.length : 0, pnl, roi: arr.length ? 100 * pnl / arr.length : 0 };
+    });
+    const bandRows = bandStats.map((b) => `<tr>
+      <td><b>${esc(b.label)}</b></td><td class="num">${b.n}</td><td class="num">${b.wins}</td>
+      <td class="num">${b.n ? b.win.toFixed(1) + "%" : "—"}</td>
+      <td class="num" style="color:${b.pnl >= 0 ? "#7dff9f" : "#ff8f8f"}">${b.n ? signed(b.roi, 1) + "%" : "—"}</td>
+      <td class="num" style="color:${b.pnl >= 0 ? "#7dff9f" : "#ff8f8f"}">${signed(b.pnl)}u</td>
+    </tr>`).join("");
+    const rows = activeHistory.slice(0, 80).map((h) => `<tr>
+      <td class="small">${esc(h.date)}<br>${esc(h.time || "")}</td>
+      <td>${esc(h.meeting || "")}<br><span style="color:#8fa6a0;font-size:10px">${esc((h.race || "").slice(0, 40))}</span></td>
+      <td><b>${esc(h.horse || "")}</b>${h.model_prob != null ? `<br><span style="color:#8fa6a0;font-size:10px">${fmtPct(h.model_prob * 100)} · edge ${signed((h.edge || 0) * 100, 1)}%</span>` : ""}</td>
+      <td class="num">${h.market_rank ? `#${h.market_rank}` : "—"}</td>
+      <td class="num">${esc(h.odds || "—")}</td>
+      <td class="num">${h.score != null ? h.score : "—"}</td>
+      <td class="num">${esc(h.result || (h.pos ? ordinal(h.pos) : "—"))}</td>
+      <td class="num" style="color:${Number(h.pnl) >= 0 ? "#7dff9f" : "#ff8f8f"}">${signed(h.pnl || 0, 2)}</td>
+    </tr>`).join("");
+    els.modalBody.innerHTML = `
+<h2 id="modalTitle">Results &amp; ROI tracker</h2>
+${tabs}
+<p>Default-weight selections across <b>${t.days_with_results || 0}</b> settled day${t.days_with_results === 1 ? "" : "s"} (<b>${t.races}</b> races). The <b>probability pick</b> is the runner with the highest logistic win probability from the default box scores + market model; the <b>box pick</b> is the top box score. Flat 1u win stakes at recorded odds.</p>
+<div class="bt-grid">
+  ${mp.settled ? card("Probability pick", mp, "tuned") : ""}
+  ${card("Box pick", p)}
+  ${card("Value box pick (non-fav)", v)}
+  ${card("Market favourite", f, "fav")}
+</div>
+${chart}
+<h3>${esc(activeLabel)} performance by odds band</h3>
+<div class="legend-scroll"><table class="legend-table">
+  <thead><tr><th>Odds band</th><th>Bets</th><th>Wins</th><th>Win%</th><th>ROI</th><th>P/L</th></tr></thead>
+  <tbody>${bandRows}</tbody>
+</table></div>
+<h3>${esc(activeLabel)} history (latest 80)</h3>
+<div class="legend-scroll tr-history"><table class="legend-table">
+  <thead><tr><th>Date</th><th>Race</th><th>Pick</th><th>Mkt</th><th>Odds</th><th>Box</th><th>Result</th><th>P/L</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table></div>
+<div class="note-box">The ROI shown is historical paper P/L on the loaded days only, using recorded odds — not a promise of future profit. Custom weights are not included in this published tracker; it always tracks the default model.</div>`;
   }
 
   function renderWeightsModal(tabs) {
@@ -705,6 +960,8 @@ ${tabs}
     const tuned = b.tuned || {};
     const def = b.default || {};
     const fav = b.market_favourite || {};
+    const pp = b.probability_pick || {};
+    const mdl = b.model || {};
     const tunedBtn = b.tuned_weights ? `<button type="button" class="preset-btn" data-preset="tuned">Apply tuned weights</button>` : "";
     const weightsRows = (b.weights_table || []).map((w) => `<tr>
       <td><b>${esc(w.label)}</b></td><td><span class="pill-group g-${esc(w.group)}">${esc(GROUP_LABEL[w.group] || w.group)}</span></td>
@@ -715,11 +972,13 @@ ${tabs}
 ${tabs}
 <p>${esc(b.note || "Historical backtest on detailed races.")}</p>
 <div class="bt-grid">
-  ${card("Default weights", def)}
-  ${card("Tuned weights", tuned, "tuned")}
+  ${pp.settled ? card("Probability model pick", pp, "tuned") : ""}
+  ${card("Default box weights", def)}
+  ${card("Tuned box weights", tuned)}
   ${card("Market favourite baseline", fav, "fav")}
 </div>
 <p class="bt-meta"><b>Sample:</b> ${sample.races || 0} races · ${sample.runners || 0} runners · ${esc(sample.date_min || "")} → ${esc(sample.date_max || "")}${sample.coverage_note ? ` · ${esc(sample.coverage_note)}` : ""}</p>
+${mdl.test_logloss != null ? `<p class="bt-meta"><b>Win-probability model:</b> logistic model on default score + market features. Out-of-sample log loss <b>${mdl.test_logloss}</b> vs market <b>${mdl.market_logloss}</b> · Brier <b>${mdl.test_brier}</b> vs market <b>${mdl.market_brier}</b>. Live edge is shown on runner breakdowns when default weights are active.</p>` : ""}
 <div class="preset-row">${tunedBtn}<button type="button" class="preset-btn" data-preset="default">Reset to default</button></div>
 ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
 <div class="legend-scroll"><table class="legend-table"><thead><tr><th>Category</th><th>Group</th><th>Default</th><th>Tuned</th><th>Δ</th></tr></thead><tbody>${weightsRows}</tbody></table></div>` : ""}
@@ -751,8 +1010,21 @@ ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
+      const gf = e.target.closest("[data-group-filter]");
+      if (gf) {
+        state.groupFilter = gf.dataset.groupFilter;
+        const y = window.scrollY;
+        renderDay();
+        window.scrollTo(0, y);
+        return;
+      }
       const preset = e.target.closest("[data-preset]");
       if (preset) { applyPreset(preset.dataset.preset); return; }
+      const row = e.target.closest("tr[data-runner]");
+      if (row) {
+        openRunnerDetail(Number(row.dataset.race), Number(row.dataset.runner));
+        return;
+      }
       const mb = e.target.closest("[data-modal]");
       if (mb) openModal(mb.dataset.modal);
     });
