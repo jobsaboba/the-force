@@ -250,6 +250,36 @@
     return runners;
   }
 
+  function formBucket(pts) {
+    const n = Number(pts) || 0;
+    if (n <= 0) return 0;
+    if (n <= 4) return 1;
+    if (n <= 8) return 2;
+    if (n <= 12) return 3;
+    if (n <= 16) return 4;
+    if (n <= 20) return 5;
+    return 6;
+  }
+  function pctLevelKey(cid, r) {
+    if (cid === "market_rank") return String(Math.min(6, Math.max(1, Number(r.market_rank) || 1)));
+    if (cid === "lifetime_aw_wins") return String(Math.min(5, Math.max(0, Number(r.lifetime_aw_wins) || 0)));
+    if (cid === "card_number") {
+      const n = Number(r.cloth) || 0;
+      return String(n >= 1 && n <= 5 ? n : 6);
+    }
+    if (cid === "recent_form_5") return String(formBucket((r.boxes || {}).recent_form_5));
+    if (cid === "trainer_14d") return String(Math.min(3, Math.max(0, Number(r.trainer_wins_14d) || 0)));
+    return ((r.boxes || {})[cid] > 0) ? "1" : "0";
+  }
+  function factorStat(cid, r) {
+    const p = state.pctModel;
+    const f = p && p.factors && p.factors[cid];
+    if (!f) return null;
+    const key = pctLevelKey(cid, r);
+    const lv = f.levels && f.levels[key];
+    return lv ? { ...lv, level: key, level_label: lv.label } : null;
+  }
+
   function prepRace(race) {
     const allCats = (state.day && state.day.categories) || [];
     const runners = attachModel(prepRunners(race.runners, allCats));
@@ -743,8 +773,9 @@ ${tabs}
     const catById = new Map(allCats.map((c) => [c.id, c]));
     const statBoxes = allCats.map((c) => ({
       c, pts: Number((r.boxes || {})[c.id] || 0), detail: (r.details || {})[c.id] || "",
-      fs: (r.factor_stats || {})[c.id] || null,
+      fs: factorStat(c.id, r),
     }));
+    const trainerStat = factorStat("trainer_14d", r);
     const boxes = statBoxes.filter((x) => x.pts > 0)
       .sort((a, b) => b.pts - a.pts || (a.c.label < b.c.label ? -1 : 1));
     const hitCount = boxes.length;
@@ -801,17 +832,18 @@ ${edgeHtml}
     return `
   <div class="stat-box g-${esc(x.c.group)} ${x.pts > 0 ? "hit" : "miss"}" title="${esc(tip)}">
     <div class="stat-top"><span class="stat-short">${esc(x.c.short)}</span><span class="stat-pct">${fmtPct(rate)}</span></div>
-    <div class="stat-mid"><b class="stat-pts">${x.pts > 0 ? `+${x.pts}` : "0"}</b><span class="stat-label">${esc(x.c.label)}${fs && fs.level_label ? ` · ${esc(fs.level_label)}` : ""}</span></div>
+    <div class="stat-mid"><b class="stat-pts">${x.pts > 0 ? `+${x.pts}` : "0"}</b><span class="stat-label">${esc(x.c.label)}${fs && fs.level_label && fs.level_label !== "Yes" && fs.level_label !== "No" ? ` · ${esc(fs.level_label)}` : ""}</span></div>
     ${x.pts > 0 ? `<div class="stat-detail">${esc(x.detail || x.c.description || "")}${fs ? ` · lift x${Number(fs.lift).toFixed(2)}` : ""}</div>` : (fs ? `<div class="stat-detail">win ${fmtPct(rate)} · lift x${Number(fs.lift).toFixed(2)}</div>` : "")}
   </div>`;
   }).join("")}
-  ${r.trainer_14d_stat ? (() => {
-    const ts = r.trainer_14d_stat;
-    const inForm = Number(ts.wins || 0) >= 2;
+  ${trainerStat ? (() => {
+    const ts = trainerStat;
+    const wins14 = Number(r.trainer_wins_14d) || 0;
+    const inForm = wins14 >= 2;
     return `
   <div class="stat-box g-trainer ${inForm ? "hit" : "miss"}" title="${esc("In-form trainer — " + ts.level_label + " in last 14 days — wins " + fmtPct(ts.win_pct) + " vs " + fmtPct(ts.expected_win_pct) + " market expected · lift x" + Number(ts.lift).toFixed(2))}">
     <div class="stat-top"><span class="stat-short">TRN 14D</span><span class="stat-pct">${fmtPct(ts.win_pct)}</span></div>
-    <div class="stat-mid"><b class="stat-pts">${inForm ? "✓" : "—"}</b><span class="stat-label">In-form trainer · ${esc(ts.level_label)} in last 14 days</span></div>
+    <div class="stat-mid"><b class="stat-pts">${inForm ? "✓" : "—"}</b><span class="stat-label">In-form trainer · ${wins14} win${wins14 === 1 ? "" : "s"} in last 14 days</span></div>
     <div class="stat-detail">win ${fmtPct(ts.win_pct)} vs ${fmtPct(ts.expected_win_pct)} expected · lift x${Number(ts.lift).toFixed(2)} · ${inForm ? "2+ wins = in form" : "not 2+ wins"}</div>
   </div>`;
   })() : ""}

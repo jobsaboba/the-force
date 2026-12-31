@@ -1,5 +1,5 @@
 /* THE FORCE service worker */
-const CACHE = "the-force-v7";
+const CACHE = "the-force-v8";
 const CORE = [
   "./",
   "index.html",

@@ -201,7 +201,7 @@ paper P/L at recorded odds.
 - **Backtest lab**: ROI filter vs Chance % model pick vs default/tuned box
   weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
   chance-model log loss/Brier vs market and weight changes.
-- **PWA**: manifest, service worker (blue theme cache v7), installable.
+- **PWA**: manifest, service worker (blue theme cache v8), installable.
 
 ## Automation
 
