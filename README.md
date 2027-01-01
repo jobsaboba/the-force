@@ -195,10 +195,9 @@ box:
   `~/racing-scripts/pp_actual/<date>.json` (`the-force` scope first, then the
   default/main grid), otherwise the house 80% proxy
   (`publish_hardluck.pp_multipliers`, standard PP places by field size).
-  Captured actual PP currently covers 43 legs: 16/16 on 30 Dec 2026, 5/12 on
-  31 Dec 2026 and 22/24 pending legs on 1 Jan 2027 (18 picked horses from the
-  10p My Bets screenshots; Dragonflame's 2 legs still use the proxy because
-  its returns popup was not captured). The other 291 settled legs use proxy.
+  Captured actual PP currently covers 45 legs: 16/16 on 30 Dec 2026, 5/12 on
+  31 Dec 2026 and all 24/24 pending legs on 1 Jan 2027 (all 19 picked horses
+  from the 10p My Bets screenshots). The other 291 settled legs use proxy.
 - The **Box pick** and **Chance pick** chips on every race show **just the
   horse name and its PP returns for a 10p stake** — e.g. `1st £0.52 · 2nd
   £0.19 · 3rd £0.10` (4th when offered). Other details (score, %, fair odds,
@@ -258,8 +257,9 @@ box:
   position) and rebuild the tracker (`write_tracker()` via the next morning/
   evening run or `the_force_build.py --days 1`) — those legs switch from proxy
   to actual PP, the pick chips show the captured 10p returns and the bank
-  recalculates. On 1 Jan 2027 the 10p My Bets screenshots for 18 picked
-  horses were loaded into `scoped.the-force`; Dragonflame is still missing.
+  recalculates. On 1 Jan 2027 the 10p My Bets screenshots for all 19 picked
+  horses (24 legs, Dragonflame included at 28p/12p/8p) were loaded into
+  `scoped.the-force`.
 
 ## Caveats
 
