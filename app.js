@@ -698,14 +698,6 @@
     if (!day) return;
     const races = day.races || [];
     const runnerCount = races.reduce((n, r) => n + (r.runners || []).length, 0);
-    const tj = day.top_jockey;
-    const jockeyChip = tj
-      ? `<span class="chip jockey" title="${esc(tj.month || "")}${tj.fallback ? " (most recent completed month)" : ""} · min 20 rides">★ Top jockey ${esc(tj.month ? monthName(tj.month) : "this month")}: <b>${esc(tj.jockey)}</b> ${fmtPct(tj.win_pct)} · ${tj.wins}/${tj.rides}</span>`
-      : "";
-    const tt = day.top_trainer;
-    const trainerChip = tt
-      ? `<span class="chip trainer" title="${esc(tt.month || "")} · min ${tt.min_runs || 15} runs">◆ Top trainer ${esc(tt.month ? monthName(tt.month) : "this month")}: <b>${esc(tt.top_trainer)}</b> ${fmtPct(tt.win_pct)} · ${tt.wins}/${tt.runs}</span>`
-      : "";
     const custom = hasCustomWeights();
     const customBit = custom
       ? `<span class="chip" style="border-color:rgba(255,232,31,.45);color:#ffe98a"><b>Custom weights</b></span><button type="button" class="ghost-btn" data-preset="default">Reset weights</button>`
@@ -717,7 +709,7 @@
     <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · ${state.sortMode === "chance" ? "ranked by % chance" : "ranked by box score"} · ${(day.categories || []).length} categories · tap a score box for all ${(day.categories || []).length} stat boxes</p>
   </div>
   <div class="day-chips">
-    ${jockeyChip}${trainerChip}${customBit}
+    ${customBit}
     <button type="button" class="ghost-btn" data-modal="rules">How boxes work</button>
     <button type="button" class="ghost-btn" data-modal="archive">Category archive</button>
     <button type="button" class="ghost-btn" data-modal="weights">Weights</button>
@@ -824,20 +816,16 @@
       const rfResult = fav ? resultBadge(fav) : "";
       pickBits.push(`<span class="pick-chip roi">★ ROI filter qualifier: <b>Fav ${esc(rfi.horse)}</b> @ ${esc(rfi.odds)} · overround ${Number(rfi.overround).toFixed(2)} · ${rfi.field_size} ran${rfResult ? ` ${rfResult}` : ""}</span>`);
     }
-    const tj = race.top_jockey || (state.day && state.day.top_jockey);
-    const tt = race.top_trainer || (state.day && state.day.top_trainer);
     return `
 <section class="race-card" id="race-${raceIndex}" aria-label="${esc(race.time)} ${esc(race.meeting)}">
   <div class="race-head">
     <div class="race-head-main">
       <div class="race-line1"><span class="race-time">${esc(race.time)}</span><span class="race-meet">${esc(race.meeting)}</span><span class="race-tags">${tags}</span></div>
       <div class="race-title">${esc(race.name || "")}</div>
-      <div class="pick-summary">${pickBits.join("")}</div>
     </div>
     <div class="race-head-side">
       <span class="chip"><b>${race.field_size}</b> runner${race.field_size === 1 ? "" : "s"}</span>
-      ${tj ? `<span class="chip jockey" title="Top jockey this month by win%"><span>★</span><b>${esc(tj.jockey)}</b><span>${fmtPct(tj.win_pct)}</span></span>` : ""}
-      ${tt ? `<span class="chip trainer" title="Top trainer this month by win%"><span>◆</span><b>${esc(tt.top_trainer)}</b><span>${fmtPct(tt.win_pct)}</span></span>` : ""}
+      <div class="pick-summary race-picks">${pickBits.join("")}</div>
     </div>
   </div>
   <div class="runner-list-wrap">
