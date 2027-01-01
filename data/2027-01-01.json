@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2027-01-01",
  "date_long": "Friday 1 January 2027",
- "generated_at": "2027-01-01T15:45:25+00:00",
+ "generated_at": "2027-01-01T16:02:14+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -3335,8 +3335,8 @@
     "score": 54,
     "market_rank": 1,
     "value_pick": false,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 1,
+    "today_result": "1st"
    },
    "market_fav": {
     "horse": "Teardrops",
@@ -3344,8 +3344,8 @@
     "odds": "9/4",
     "odds_dec": 3.25,
     "score": 54,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 1,
+    "today_result": "1st"
    },
    "roi_filter": null,
    "runners": [
@@ -3433,8 +3433,8 @@
       "recent_form_5": "11133"
      },
      "score": 54,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "1st",
+     "today_pos": 1,
      "chance_pct": 23.78,
      "rank": 1,
      "is_favourite": true,
@@ -3521,8 +3521,8 @@
       "card_number": "card #1"
      },
      "score": 47,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "5th",
+     "today_pos": 5,
      "chance_pct": 19.72,
      "rank": 2,
      "is_favourite": false,
@@ -3599,8 +3599,8 @@
       "card_number": "card #4"
      },
      "score": 33,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "4th",
+     "today_pos": 4,
      "chance_pct": 3.77,
      "rank": 3,
      "is_favourite": false,
@@ -3677,8 +3677,8 @@
       "card_number": "card #5"
      },
      "score": 29,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "9th",
+     "today_pos": 9,
      "chance_pct": 12.82,
      "rank": 4,
      "is_favourite": false,
@@ -3752,8 +3752,8 @@
       "recent_form_5": "24619"
      },
      "score": 29,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "2nd",
+     "today_pos": 2,
      "chance_pct": 11.5,
      "rank": 5,
      "is_favourite": false,
@@ -3827,8 +3827,8 @@
       "troubled_lto": "not much room"
      },
      "score": 24,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "6th",
+     "today_pos": 6,
      "chance_pct": 7.14,
      "rank": 6,
      "is_favourite": false,
@@ -3909,8 +3909,8 @@
       "recent_form_5": "6812134"
      },
      "score": 23,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "8th",
+     "today_pos": 8,
      "chance_pct": 4.36,
      "rank": 7,
      "is_favourite": false,
@@ -3984,8 +3984,8 @@
       "card_number": "card #3"
      },
      "score": 23,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "10th",
+     "today_pos": 10,
      "chance_pct": 1.57,
      "rank": 8,
      "is_favourite": false,
@@ -4054,8 +4054,8 @@
       "recent_form_5": "43433"
      },
      "score": 21,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "7th",
+     "today_pos": 7,
      "chance_pct": 7.44,
      "rank": 9,
      "is_favourite": false,
@@ -4133,8 +4133,8 @@
       "card_number": "card #2"
      },
      "score": 18,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "3rd",
+     "today_pos": 3,
      "chance_pct": 7.9,
      "rank": 10,
      "is_favourite": false,
@@ -4180,8 +4180,8 @@
     "score": 52,
     "market_rank": 2,
     "value_pick": true,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 5,
+    "today_result": "5th"
    },
    "market_fav": {
     "horse": "Montassib",
@@ -4189,8 +4189,8 @@
     "odds": "9/2",
     "odds_dec": 5.5,
     "score": 31,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 2,
+    "today_result": "2nd"
    },
    "roi_filter": null,
    "runners": [
@@ -4274,8 +4274,8 @@
       "card_number": "card #2"
      },
      "score": 52,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "5th",
+     "today_pos": 5,
      "chance_pct": 13.8,
      "rank": 1,
      "is_favourite": false,
@@ -4428,8 +4428,8 @@
       "jockey_course_form": "15.1% at Southwell (8/53)"
      },
      "score": 32,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "1st",
+     "today_pos": 1,
      "chance_pct": 5.63,
      "rank": 3,
      "is_favourite": false,
@@ -4500,8 +4500,8 @@
       "card_number": "card #1"
      },
      "score": 31,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "2nd",
+     "today_pos": 2,
      "chance_pct": 16.46,
      "rank": 4,
      "is_favourite": true,
@@ -4572,8 +4572,8 @@
       "card_number": "card #5"
      },
      "score": 30,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "10th",
+     "today_pos": 10,
      "chance_pct": 3.53,
      "rank": 5,
      "is_favourite": false,
@@ -4641,8 +4641,8 @@
       "recent_form_5": "23911"
      },
      "score": 26,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "9th",
+     "today_pos": 9,
      "chance_pct": 11.17,
      "rank": 6,
      "is_favourite": false,
@@ -4713,8 +4713,8 @@
       "recent_form_5": "28138"
      },
      "score": 25,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "7th",
+     "today_pos": 7,
      "chance_pct": 6.01,
      "rank": 7,
      "is_favourite": false,
@@ -4788,8 +4788,8 @@
       "recent_form_5": "119755"
      },
      "score": 24,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "3rd",
+     "today_pos": 3,
      "chance_pct": 8.44,
      "rank": 8,
      "is_favourite": false,
@@ -4856,8 +4856,8 @@
       "card_number": "card #3"
      },
      "score": 21,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "4th",
+     "today_pos": 4,
      "chance_pct": 3.9,
      "rank": 9,
      "is_favourite": false,
@@ -4929,8 +4929,8 @@
       "recent_form_5": "2107103"
      },
      "score": 19,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "6th",
+     "today_pos": 6,
      "chance_pct": 12.16,
      "rank": 10,
      "is_favourite": false,
@@ -4999,8 +4999,8 @@
       "recent_form_5": "25517"
      },
      "score": 19,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "11th",
+     "today_pos": 11,
      "chance_pct": 5.72,
      "rank": 11,
      "is_favourite": false,
@@ -5071,8 +5071,8 @@
       "card_number": "card #4"
      },
      "score": 18,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "8th",
+     "today_pos": 8,
      "chance_pct": 0.74,
      "rank": 12,
      "is_favourite": false,
