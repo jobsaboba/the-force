@@ -35,7 +35,7 @@ background:linear-gradient(135deg,rgba(30,90,180,.6),rgba(8,22,42,.85));color:#d
   <h1>THE <span>FORCE</span></h1>
   <p id="msg">Opening the replay from the 1TB archive…</p>
   <div class="spinner" aria-hidden="true"></div>
-  <a class="btn" id="go" href="https://replay-room.tail4e283e.ts.net/" hidden>Open replay player</a>
+  <a class="btn" id="go" href="https://replay-room.tail4e283e.ts.net:8443/" hidden>Open replay player</a>
 </div>
 <script>
 (function(){
@@ -46,7 +46,7 @@ background:linear-gradient(135deg,rgba(30,90,180,.6),rgba(8,22,42,.85));color:#d
     document.getElementById("msg").textContent = "No replay race was given.";
     return;
   }
-  var target = "https://replay-room.tail4e283e.ts.net/replay/" + encodeURIComponent(pk) +
+  var target = "https://replay-room.tail4e283e.ts.net:8443/replay/" + encodeURIComponent(pk) +
                (horse ? "?horse=" + encodeURIComponent(horse) : "");
   var go = document.getElementById("go");
   go.href = target;

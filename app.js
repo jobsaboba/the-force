@@ -12,7 +12,7 @@
   const BANK_KEY = "theforce.bankOverrides.v1";
   const BANK_UNIT = 0.10;
   const VALUE_PICK_FROM = "2027-01-02";
-  const REPLAY_BASE = "https://replay-room.tail4e283e.ts.net";
+  const REPLAY_BASE = "https://replay-room.tail4e283e.ts.net:8443";
   let bankMem = {};
   const DEFAULT_TIERS = {
     lifetime_aw_wins: [1, 2, 3, 4, 5],
