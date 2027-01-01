@@ -32,10 +32,11 @@ commentary):
 
 - Category rates: races **31 Dec 2016 → 31 Dec 2026** (10 years, 19,125
   winners; 2015–16 used as warm-up history).
-- All 29 categories are now evaluated on the detailed full-archive sample (up
-  to 19,122 winners) instead of a ~2,500-winner subset.
+- All original 29 categories are evaluated on the detailed full-archive sample
+  (up to 19,122 winners). Eight extra boxes were added on 2 Jan 2027 (37 boxes
+  total; older stored day files keep the 29-box scoring they were bet on).
 
-### Categories (29 boxes)
+### Categories (37 boxes — 29 original + 8 added 2 Jan 2027)
 
 | Group | Category | Box points | Historical winner rate |
 | --- | --- | --- | ---: |
@@ -68,6 +69,24 @@ commentary):
 | Jockey | Jockey course strike-rate (≥15%, min 10 rides) | 3 | 22.7% |
 | Trainer | Top trainer this month (min 15 runs) | 4 | 2.1% |
 | Card | Low card number | 5→1 (#1 5 … #5 1) | 62.1% card 1–5 |
+| Extra (Form) | Timeform 4★+ | 2 | 31.6% |
+| Extra (Form) | Top Timeform in race | 3 | 15.6% |
+| Extra (Form) | Placed last time out (2nd/3rd) | 2 | 25.8% |
+| Extra (Conditions) | Below last winning mark | 2 | 11.0% |
+| Extra (Conditions) | Top official rating | 2 | 21.3% |
+| Extra (Jockey) | Hot jockey last 14 days (4+ wins, 10+ rides) | 3 | 10.3% |
+| Extra (Trainer) | Trainer course strike-rate (20%+, 15+ runs) | 3 | 9.1% |
+| Extra (Trainer) | In-form trainer last 14 days (2+ wins) | 2 | 11.5% |
+
+**How the extra 8 were selected (full 10-year as-of-date archive, 178,460
+runners / 18,660 races):** runner-level lift = actual wins ÷ market-expected
+wins. Trainer course SR 20%+ (15+ runs) was the best: **lift 1.028** (train
+1.020, val 1.058, test 1.030). Top official rating **1.017** (train 1.020,
+val 1.022, test 1.010). Timeform 4★+ **1.011**, top Timeform **1.007**, hot
+jockey 14d **1.004**, placed LTO **0.990**, below last winning mark **0.951**,
+in-form trainer 14d **~0.99** (2+ wins tile: 12.77% vs 12.91% expected). They
+are included by request even where the lift is flat/negative; treat them as
+score signals, not proven edges.
 
 Definitions match the in-app **How boxes work** guide. Key rules: dropped in
 grade = today's class is lower grade (e.g. Cl4 → Cl5); dropped in distance =
@@ -175,7 +194,7 @@ Out-of-sample check on 4,661 test races:
 
 The table is intentionally honest: **In-form trainer 2+ wins in 14 days wins
 12.77% vs 12.91% expected — no edge over market**. Each stat's actual win% and
-lift is shown in the 29 + trainer stat tiles. The main screen defaults to
+lift is shown in the stat tiles. The main screen defaults to
 **% Chance** ranking (toggle **Box pts**), and the big button on each runner
 shows their Chance% with box pts below; tap it to open the stat tiles.
 
@@ -269,7 +288,7 @@ box:
   10p PP returns, market favourite, ROI filter qualifier when applicable.
   Value pick (from 2 Jan 2027) = highest Chance% − market implied probability;
   earlier days keep the Chance pick (highest Chance%).
-- **Runner breakdown modal**: all 29 stat boxes + trainer-14d tile with
+- **Runner breakdown modal**: all stat boxes (37 from 2 Jan 2027) + trainer-14d tile with
   runner-level strike rates/lifts, FORCE chance / fair odds / EV panel, full
   meta, Timeform stars, last-run comment and racecard/Timeform remark. When
   the last run has a replay in the 1TB archive, the **Last run** section shows

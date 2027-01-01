@@ -714,7 +714,7 @@
 <div class="day-head">
   <div class="day-head-left">
     <h2 class="day-title">${esc(day.date_long || longDate(day.date))}</h2>
-    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · ${state.sortMode === "chance" ? "ranked by % chance" : "ranked by box score"} · ${(day.categories || []).length} categories · tap a score box for all 29 stat boxes</p>
+    <p class="day-sub">${races.length} all-weather handicap${races.length === 1 ? "" : "s"} · ${runnerCount} runner${runnerCount === 1 ? "" : "s"} · ${state.sortMode === "chance" ? "ranked by % chance" : "ranked by box score"} · ${(day.categories || []).length} categories · tap a score box for all ${(day.categories || []).length} stat boxes</p>
   </div>
   <div class="day-chips">
     ${jockeyChip}${trainerChip}${customBit}
@@ -745,7 +745,7 @@
   }
 
   function renderRace(race, raceIndex) {
-    const { runners, modelPick } = prepRace(race);
+    const { allCats, runners, modelPick } = prepRace(race);
     const boxPick = [...runners].sort((a, b) => (b.score - a.score) ||
       ((a.odds_dec == null ? 9999 : Number(a.odds_dec)) - (b.odds_dec == null ? 9999 : Number(b.odds_dec))) ||
       ((a.cloth || 99) - (b.cloth || 99)))[0];
@@ -782,7 +782,7 @@
         resultBadge(r),
       ].join("");
       const chanceTxt = r.chance_pct != null ? `${Number(r.chance_pct).toFixed(1)}%` : `${r.score}`;
-      const unitTxt = r.chance_pct != null ? `chance · ${r.score} pts` : "pts · 29 boxes";
+      const unitTxt = r.chance_pct != null ? `chance · ${r.score} pts` : `pts · ${allCats.length} boxes`;
       return `<li class="runner-row ${rank === 1 ? "top-runner" : ""} ${r.is_model_pick ? "model-pick-row" : ""}" data-race="${raceIndex}" data-runner="${idx}" ${rowTitle ? `title="${esc(rowTitle)}"` : ""}>
         <span class="rank rank-${rank <= 3 ? rank : "n"}">${rank}</span>
         <span class="cloth">#${esc(r.cloth || "?")}</span>
@@ -791,7 +791,7 @@
           <span class="runner-sub">${meta}</span>
           <span class="runner-sub">${sub2}</span>
         </div>
-        <button type="button" class="score-btn ${rank === 1 ? "top" : ""}" data-open-runner="${idx}" aria-label="Open all 29 stat boxes for ${esc(r.horse)}" title="Tap for all 29 stat boxes · ${r.score} box pts">
+        <button type="button" class="score-btn ${rank === 1 ? "top" : ""}" data-open-runner="${idx}" aria-label="Open all ${allCats.length} stat boxes for ${esc(r.horse)}" title="Tap for all ${allCats.length} stat boxes · ${r.score} box pts">
           <span class="score-val">${chanceTxt}</span>
           <span class="score-unit">${unitTxt}</span>
         </button>
@@ -841,11 +841,11 @@
     </div>
   </div>
   <div class="runner-list-wrap">
-    <div class="runner-list-head"><span>Runner · score order</span><span>Tap a score box for all 29 stat boxes →</span></div>
+    <div class="runner-list-head"><span>Runner · score order</span><span>Tap a score box for all ${allCats.length} stat boxes →</span></div>
     <ul class="runner-list">${rows}</ul>
   </div>
   <div class="race-foot">
-    <span><b>How to read:</b> runner Score = sum of the 29 category boxes. Tap the score box to open every stat box, points and reasons.</span>
+    <span><b>How to read:</b> runner Score = sum of the category boxes. Tap the score box to open every stat box, points and reasons.</span>
     <span>Header % = historical AW handicap winner rate for that factor.</span>
   </div>
 </section>`;
@@ -895,7 +895,7 @@ ${tabs}
 <h3>ROI filter</h3>
 <p>The full 10-year study found one selective rule that beat SP across train, validation and test: <b>back the market favourite only when its decimal odds are 4.0–7.99, the race overround (sum of 1/odds) is under 1.20, and there are 7–12 runners.</b> When a race qualifies it gets the <b>★ ROI filter qualifier</b> chip and the favourite row gets the <b>ROI FILTER</b> tag. It is selective — most races do not qualify.</p>
 <h3>Tap a score box</h3>
-<p>The main screen lists runners with their total score only. Tap any <b>score box</b> to open all 29 stat boxes for that runner, with points, historical win%, reasons, last run, racecard remark, Probability/EV panel and runner details.</p>
+<p>The main screen lists runners with their total score only. Tap any <b>score box</b> to open all stat boxes for that runner, with points, historical win%, reasons, last run, racecard remark, Probability/EV panel and runner details.</p>
 <h3>Definitions used</h3>
 <ul>
   <li><b>Dropped in grade:</b> today's class is a lower grade than the last run (e.g. Cl4 → Cl5).</li>

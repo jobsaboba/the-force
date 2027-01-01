@@ -1,7 +1,7 @@
 {
   "name": "The Force — AW Handicap Boxes",
   "short_name": "The Force",
-  "description": "All-weather handicap box scoring: 29 factors, market-rank points, historical win rates, backtest lab, editable weights and ranked runners for every race.",
+  "description": "All-weather handicap box scoring: stat-box factors, market-rank points, historical win rates, backtest lab, editable weights and ranked runners for every race.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
