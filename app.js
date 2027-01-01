@@ -10,6 +10,7 @@
   };
   const WEIGHT_KEY = "theforce.weights.v1";
   const BANK_KEY = "theforce.bankOverrides.v1";
+  const BANK_UNIT = 0.10;
   let bankMem = {};
   const DEFAULT_TIERS = {
     lifetime_aw_wins: [1, 2, 3, 4, 5],
@@ -330,7 +331,7 @@
   }
   function computeCustomBank(rec, amount) {
     const open = round2(amount);
-    const unit = round2(open * 0.01);
+    const unit = BANK_UNIT;
     const total = blankBankRec();
     const box = blankBankRec();
     const chance = blankBankRec();
@@ -338,7 +339,11 @@
       if (leg.status === "void") continue;
       const kindRec = leg.kind === "box" ? box : chance;
       const recs = [total, kindRec];
-      for (const r of recs) r.staked = round2(r.staked + unit);
+      for (const r of recs) {
+        r.staked = round2(r.staked + unit);
+        if (leg.pp_source === "actual") r.actual_bets++;
+        else r.proxy_bets++;
+      }
       if (leg.status === "pending") {
         for (const r of recs) r.pending++;
         continue;
@@ -350,8 +355,6 @@
         r.returned = round2(r.returned + ret);
         r.pl = round2(r.pl + pnl);
         r.settled++;
-        if (leg.pp_source === "actual") r.actual_bets++;
-        else r.proxy_bets++;
         if (Number(leg.pos) === 1) r.wins++;
         else if (Number(leg.pos) >= 2 && Number(leg.pos) <= (leg.pp_mults || []).length) r.places++;
         else r.losses++;
@@ -361,7 +364,7 @@
     const pl = round2(total.returned - settledStaked);
     return {
       ...total, date: rec.date, open, unit, now: round2(open + pl), pl,
-      box, chance, custom: true,
+      box, chance, races: rec.races, picks: rec.picks, horses: rec.horses, custom: true,
     };
   }
   function bankRecordFor(date) {
@@ -400,7 +403,7 @@
 <section class="bankcard" aria-label="Rolling bank">
   <div class="bank-head">
     <div>
-      <div class="bank-label">${b.custom ? "My bank" : "Bank"} · Box + Chance picks · 1% of opening bank each · Bet365 Position Payout</div>
+      <div class="bank-label">${b.custom ? "My bank" : "Bank"} · Box + Chance picks · 10p each · Bet365 Position Payout</div>
       <div class="bank-amount"><span>${money(open)}</span><i>→</i><b>${money(b.now)}</b></div>
     </div>
     <span class="bank-pl ${plCls}">${signedMoney(b.pl)} ${dayLabel}</span>
@@ -412,20 +415,45 @@
     ${b.custom ? `<button type="button" id="bankReset" class="bank-btn ghost">App bank</button>` : ""}
   </div>
   <div class="bank-note">${b.custom
-    ? "Custom bank saved on this device for this date — 1% per pick, stakes and PP returns recalculated."
-    : "Using the app bank — enter your own bank to set this day on this device (1% per pick recalculated)."}</div>
+    ? "Custom bank saved on this device for this date — flat 10p per pick, stakes and PP returns recalculated."
+    : "Using the app bank — flat 10p on both Box and Chance picks (same horse = 20p). Enter your own bank for this day on this device."}</div>
   <div class="bank-chips">
-    ${chip(`1% = <b>${money(b.unit)}</b> per pick`)}
+    ${chip(`<b>10p</b> per pick`)}
     ${chip(`staked <b>${money(b.staked)}</b>`)}
     ${chip(`returned <b>${money(b.returned)}</b>`)}
     ${chip(`<b>${record}</b>`)}
     ${(b.actual_bets || b.proxy_bets) ? chip(`PP <b>${b.actual_bets || 0}</b> actual${b.proxy_bets ? ` · <b>${b.proxy_bets}</b> proxy` : ""}`) : ""}
     ${b.pending ? chip(`<b>${b.pending}</b> pending`) : ""}
+    ${chip(`${b.races || 0} races · ${b.horses || 0} horses · ${b.picks || 0} picks`)}
     ${chip(`Box pick <b class="${plColor(box.pl)}">${signedMoney(box.pl || 0)}</b>`)}
     ${chip(`Chance pick <b class="${plColor(chance.pl)}">${signedMoney(chance.pl || 0)}</b>`)}
     ${b.start ? chip(`since ${esc(b.start)} · ${money(b.start_amt || 0)} start`) : ""}
   </div>
 </section>`;
+  }
+
+  function ppLegFor(race, kind, pick) {
+    const rec = bankRecordFor(state.date);
+    if (!rec) return null;
+    const legs = rec.legs || [];
+    const time = race.time || "", meeting = race.meeting || "";
+    const pickName = pick ? String(pick.horse || "").toLowerCase() : "";
+    return legs.find((l) => l.kind === kind &&
+      ((l.race_id != null && race.race_id != null && l.race_id === race.race_id) ||
+        (l.time === time && l.meeting === meeting)) &&
+      (!pickName || String(l.horse || "").toLowerCase() === pickName)) || null;
+  }
+  function ppReturnsHtml(leg) {
+    const mults = (leg && leg.pp_mults) || [];
+    if (!mults.length) return "";
+    const ord = ["1st", "2nd", "3rd", "4th", "5th"];
+    const txt = mults.map((m, i) =>
+      `${ord[i] || `${i + 1}th`} ${money(round2(Number(m) * BANK_UNIT))}`).join(" · ");
+    const actual = leg.pp_source === "actual";
+    const title = actual
+      ? "Bet365 Position Payout returns for a 10p stake (captured actual)"
+      : "Bet365 Position Payout returns for a 10p stake (80% proxy estimate)";
+    return `<span class="pp-returns ${actual ? "actual" : "proxy"}" title="${esc(title)}">${txt}</span>`;
   }
 
   /* ---------------- starfield ---------------- */
@@ -724,7 +752,7 @@
         rfi && r.is_favourite ? `<span class="tag-roi">ROI FILTER</span>` : "",
         r.is_value ? `<span class="tag-value">VALUE</span>` : "",
         r.is_model_pick ? `<span class="tag-model">CHANCE PICK</span>` : "",
-        r === boxPick && r !== runners[0] ? `<span class="tag-box">BOX PICK</span>` : "",
+        r === boxPick ? `<span class="tag-box">BOX PICK</span>` : "",
         r.is_favourite ? `<span class="tag-fav">FAV</span>` : "",
         resultBadge(r),
       ].join("");
@@ -751,16 +779,17 @@
       race.surface ? esc(String(race.surface).toLowerCase()) : "",
       race.going ? esc(race.going) : "",
     ].filter(Boolean).join(" · ");
-    const topResult = resultBadge(boxPick);
     const favResult = fav ? resultBadge(fav) : "";
+    const boxLeg = ppLegFor(race, "box", boxPick);
+    const chanceLeg = ppLegFor(race, "chance", modelPick);
     const pickBits = [];
     if (boxPick) {
-      pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(boxPick.horse)}</b> · ${boxPick.score} pts · ${esc(boxPick.odds || "")}${boxPick.market_rank ? ` · market #${boxPick.market_rank}` : ""}${topResult ? ` ${topResult}` : ""}</span>`);
+      const pp = ppReturnsHtml(boxLeg);
+      pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(boxPick.horse)}</b>${pp ? ` · ${pp}` : ""}</span>`);
     }
     if (modelPick) {
-      const mpResult = resultBadge(modelPick);
-      const evTag = modelPick.is_value ? `<span class="tag-value">VALUE</span>` : `<span class="tag-novalue">NO VALUE</span>`;
-      pickBits.push(`<span class="pick-chip model ${modelPick.is_value ? "value" : ""}">◆ Chance pick: <b>${esc(modelPick.horse)}</b> · ${fmtPct(modelPick.model_prob * 100)} · fair ${modelPick.fair_odds ? modelPick.fair_odds.toFixed(1) : "—"} · ${esc(modelPick.odds || "")} · EV ${signed((modelPick.ev || 0) * 100, 1)}% ${evTag}${mpResult ? ` ${mpResult}` : ""}</span>`);
+      const pp = ppReturnsHtml(chanceLeg);
+      pickBits.push(`<span class="pick-chip model">◆ Chance pick: <b>${esc(modelPick.horse)}</b>${pp ? ` · ${pp}` : ""}</span>`);
     }
     if (fav) {
       pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")}${favResult ? ` ${favResult}` : ""}</span>`);

@@ -184,27 +184,35 @@ Every day page has a **bank card** with an editable **Bank for this day £**
 box:
 
 - The **app bank** starts at **£10.00 on 14 Dec 2026** and rolls forward each
-  day (`data/tracker.json` → `bank`). Latest: **£10.00 → £12.65 (+£2.65)**
-  over 16 days, 312 settled legs (24 pending on 1 Jan 2027).
-- Each race backs **both** the **Box pick** and the **Chance pick** with **1%
-  of the day's opening bank** on each leg (so 2% per race when the picks are
-  different horses; when both picks are the same horse that race has two 1%
-  legs = 2% on the horse). Stakes are flat for the day, rounded to the penny.
-- Returns are **Bet365 Position Payout** multipliers: captured grids from
+  day (`data/tracker.json` → `bank`). Latest: **£10.00 → £12.62 (+£2.62)**
+  over 16 days: 312 settled legs, 24 pending on 1 Jan 2027, £33.60 staked
+  (£31.20 settled) and £33.82 returned.
+- Each race backs **both** the **Box pick** and the **Chance pick** with a
+  **flat 10p stake per leg** — the actual stakes placed on Bet365. When both
+  picks are the same horse that race has **two 10p legs = 20p on the horse**
+  (and both BOX PICK and CHANCE PICK tags show on the runner).
+- Returns are **Bet365 Position Payout** returns: captured grids from
   `~/racing-scripts/pp_actual/<date>.json` (`the-force` scope first, then the
   default/main grid), otherwise the house 80% proxy
   (`publish_hardluck.pp_multipliers`, standard PP places by field size).
-  Captured PP covers 16/16 legs on 30 Dec 2026 and 5/12 legs on 31 Dec 2026;
-  the other 291 settled legs and all 24 pending 1 Jan legs use the proxy
-  until actual PP returns are supplied.
+  Captured actual PP currently covers 43 legs: 16/16 on 30 Dec 2026, 5/12 on
+  31 Dec 2026 and 22/24 pending legs on 1 Jan 2027 (18 picked horses from the
+  10p My Bets screenshots; Dragonflame's 2 legs still use the proxy because
+  its returns popup was not captured). The other 291 settled legs use proxy.
+- The **Box pick** and **Chance pick** chips on every race show **just the
+  horse name and its PP returns for a 10p stake** — e.g. `1st £0.52 · 2nd
+  £0.19 · 3rd £0.10` (4th when offered). Other details (score, %, fair odds,
+  EV, result) remain on the runner rows and in the stat-box breakdown.
 - Entering a custom bank sets it **for that date only**, saved on this device
-  (`theforce.bankOverrides.v1` in localStorage); stakes, returns and P/L are
-  recalculated from the stored pick legs, with a Box pick / Chance pick P/L
-  split. **App bank** removes the override. Each day has its own box.
-- P/L is opening bank → closing bank, with W·P·L (paid PP places count as P),
-  staked/returned totals, PP actual/proxy count, pending legs and the
-  Box/Chance split shown as chips. `tracker.json` stores the per-day legs and
-  their PP grids so custom banks recalculate in the browser.
+  (`theforce.bankOverrides.v1` in localStorage); stakes stay flat 10p per leg
+  and returns/P/L are recalculated from the stored pick legs, with a Box pick
+  / Chance pick P/L split. **App bank** removes the override. Each day has its
+  own box.
+- Chips show 10p per pick, staked/returned, W·P·L (paid PP places count as P),
+  PP actual/proxy count, pending legs, **races · horses · picks** for the day
+  (12 races · 19 horses · 24 picks on 1 Jan), and the Box/Chance P/L split.
+  `tracker.json` stores the per-day legs and their PP grids so custom banks
+  recalculate in the browser.
 
 ## App features
 
@@ -230,9 +238,11 @@ box:
   weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
   chance-model log loss/Brier vs market and weight changes.
 - **Daily bank card**: set a bank for each day (per-device, per-date), backing
-  both Box and Chance picks at 1% of opening bank each on Bet365 Position
-  Payout returns, with rolling app bank, P/L split and pending legs.
-- **PWA**: manifest, service worker (blue theme cache v9), installable.
+  both Box and Chance picks at a flat 10p per leg on Bet365 Position Payout
+  returns, with rolling app bank, P/L split, pending legs and day race/horse/
+  pick counts. Box and Chance pick chips show the horse and its 10p PP returns
+  (1st/2nd/3rd/4th).
+- **PWA**: manifest, service worker (blue theme cache v10), installable.
 
 ## Automation
 
@@ -247,7 +257,9 @@ box:
   main `races` grid; same schema as The One, multiples per £1 by finishing
   position) and rebuild the tracker (`write_tracker()` via the next morning/
   evening run or `the_force_build.py --days 1`) — those legs switch from proxy
-  to actual PP and the bank recalculates.
+  to actual PP, the pick chips show the captured 10p returns and the bank
+  recalculates. On 1 Jan 2027 the 10p My Bets screenshots for 18 picked
+  horses were loaded into `scoped.the-force`; Dragonflame is still missing.
 
 ## Caveats
 

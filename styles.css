@@ -673,6 +673,8 @@ table.box-matrix {
 .pick-chip b { color: #fff; }
 .pick-chip.box { border-color: rgba(125, 211, 252, 0.34); background: rgba(59, 158, 255, 0.08); }
 .pick-chip.box b { color: var(--gold); }
+.pick-chip .pp-returns { color: #dbeafe; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pick-chip .pp-returns.proxy { color: #a9c0e0; border-bottom: 1px dotted rgba(147, 197, 253, 0.45); }
 .pick-chip.value { border-color: rgba(96, 165, 250, 0.42); background: rgba(30, 80, 160, 0.16); }
 .pick-chip.fav { border-color: rgba(102, 217, 255, 0.25); }
 .top-runner td { background: rgba(59, 130, 246, 0.12) !important; }

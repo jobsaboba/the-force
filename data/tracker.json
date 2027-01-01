@@ -1,6 +1,6 @@
 {
   "app": "the-force",
-  "generated": "2027-01-01T11:24:25+00:00",
+  "generated": "2027-01-01T11:49:20+00:00",
   "model": "default weights",
   "days": 16,
   "days_with_results": 15,
@@ -6771,20 +6771,20 @@
   "bank": {
     "start": "2026-12-14",
     "start_amt": 10.0,
-    "stake_pct": 0.01,
+    "stake": 0.1,
     "days": 16,
-    "now": 12.65,
-    "pl": 2.65,
-    "staked": 37.4,
-    "returned": 36.93,
+    "now": 12.62,
+    "pl": 2.62,
+    "staked": 33.6,
+    "returned": 33.82,
     "settled": 312,
     "wins": 95,
     "places": 83,
     "losses": 134,
     "pending": 24,
-    "actual_bets": 21,
-    "proxy_bets": 291,
-    "rule": "Box pick + Chance pick, 1% of opening bank each, Bet365 Position Payout (captured return else 80% proxy)",
+    "actual_bets": 43,
+    "proxy_bets": 293,
+    "rule": "Box pick + Chance pick, flat 10p each (20p when same horse), Bet365 Position Payout (captured return else 80% proxy)",
     "by_day": [
       {
         "date": "2026-12-14",
@@ -6801,6 +6801,9 @@
         "losses": 12,
         "actual_bets": 0,
         "proxy_bets": 28,
+        "races": 14,
+        "picks": 28,
+        "horses": 21,
         "box": {
           "staked": 1.4,
           "returned": 2.04,
@@ -7417,6 +7420,9 @@
         "losses": 8,
         "actual_bets": 0,
         "proxy_bets": 14,
+        "races": 7,
+        "picks": 14,
+        "horses": 8,
         "box": {
           "staked": 0.7,
           "returned": 0.41,
@@ -7751,6 +7757,9 @@
         "losses": 16,
         "actual_bets": 0,
         "proxy_bets": 40,
+        "races": 20,
+        "picks": 40,
+        "horses": 32,
         "box": {
           "staked": 2.0,
           "returned": 2.5,
@@ -8613,11 +8622,11 @@
       {
         "date": "2026-12-17",
         "open": 10.55,
-        "now": 11.62,
-        "pl": 1.07,
-        "unit": 0.11,
-        "staked": 2.64,
-        "returned": 3.71,
+        "now": 11.5,
+        "pl": 0.95,
+        "unit": 0.1,
+        "staked": 2.4,
+        "returned": 3.35,
         "pending": 0,
         "settled": 24,
         "wins": 9,
@@ -8625,10 +8634,13 @@
         "losses": 7,
         "actual_bets": 0,
         "proxy_bets": 24,
+        "races": 12,
+        "picks": 24,
+        "horses": 17,
         "box": {
-          "staked": 1.32,
-          "returned": 2.18,
-          "pl": 0.86,
+          "staked": 1.2,
+          "returned": 1.97,
+          "pl": 0.77,
           "pending": 0,
           "settled": 12,
           "wins": 4,
@@ -8638,9 +8650,9 @@
           "proxy_bets": 12
         },
         "chance": {
-          "staked": 1.32,
-          "returned": 1.53,
-          "pl": 0.21,
+          "staked": 1.2,
+          "returned": 1.38,
+          "pl": 0.18,
           "pending": 0,
           "settled": 12,
           "wins": 5,
@@ -9144,12 +9156,12 @@
       },
       {
         "date": "2026-12-18",
-        "open": 11.62,
-        "now": 10.18,
-        "pl": -1.44,
-        "unit": 0.12,
-        "staked": 4.8,
-        "returned": 3.36,
+        "open": 11.5,
+        "now": 10.29,
+        "pl": -1.21,
+        "unit": 0.1,
+        "staked": 4.0,
+        "returned": 2.79,
         "pending": 0,
         "settled": 40,
         "wins": 6,
@@ -9157,10 +9169,13 @@
         "losses": 26,
         "actual_bets": 0,
         "proxy_bets": 40,
+        "races": 20,
+        "picks": 40,
+        "horses": 37,
         "box": {
-          "staked": 2.4,
-          "returned": 1.43,
-          "pl": -0.97,
+          "staked": 2.0,
+          "returned": 1.19,
+          "pl": -0.81,
           "pending": 0,
           "settled": 20,
           "wins": 3,
@@ -9170,9 +9185,9 @@
           "proxy_bets": 20
         },
         "chance": {
-          "staked": 2.4,
-          "returned": 1.93,
-          "pl": -0.47,
+          "staked": 2.0,
+          "returned": 1.6,
+          "pl": -0.4,
           "pending": 0,
           "settled": 20,
           "wins": 3,
@@ -10016,8 +10031,8 @@
       },
       {
         "date": "2026-12-19",
-        "open": 10.18,
-        "now": 10.8,
+        "open": 10.29,
+        "now": 10.91,
         "pl": 0.62,
         "unit": 0.1,
         "staked": 3.0,
@@ -10029,6 +10044,9 @@
         "losses": 11,
         "actual_bets": 0,
         "proxy_bets": 30,
+        "races": 15,
+        "picks": 30,
+        "horses": 24,
         "box": {
           "staked": 1.5,
           "returned": 1.12,
@@ -10682,12 +10700,12 @@
       },
       {
         "date": "2026-12-20",
-        "open": 10.8,
-        "now": 10.87,
+        "open": 10.91,
+        "now": 10.98,
         "pl": 0.07,
-        "unit": 0.11,
-        "staked": 1.54,
-        "returned": 1.61,
+        "unit": 0.1,
+        "staked": 1.4,
+        "returned": 1.47,
         "pending": 0,
         "settled": 14,
         "wins": 5,
@@ -10695,9 +10713,12 @@
         "losses": 6,
         "actual_bets": 0,
         "proxy_bets": 14,
+        "races": 7,
+        "picks": 14,
+        "horses": 13,
         "box": {
-          "staked": 0.77,
-          "returned": 0.84,
+          "staked": 0.7,
+          "returned": 0.77,
           "pl": 0.07,
           "pending": 0,
           "settled": 7,
@@ -10708,8 +10729,8 @@
           "proxy_bets": 7
         },
         "chance": {
-          "staked": 0.77,
-          "returned": 0.77,
+          "staked": 0.7,
+          "returned": 0.7,
           "pl": 0.0,
           "pending": 0,
           "settled": 7,
@@ -11014,12 +11035,12 @@
       },
       {
         "date": "2026-12-21",
-        "open": 10.87,
-        "now": 10.71,
-        "pl": -0.16,
-        "unit": 0.11,
-        "staked": 1.54,
-        "returned": 1.38,
+        "open": 10.98,
+        "now": 10.85,
+        "pl": -0.13,
+        "unit": 0.1,
+        "staked": 1.4,
+        "returned": 1.27,
         "pending": 0,
         "settled": 14,
         "wins": 5,
@@ -11027,10 +11048,13 @@
         "losses": 8,
         "actual_bets": 0,
         "proxy_bets": 14,
+        "races": 7,
+        "picks": 14,
+        "horses": 9,
         "box": {
-          "staked": 0.77,
-          "returned": 0.96,
-          "pl": 0.19,
+          "staked": 0.7,
+          "returned": 0.88,
+          "pl": 0.18,
           "pending": 0,
           "settled": 7,
           "wins": 3,
@@ -11040,9 +11064,9 @@
           "proxy_bets": 7
         },
         "chance": {
-          "staked": 0.77,
-          "returned": 0.42,
-          "pl": -0.35,
+          "staked": 0.7,
+          "returned": 0.39,
+          "pl": -0.31,
           "pending": 0,
           "settled": 7,
           "wins": 2,
@@ -11344,12 +11368,12 @@
       },
       {
         "date": "2026-12-22",
-        "open": 10.71,
-        "now": 10.76,
+        "open": 10.85,
+        "now": 10.9,
         "pl": 0.05,
-        "unit": 0.11,
-        "staked": 1.76,
-        "returned": 1.81,
+        "unit": 0.1,
+        "staked": 1.6,
+        "returned": 1.65,
         "pending": 0,
         "settled": 16,
         "wins": 3,
@@ -11357,10 +11381,13 @@
         "losses": 7,
         "actual_bets": 0,
         "proxy_bets": 16,
+        "races": 8,
+        "picks": 16,
+        "horses": 13,
         "box": {
-          "staked": 0.88,
-          "returned": 0.67,
-          "pl": -0.21,
+          "staked": 0.8,
+          "returned": 0.61,
+          "pl": -0.19,
           "pending": 0,
           "settled": 8,
           "wins": 0,
@@ -11370,9 +11397,9 @@
           "proxy_bets": 8
         },
         "chance": {
-          "staked": 0.88,
-          "returned": 1.14,
-          "pl": 0.26,
+          "staked": 0.8,
+          "returned": 1.04,
+          "pl": 0.24,
           "pending": 0,
           "settled": 8,
           "wins": 3,
@@ -11720,12 +11747,12 @@
       },
       {
         "date": "2026-12-26",
-        "open": 10.76,
-        "now": 12.03,
-        "pl": 1.27,
-        "unit": 0.11,
-        "staked": 2.64,
-        "returned": 3.91,
+        "open": 10.9,
+        "now": 12.06,
+        "pl": 1.16,
+        "unit": 0.1,
+        "staked": 2.4,
+        "returned": 3.56,
         "pending": 0,
         "settled": 24,
         "wins": 10,
@@ -11733,10 +11760,13 @@
         "losses": 7,
         "actual_bets": 0,
         "proxy_bets": 24,
+        "races": 12,
+        "picks": 24,
+        "horses": 19,
         "box": {
-          "staked": 1.32,
-          "returned": 2.68,
-          "pl": 1.36,
+          "staked": 1.2,
+          "returned": 2.44,
+          "pl": 1.24,
           "pending": 0,
           "settled": 12,
           "wins": 6,
@@ -11746,9 +11776,9 @@
           "proxy_bets": 12
         },
         "chance": {
-          "staked": 1.32,
-          "returned": 1.23,
-          "pl": -0.09,
+          "staked": 1.2,
+          "returned": 1.12,
+          "pl": -0.08,
           "pending": 0,
           "settled": 12,
           "wins": 4,
@@ -12246,12 +12276,12 @@
       },
       {
         "date": "2026-12-27",
-        "open": 12.03,
-        "now": 12.06,
+        "open": 12.06,
+        "now": 12.09,
         "pl": 0.03,
-        "unit": 0.12,
-        "staked": 1.44,
-        "returned": 1.47,
+        "unit": 0.1,
+        "staked": 1.2,
+        "returned": 1.23,
         "pending": 0,
         "settled": 12,
         "wins": 2,
@@ -12259,9 +12289,12 @@
         "losses": 3,
         "actual_bets": 0,
         "proxy_bets": 12,
+        "races": 6,
+        "picks": 12,
+        "horses": 9,
         "box": {
-          "staked": 0.72,
-          "returned": 0.73,
+          "staked": 0.6,
+          "returned": 0.61,
           "pl": 0.01,
           "pending": 0,
           "settled": 6,
@@ -12272,8 +12305,8 @@
           "proxy_bets": 6
         },
         "chance": {
-          "staked": 0.72,
-          "returned": 0.74,
+          "staked": 0.6,
+          "returned": 0.62,
           "pl": 0.02,
           "pending": 0,
           "settled": 6,
@@ -12540,12 +12573,12 @@
       },
       {
         "date": "2026-12-28",
-        "open": 12.06,
-        "now": 11.82,
-        "pl": -0.24,
-        "unit": 0.12,
-        "staked": 1.68,
-        "returned": 1.44,
+        "open": 12.09,
+        "now": 11.9,
+        "pl": -0.19,
+        "unit": 0.1,
+        "staked": 1.4,
+        "returned": 1.21,
         "pending": 0,
         "settled": 14,
         "wins": 3,
@@ -12553,10 +12586,13 @@
         "losses": 6,
         "actual_bets": 0,
         "proxy_bets": 14,
+        "races": 7,
+        "picks": 14,
+        "horses": 14,
         "box": {
-          "staked": 0.84,
-          "returned": 0.08,
-          "pl": -0.76,
+          "staked": 0.7,
+          "returned": 0.07,
+          "pl": -0.63,
           "pending": 0,
           "settled": 7,
           "wins": 0,
@@ -12566,9 +12602,9 @@
           "proxy_bets": 7
         },
         "chance": {
-          "staked": 0.84,
-          "returned": 1.36,
-          "pl": 0.52,
+          "staked": 0.7,
+          "returned": 1.14,
+          "pl": 0.44,
           "pending": 0,
           "settled": 7,
           "wins": 3,
@@ -12872,12 +12908,12 @@
       },
       {
         "date": "2026-12-29",
-        "open": 11.82,
-        "now": 12.13,
-        "pl": 0.31,
-        "unit": 0.12,
-        "staked": 1.68,
-        "returned": 1.99,
+        "open": 11.9,
+        "now": 12.16,
+        "pl": 0.26,
+        "unit": 0.1,
+        "staked": 1.4,
+        "returned": 1.66,
         "pending": 0,
         "settled": 14,
         "wins": 6,
@@ -12885,10 +12921,13 @@
         "losses": 7,
         "actual_bets": 0,
         "proxy_bets": 14,
+        "races": 7,
+        "picks": 14,
+        "horses": 10,
         "box": {
-          "staked": 0.84,
-          "returned": 1.29,
-          "pl": 0.45,
+          "staked": 0.7,
+          "returned": 1.08,
+          "pl": 0.38,
           "pending": 0,
           "settled": 7,
           "wins": 4,
@@ -12898,9 +12937,9 @@
           "proxy_bets": 7
         },
         "chance": {
-          "staked": 0.84,
-          "returned": 0.7,
-          "pl": -0.14,
+          "staked": 0.7,
+          "returned": 0.58,
+          "pl": -0.12,
           "pending": 0,
           "settled": 7,
           "wins": 2,
@@ -13198,12 +13237,12 @@
       },
       {
         "date": "2026-12-30",
-        "open": 12.13,
+        "open": 12.16,
         "now": 12.38,
-        "pl": 0.25,
-        "unit": 0.12,
-        "staked": 1.92,
-        "returned": 2.17,
+        "pl": 0.22,
+        "unit": 0.1,
+        "staked": 1.6,
+        "returned": 1.82,
         "pending": 0,
         "settled": 16,
         "wins": 5,
@@ -13211,10 +13250,13 @@
         "losses": 6,
         "actual_bets": 16,
         "proxy_bets": 0,
+        "races": 8,
+        "picks": 16,
+        "horses": 14,
         "box": {
-          "staked": 0.96,
-          "returned": 1.37,
-          "pl": 0.41,
+          "staked": 0.8,
+          "returned": 1.15,
+          "pl": 0.35,
           "pending": 0,
           "settled": 8,
           "wins": 3,
@@ -13224,9 +13266,9 @@
           "proxy_bets": 0
         },
         "chance": {
-          "staked": 0.96,
-          "returned": 0.8,
-          "pl": -0.16,
+          "staked": 0.8,
+          "returned": 0.67,
+          "pl": -0.13,
           "pending": 0,
           "settled": 8,
           "wins": 2,
@@ -13583,11 +13625,11 @@
       {
         "date": "2026-12-31",
         "open": 12.38,
-        "now": 12.65,
-        "pl": 0.27,
-        "unit": 0.12,
-        "staked": 1.44,
-        "returned": 1.71,
+        "now": 12.62,
+        "pl": 0.24,
+        "unit": 0.1,
+        "staked": 1.2,
+        "returned": 1.44,
         "pending": 0,
         "settled": 12,
         "wins": 6,
@@ -13595,10 +13637,13 @@
         "losses": 4,
         "actual_bets": 5,
         "proxy_bets": 7,
+        "races": 6,
+        "picks": 12,
+        "horses": 10,
         "box": {
-          "staked": 0.72,
-          "returned": 0.82,
-          "pl": 0.1,
+          "staked": 0.6,
+          "returned": 0.69,
+          "pl": 0.09,
           "pending": 0,
           "settled": 6,
           "wins": 3,
@@ -13608,9 +13653,9 @@
           "proxy_bets": 4
         },
         "chance": {
-          "staked": 0.72,
-          "returned": 0.89,
-          "pl": 0.17,
+          "staked": 0.6,
+          "returned": 0.75,
+          "pl": 0.15,
           "pending": 0,
           "settled": 6,
           "wins": 3,
@@ -13874,21 +13919,24 @@
       },
       {
         "date": "2027-01-01",
-        "open": 12.65,
-        "now": 12.65,
+        "open": 12.62,
+        "now": 12.62,
         "pl": 0.0,
-        "unit": 0.13,
-        "staked": 3.12,
+        "unit": 0.1,
+        "staked": 2.4,
         "returned": 0.0,
         "pending": 24,
         "settled": 0,
         "wins": 0,
         "places": 0,
         "losses": 0,
-        "actual_bets": 0,
-        "proxy_bets": 0,
+        "actual_bets": 22,
+        "proxy_bets": 2,
+        "races": 12,
+        "picks": 24,
+        "horses": 19,
         "box": {
-          "staked": 1.56,
+          "staked": 1.2,
           "returned": 0.0,
           "pl": 0.0,
           "pending": 12,
@@ -13896,11 +13944,11 @@
           "wins": 0,
           "places": 0,
           "losses": 0,
-          "actual_bets": 0,
-          "proxy_bets": 0
+          "actual_bets": 11,
+          "proxy_bets": 1
         },
         "chance": {
-          "staked": 1.56,
+          "staked": 1.2,
           "returned": 0.0,
           "pl": 0.0,
           "pending": 12,
@@ -13908,8 +13956,8 @@
           "wins": 0,
           "places": 0,
           "losses": 0,
-          "actual_bets": 0,
-          "proxy_bets": 0
+          "actual_bets": 11,
+          "proxy_bets": 1
         },
         "legs": [
           {
@@ -13926,10 +13974,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              5.6,
-              2.163
+              5.2,
+              1.9,
+              1.0
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -13946,10 +13995,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.8,
-              1.3
+              3.7,
+              1.5,
+              0.9
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -13966,11 +14016,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              7.2,
-              2.8571,
-              1.2857
+              4.9,
+              1.7,
+              1.2
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -13987,11 +14037,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.8,
-              1.2462,
-              0.6462
+              3.7,
+              1.5,
+              1.0
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14008,11 +14058,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              3.4664,
-              1.3487,
-              0.7487
+              2.5,
+              1.4,
+              0.8,
+              0.4
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14029,11 +14080,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              3.2,
-              1.3077,
-              0.7077
+              2.7,
+              1.5,
+              0.9,
+              0.5
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14050,10 +14102,10 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.6,
-              1.2667
+              2.3,
+              1.2
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14070,10 +14122,10 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.6,
-              1.2667
+              2.3,
+              1.2
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14090,11 +14142,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.6,
-              1.2154,
-              0.6154
+              4.3,
+              1.6,
+              1.0
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14111,11 +14163,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.6,
-              1.2154,
-              0.6154
+              4.3,
+              1.6,
+              1.0
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14132,11 +14184,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              4.8,
-              1.8286,
-              0.9429
+              3.0,
+              1.5,
+              0.9,
+              0.5
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14153,11 +14206,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              4.4,
-              1.6571,
-              0.8857
+              4.0,
+              1.7,
+              1.1,
+              0.8
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14216,11 +14270,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              6.8,
-              2.6857,
-              1.2286
+              7.0,
+              2.6,
+              1.6,
+              1.2
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14237,11 +14292,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              3.6,
-              1.3692,
-              0.7692
+              5.2,
+              2.1,
+              1.4,
+              1.0
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14258,11 +14314,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              4.0,
-              1.4857,
-              0.8286
+              2.3,
+              1.3,
+              0.7,
+              0.5
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14279,11 +14336,12 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.6,
-              1.2154,
-              0.6154
+              2.7,
+              1.4,
+              0.8,
+              0.6
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14300,11 +14358,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.3,
-              1.12,
-              0.56
+              2.0,
+              1.1,
+              0.6
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14321,11 +14379,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.3,
-              1.12,
-              0.56
+              2.0,
+              1.1,
+              0.6
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14342,11 +14400,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.3,
-              1.12,
-              0.56
+              1.8,
+              1.1,
+              0.5
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14363,11 +14421,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.3,
-              1.12,
-              0.56
+              1.8,
+              1.1,
+              0.5
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14384,10 +14442,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              4.8,
-              1.9259
+              2.7,
+              1.3,
+              0.6
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           },
           {
@@ -14404,10 +14463,11 @@
             "result": "",
             "status": "pending",
             "pp_mults": [
-              2.1,
-              1.2
+              3.4,
+              1.5,
+              0.8
             ],
-            "pp_source": "proxy",
+            "pp_source": "actual",
             "pp_mult": null
           }
         ]
