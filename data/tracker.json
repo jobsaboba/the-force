@@ -1,20 +1,20 @@
 {
   "app": "the-force",
-  "generated": "2027-01-01T12:11:07+00:00",
+  "generated": "2027-01-01T15:45:25+00:00",
   "model": "default weights",
   "days": 16,
-  "days_with_results": 15,
+  "days_with_results": 16,
   "races": 168,
   "picks": {
-    "settled": 156,
-    "wins": 42,
-    "places": 91,
+    "settled": 160,
+    "wins": 43,
+    "places": 93,
     "win_pct": 26.9,
-    "place_pct": 58.3,
-    "staked": 156,
-    "returned": 150.04,
-    "pnl": -5.96,
-    "roi_pct": -3.8,
+    "place_pct": 58.1,
+    "staked": 160,
+    "returned": 153.29,
+    "pnl": -6.71,
+    "roi_pct": -4.2,
     "by_day": [
       {
         "date": "2026-12-14",
@@ -135,19 +135,27 @@
         "staked": 6.0,
         "returned": 6.93,
         "pnl": 0.93
+      },
+      {
+        "date": "2027-01-01",
+        "settled": 4,
+        "wins": 1,
+        "staked": 4.0,
+        "returned": 3.25,
+        "pnl": -0.75
       }
     ]
   },
   "value_picks": {
-    "settled": 95,
+    "settled": 98,
     "wins": 19,
-    "places": 44,
-    "win_pct": 20.0,
-    "place_pct": 46.3,
-    "staked": 95,
+    "places": 45,
+    "win_pct": 19.4,
+    "place_pct": 45.9,
+    "staked": 98,
     "returned": 97.83,
-    "pnl": 2.83,
-    "roi_pct": 3.0,
+    "pnl": -0.17,
+    "roi_pct": -0.2,
     "by_day": [
       {
         "date": "2026-12-14",
@@ -268,19 +276,27 @@
         "staked": 4.0,
         "returned": 4.0,
         "pnl": 0.0
+      },
+      {
+        "date": "2027-01-01",
+        "settled": 3,
+        "wins": 0,
+        "staked": 3.0,
+        "returned": 0.0,
+        "pnl": -3.0
       }
     ]
   },
   "market_favourites": {
-    "settled": 156,
-    "wins": 53,
-    "places": 105,
-    "win_pct": 34.0,
-    "place_pct": 67.3,
-    "staked": 156,
-    "returned": 139.21,
-    "pnl": -16.79,
-    "roi_pct": -10.8,
+    "settled": 160,
+    "wins": 55,
+    "places": 108,
+    "win_pct": 34.4,
+    "place_pct": 67.5,
+    "staked": 160,
+    "returned": 145.96,
+    "pnl": -14.04,
+    "roi_pct": -8.8,
     "by_day": [
       {
         "date": "2026-12-14",
@@ -401,19 +417,27 @@
         "staked": 6.0,
         "returned": 6.19,
         "pnl": 0.19
+      },
+      {
+        "date": "2027-01-01",
+        "settled": 4,
+        "wins": 2,
+        "staked": 4.0,
+        "returned": 6.75,
+        "pnl": 2.75
       }
     ]
   },
   "model_picks": {
-    "settled": 156,
-    "wins": 53,
-    "places": 106,
-    "win_pct": 34.0,
-    "place_pct": 67.9,
-    "staked": 156,
-    "returned": 140.71,
-    "pnl": -15.29,
-    "roi_pct": -9.8,
+    "settled": 160,
+    "wins": 55,
+    "places": 109,
+    "win_pct": 34.4,
+    "place_pct": 68.1,
+    "staked": 160,
+    "returned": 147.46,
+    "pnl": -12.54,
+    "roi_pct": -7.8,
     "by_day": [
       {
         "date": "2026-12-14",
@@ -534,6 +558,14 @@
         "staked": 6.0,
         "returned": 6.19,
         "pnl": 0.19
+      },
+      {
+        "date": "2027-01-01",
+        "settled": 4,
+        "wins": 2,
+        "staked": 4.0,
+        "returned": 6.75,
+        "pnl": 2.75
       }
     ]
   },
@@ -628,6 +660,78 @@
     ]
   },
   "history": [
+    {
+      "date": "2027-01-01",
+      "time": "15:00",
+      "meeting": "Southwell",
+      "race": "AW Trials Day At Newcastle 13th Feb Handicap",
+      "horse": "Lord Ragnar",
+      "cloth": 1,
+      "odds": "9/4",
+      "odds_dec": 3.25,
+      "score": 43,
+      "market_rank": 1,
+      "value_pick": false,
+      "pos": 1,
+      "result": "1st",
+      "won": true,
+      "placed": true,
+      "pnl": 2.25
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:19",
+      "meeting": "Newcastle",
+      "race": "Midnite: Built For 2027 Not 2007 Handicap",
+      "horse": "Titainium",
+      "cloth": 1,
+      "odds": "10/3",
+      "odds_dec": 4.333,
+      "score": 39,
+      "market_rank": 2,
+      "value_pick": true,
+      "pos": 9,
+      "result": "9th",
+      "won": false,
+      "placed": false,
+      "pnl": -1.0
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:50",
+      "meeting": "Southwell",
+      "race": "ARC All Weather Bonus Fillies' Handicap (GBBPlus Race)",
+      "horse": "Sibling Rivelry",
+      "cloth": 2,
+      "odds": "8/1",
+      "odds_dec": 9.0,
+      "score": 42,
+      "market_rank": 4,
+      "value_pick": true,
+      "pos": 5,
+      "result": "5th",
+      "won": false,
+      "placed": false,
+      "pnl": -1.0
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:44",
+      "meeting": "Newcastle",
+      "race": "Midnite Ain't Your Grandad's Bookie Handicap",
+      "horse": "Golspie",
+      "cloth": 3,
+      "odds": "6/1",
+      "odds_dec": 7.0,
+      "score": 48,
+      "market_rank": 4,
+      "value_pick": true,
+      "pos": 3,
+      "result": "3rd",
+      "won": false,
+      "placed": true,
+      "pnl": -1.0
+    },
     {
       "date": "2026-12-31",
       "time": "15:40",
@@ -3438,6 +3542,86 @@
     }
   ],
   "model_history": [
+    {
+      "date": "2027-01-01",
+      "time": "15:00",
+      "meeting": "Southwell",
+      "race": "AW Trials Day At Newcastle 13th Feb Handicap",
+      "horse": "Lord Ragnar",
+      "cloth": 1,
+      "odds": "9/4",
+      "odds_dec": 3.25,
+      "score": 43,
+      "market_rank": 1,
+      "value_pick": false,
+      "model_prob": 0.2957,
+      "edge": 0.0172,
+      "pos": 1,
+      "result": "1st",
+      "won": true,
+      "placed": true,
+      "pnl": 2.25
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:19",
+      "meeting": "Newcastle",
+      "race": "Midnite: Built For 2027 Not 2007 Handicap",
+      "horse": "Habari",
+      "cloth": 3,
+      "odds": "3/1",
+      "odds_dec": 4.0,
+      "score": 22,
+      "market_rank": 1,
+      "value_pick": false,
+      "model_prob": 0.2183,
+      "edge": 0.0186,
+      "pos": 5,
+      "result": "5th",
+      "won": false,
+      "placed": false,
+      "pnl": -1.0
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:50",
+      "meeting": "Southwell",
+      "race": "ARC All Weather Bonus Fillies' Handicap (GBBPlus Race)",
+      "horse": "Darn Hot Dame",
+      "cloth": 9,
+      "odds": "5/2",
+      "odds_dec": 3.5,
+      "score": 39,
+      "market_rank": 1,
+      "value_pick": false,
+      "model_prob": 0.2508,
+      "edge": 0.0094,
+      "pos": 3,
+      "result": "3rd",
+      "won": false,
+      "placed": true,
+      "pnl": -1.0
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:44",
+      "meeting": "Newcastle",
+      "race": "Midnite Ain't Your Grandad's Bookie Handicap",
+      "horse": "Rory's Gold",
+      "cloth": 6,
+      "odds": "5/2",
+      "odds_dec": 3.5,
+      "score": 41,
+      "market_rank": 1,
+      "value_pick": false,
+      "model_prob": 0.2493,
+      "edge": 0.0012,
+      "pos": 1,
+      "result": "1st",
+      "won": true,
+      "placed": true,
+      "pnl": 2.5
+    },
     {
       "date": "2026-12-31",
       "time": "15:40",
@@ -6787,15 +6971,15 @@
     "start_amt": 10.0,
     "stake": 0.1,
     "days": 16,
-    "now": 12.62,
-    "pl": 2.62,
+    "now": 12.85,
+    "pl": 2.85,
     "staked": 33.6,
-    "returned": 33.82,
-    "settled": 312,
-    "wins": 95,
-    "places": 83,
-    "losses": 134,
-    "pending": 24,
+    "returned": 34.85,
+    "settled": 320,
+    "wins": 98,
+    "places": 85,
+    "losses": 137,
+    "pending": 16,
     "actual_bets": 45,
     "proxy_bets": 291,
     "rule": "Box pick + Chance pick, flat 10p each (20p when same horse), Bet365 Position Payout (captured return else 80% proxy)",
@@ -13949,16 +14133,16 @@
       {
         "date": "2027-01-01",
         "open": 12.62,
-        "now": 12.62,
-        "pl": 0.0,
+        "now": 12.85,
+        "pl": 0.23,
         "unit": 0.1,
         "staked": 2.4,
-        "returned": 0.0,
-        "pending": 24,
-        "settled": 0,
-        "wins": 0,
-        "places": 0,
-        "losses": 0,
+        "returned": 1.03,
+        "pending": 16,
+        "settled": 8,
+        "wins": 3,
+        "places": 2,
+        "losses": 3,
         "actual_bets": 24,
         "proxy_bets": 0,
         "races": 12,
@@ -13967,25 +14151,25 @@
         "pick_rule": "chance",
         "box": {
           "staked": 1.2,
-          "returned": 0.0,
-          "pl": 0.0,
-          "pending": 12,
-          "settled": 0,
-          "wins": 0,
-          "places": 0,
-          "losses": 0,
+          "returned": 0.33,
+          "pl": -0.07,
+          "pending": 8,
+          "settled": 4,
+          "wins": 1,
+          "places": 1,
+          "losses": 2,
           "actual_bets": 12,
           "proxy_bets": 0
         },
         "chance": {
           "staked": 1.2,
-          "returned": 0.0,
-          "pl": 0.0,
-          "pending": 12,
-          "settled": 0,
-          "wins": 0,
-          "places": 0,
-          "losses": 0,
+          "returned": 0.7,
+          "pl": 0.3,
+          "pending": 8,
+          "settled": 4,
+          "wins": 2,
+          "places": 1,
+          "losses": 1,
           "actual_bets": 12,
           "proxy_bets": 0
         },
@@ -14000,16 +14184,16 @@
             "cloth": 3,
             "odds": "6/1",
             "odds_dec": 7.0,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 3,
+            "result": "3rd",
+            "status": "settled",
             "pp_mults": [
               5.2,
               1.9,
               1.0
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 1.0
           },
           {
             "race_id": 955879,
@@ -14021,16 +14205,16 @@
             "cloth": 6,
             "odds": "5/2",
             "odds_dec": 3.5,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 1,
+            "result": "1st",
+            "status": "settled",
             "pp_mults": [
               3.7,
               1.5,
               0.9
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 3.7
           },
           {
             "race_id": 955887,
@@ -14042,16 +14226,16 @@
             "cloth": 2,
             "odds": "8/1",
             "odds_dec": 9.0,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 5,
+            "result": "5th",
+            "status": "settled",
             "pp_mults": [
               4.9,
               1.7,
               1.2
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 0.0
           },
           {
             "race_id": 955887,
@@ -14063,16 +14247,16 @@
             "cloth": 9,
             "odds": "5/2",
             "odds_dec": 3.5,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 3,
+            "result": "3rd",
+            "status": "settled",
             "pp_mults": [
               3.7,
               1.5,
               1.0
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 1.0
           },
           {
             "race_id": 955880,
@@ -14084,9 +14268,9 @@
             "cloth": 1,
             "odds": "10/3",
             "odds_dec": 4.333,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 9,
+            "result": "9th",
+            "status": "settled",
             "pp_mults": [
               2.5,
               1.4,
@@ -14094,7 +14278,7 @@
               0.4
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 0.0
           },
           {
             "race_id": 955880,
@@ -14106,9 +14290,9 @@
             "cloth": 3,
             "odds": "3/1",
             "odds_dec": 4.0,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 5,
+            "result": "5th",
+            "status": "settled",
             "pp_mults": [
               2.7,
               1.5,
@@ -14116,7 +14300,7 @@
               0.5
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 0.0
           },
           {
             "race_id": 955889,
@@ -14128,15 +14312,15 @@
             "cloth": 1,
             "odds": "9/4",
             "odds_dec": 3.25,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 1,
+            "result": "1st",
+            "status": "settled",
             "pp_mults": [
               2.3,
               1.2
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 2.3
           },
           {
             "race_id": 955889,
@@ -14148,15 +14332,15 @@
             "cloth": 1,
             "odds": "9/4",
             "odds_dec": 3.25,
-            "pos": null,
-            "result": "",
-            "status": "pending",
+            "pos": 1,
+            "result": "1st",
+            "status": "settled",
             "pp_mults": [
               2.3,
               1.2
             ],
             "pp_source": "actual",
-            "pp_mult": null
+            "pp_mult": 2.3
           },
           {
             "race_id": 955882,
