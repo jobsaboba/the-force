@@ -90,7 +90,8 @@ validation / 4,661 out-of-sample test.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Default box pick (top score) | 4,661 | 19.76% | 50.44% | −26.58% | −2.28% |
 | Tuned box weights | 4,661 | 19.61% | 49.99% | −26.22% | −1.65% |
-| Chance % model pick (market + stat lifts) | 4,661 | 30.32% | 63.81% | −23.26% | −0.21% |
+| Chance % highest-prob pick (legacy) | 4,661 | 30.32% | 63.81% | −23.26% | −0.21% |
+| **Value pick (highest Chance% − market implied)** | **4,661** | **25.77%** | **59.11%** | **−21.51%** | **+1.79%** |
 | Market favourite | 4,661 | 32.07% | 66.06% | −17.12% | +7.96% |
 | **★ ROI filter (selective)** | **311** | **25.08%** | **59.16%** | **+9.25%** | **+26.63%** |
 
@@ -108,9 +109,16 @@ runners**. It was positive in every split and almost every year:
 **What this means:** bookmaker SP in this archive carries ~22% average
 overround. General box/chance/market-favourite strategies lose at SP over
 the full 10 years; the earlier small-sample positive ROI was noise. Tuning
-fixed box weights did not fix ROI (tuned ≈ default). The Chance % model pick is
-roughly fair-odds breakeven. The selective ROI filter is the one rule that
-held up across train/val/test. The app therefore now:
+fixed box weights did not fix ROI (tuned ≈ default). The Chance % highest-prob
+pick is roughly fair-odds breakeven. The Value pick (highest Chance% − market
+implied) backtest: 25.77% win, −21.51% SP ROI and +1.79% fair-odds ROI in the
+test split; train −5.57% SP / +10.39% fair, validation −6.70% SP / +12.13%
+fair, all 18,660 races −9.72% SP / +8.50% fair. By year (SP): 2017 −8.2%,
+2018 +1.3%, 2019 −1.2%, 2020 −9.7%, 2021 −7.8%, 2022 −4.8%, 2023 −11.4%,
+2024 −5.5%, 2025 −13.8%, 2026 −33.8%. It picks more non-favourites and beats
+the old highest-prob pick on fair odds, but it is not a winning SP strategy and
+favourites still have the best fair-odds ROI (+7.96%). The selective ROI
+filter is the one rule that held up across train/val/test. The app therefore now:
 - shows **★ ROI filter qualifier** chip and **ROI FILTER** tag whenever a race
   meets the rule (selective — most races do not qualify);
 - shows **fair odds**, **EV at current odds** and **edge vs market** on runner
@@ -175,8 +183,10 @@ market), tie-broken by higher Chance% then shorter odds. It is tagged
 **VALUE PICK** on the runner and `◆ Value pick: ...` in the race pick summary.
 Earlier days (including the 10p bets already placed on 1 Jan 2027) keep the
 old **Chance pick** rule and tag so the bank/PP history stays accurate. The
-new Value pick is not in the 10-year backtest yet — the Backtest lab's
-“Chance % highest-prob pick (legacy)” card is the old rule.
+Value pick is backtested in `pct_model.json` / Backtest lab: test 25.77% win,
+−21.51% SP ROI, +1.79% fair-odds ROI (train/validation fair +10.39% / +12.13%,
+2026 SP −33.8%). The Backtest lab’s “Chance % highest-prob pick (legacy)” card
+remains the old rule for comparison.
 
 The old logistic score+market model remains in the Backtest lab for
 comparison.
@@ -254,9 +264,10 @@ box:
   meta, Timeform stars, last-run comment and racecard/Timeform remark.
 - **Weights editor**: edit fixed weights and tier ladders; live recalculation;
   localStorage per device; Default, Scale FORM 5 (3-2-1-0-0) and tuned presets.
-- **Backtest lab**: ROI filter vs Chance % model pick vs default/tuned box
-  weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
-  chance-model log loss/Brier vs market and weight changes.
+- **Backtest lab**: ROI filter vs Value pick vs legacy Chance % model pick vs
+  default/tuned box weights vs market favourite, SP ROI + fair-odds ROI,
+  Value pick splits and by year, ROI filter by year, chance-model
+  log loss/Brier vs market and weight changes.
 - **Daily bank card**: set a bank for each day (per-device, per-date), backing
   both Box and Chance/Value picks at a flat 10p per leg on Bet365 Position
   Payout returns, with rolling app bank, P/L split, pending legs and day
