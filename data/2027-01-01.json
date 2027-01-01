@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2027-01-01",
  "date_long": "Friday 1 January 2027",
- "generated_at": "2027-01-01T17:32:54+00:00",
+ "generated_at": "2027-01-01T18:03:22+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -9307,8 +9307,8 @@
     "score": 43,
     "market_rank": 3,
     "value_pick": true,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 1,
+    "today_result": "1st"
    },
    "market_fav": {
     "horse": "Bibendum",
@@ -9316,8 +9316,8 @@
     "odds": "13/8",
     "odds_dec": 2.625,
     "score": 31,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 2,
+    "today_result": "2nd"
    },
    "roi_filter": null,
    "runners": [
@@ -9405,8 +9405,8 @@
       "card_number": "card #5"
      },
      "score": 43,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "1st",
+     "today_pos": 1,
      "chance_pct": 13.74,
      "rank": 1,
      "is_favourite": false,
@@ -9493,8 +9493,8 @@
       "recent_form_5": "14786"
      },
      "score": 40,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "6th",
+     "today_pos": 6,
      "chance_pct": 17.09,
      "rank": 2,
      "is_favourite": false,
@@ -9584,8 +9584,8 @@
       "card_number": "card #1"
      },
      "score": 32,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "3rd",
+     "today_pos": 3,
      "chance_pct": 10.91,
      "rank": 3,
      "is_favourite": false,
@@ -9663,8 +9663,8 @@
       "card_number": "card #2"
      },
      "score": 31,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "2nd",
+     "today_pos": 2,
      "chance_pct": 34.25,
      "rank": 4,
      "is_favourite": true,
@@ -9742,8 +9742,8 @@
       "card_number": "card #4"
      },
      "score": 31,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "5th",
+     "today_pos": 5,
      "chance_pct": 9.04,
      "rank": 5,
      "is_favourite": false,
@@ -9805,8 +9805,8 @@
       "run_le_31": "27d"
      },
      "score": 19,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "4th",
+     "today_pos": 4,
      "chance_pct": 2.74,
      "rank": 6,
      "is_favourite": false,
