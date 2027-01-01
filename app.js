@@ -1043,7 +1043,7 @@ ${edgeHtml}
 <div class="rd-last">
   ${lr ? `<div class="rd-last-head">
     <b>${esc(lr.date || "")} · ${esc(lr.course || "")} ${esc(lr.distance || "")} · ${esc(lr.position != null ? ordinal(lr.position) || lr.position : "?")}${lr.class ? ` · Cl${esc(lr.class)}` : ""}</b>
-    ${lr.replay_id ? `<a class="replay-btn" href="${REPLAY_BASE}/replay/${encodeURIComponent(lr.replay_id)}?horse=${encodeURIComponent(r.horse || "")}" target="_blank" rel="noopener" title="Play this last run from the 1TB archive via Tailscale (Replay Room PIN may be asked once)">▶ Replay last run</a>` : ""}
+    ${lr.replay_id ? `<a class="replay-btn" href="watch.html?pk=${encodeURIComponent(lr.replay_id)}&horse=${encodeURIComponent(r.horse || "")}" target="_blank" rel="noopener" title="Play this last run from the 1TB archive via Tailscale (Yoda replay page; PIN may be asked once)">▶ Replay last run</a>` : ""}
   </div>
   <p>${esc(lr.comment || "No comment recorded.")}</p>` : `<p>No previous run recorded.</p>`}
 </div>

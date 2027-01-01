@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030712">
+<title>The Force — Opening replay</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#030712;color:#eaf2ff;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+body{display:grid;place-items:center;min-height:100vh;padding:22px;
+background:radial-gradient(700px 420px at 80% -10%,rgba(30,80,170,.38),transparent 62%),
+radial-gradient(640px 460px at 10% 100%,rgba(37,99,235,.22),transparent 65%),#030712}
+.box{max-width:420px;text-align:center}
+img{width:112px;height:112px;border-radius:26px;border:1px solid rgba(96,165,250,.6);
+box-shadow:0 0 38px rgba(59,130,246,.42),0 16px 36px rgba(0,0,0,.55);display:block;margin:0 auto 16px}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#7dd3fc}
+h1{margin:5px 0 4px;font-size:25px;letter-spacing:.04em;color:#fff}
+h1 span{color:#60a5fa}
+p{margin:8px 0 0;color:#9fb6d6;font-size:13px;line-height:1.5}
+a.btn{display:inline-flex;margin-top:16px;padding:10px 16px;border-radius:99px;border:1px solid rgba(96,165,250,.5);
+background:linear-gradient(135deg,rgba(30,90,180,.6),rgba(8,22,42,.85));color:#dbeafe;font-weight:800;font-size:13px;text-decoration:none}
+.spinner{width:26px;height:26px;margin:18px auto 0;border-radius:50%;border:3px solid rgba(96,165,250,.22);border-top-color:#60a5fa;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icons/icon-192.png" alt="The Force — Yoda with lightsaber">
+  <div class="kicker">The Force · Last run replay</div>
+  <h1>THE <span>FORCE</span></h1>
+  <p id="msg">Opening the replay from the 1TB archive…</p>
+  <div class="spinner" aria-hidden="true"></div>
+  <a class="btn" id="go" href="https://replay-room.tail4e283e.ts.net/" hidden>Open replay player</a>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var pk = String(p.get("pk") || "").replace(/\D/g, "");
+  var horse = p.get("horse") || "";
+  if(!pk){
+    document.getElementById("msg").textContent = "No replay race was given.";
+    return;
+  }
+  var target = "https://replay-room.tail4e283e.ts.net/replay/" + encodeURIComponent(pk) +
+               (horse ? "?horse=" + encodeURIComponent(horse) : "");
+  var go = document.getElementById("go");
+  go.href = target;
+  go.hidden = false;
+  setTimeout(function(){ location.replace(target); }, 60);
+})();
+</script>
+</body>
+</html>
