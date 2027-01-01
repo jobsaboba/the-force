@@ -161,6 +161,23 @@ lift is shown in the 29 + trainer stat tiles. The main screen defaults to
 **% Chance** ranking (toggle **Box pts**), and the big button on each runner
 shows their Chance% with box pts below; tap it to open the stat tiles.
 
+### Chance pick → Value pick (from 2 Jan 2027)
+
+Because Chance% starts from the market-implied probability (1/odds normalised)
+and the stat lifts are small, the highest-Chance% runner was the market
+favourite in **164 of 168 stored races (97.6%)** — only 4 were 2nd favourites.
+So the old **Chance pick** was essentially “the favourite with a small form
+nudge”.
+
+From **2 Jan 2027** the pick is the **Value pick**: the runner with the highest
+**Chance% − market-implied probability** (biggest edge the stats give over the
+market), tie-broken by higher Chance% then shorter odds. It is tagged
+**VALUE PICK** on the runner and `◆ Value pick: ...` in the race pick summary.
+Earlier days (including the 10p bets already placed on 1 Jan 2027) keep the
+old **Chance pick** rule and tag so the bank/PP history stays accurate. The
+new Value pick is not in the 10-year backtest yet — the Backtest lab's
+“Chance % highest-prob pick (legacy)” card is the old rule.
+
 The old logistic score+market model remains in the Backtest lab for
 comparison.
 
@@ -169,7 +186,8 @@ comparison.
 `data/tracker.json` aggregates picks across stored day files (last 15 days =
 156 races):
 - ROI filter qualifiers: 2/11 (18.2%), ROI −24.3% (tiny sample);
-- chance picks: 53/156 (34.0%), ROI −9.8%;
+- chance picks (highest Chance%, to 1 Jan 2027): 53/156 (34.0%), ROI −9.8%;
+  value picks (from 2 Jan 2027) start a separate record;
 - box picks: 42/156 (26.9%), ROI −3.8%;
 - non-favourite box picks: 19/95 (20.0%), ROI +3.0%;
 - market favourites: 53/156 (34.0%), ROI −10.8%.
@@ -187,10 +205,12 @@ box:
   day (`data/tracker.json` → `bank`). Latest: **£10.00 → £12.62 (+£2.62)**
   over 16 days: 312 settled legs, 24 pending on 1 Jan 2027, £33.60 staked
   (£31.20 settled) and £33.82 returned.
-- Each race backs **both** the **Box pick** and the **Chance pick** with a
-  **flat 10p stake per leg** — the actual stakes placed on Bet365. When both
-  picks are the same horse that race has **two 10p legs = 20p on the horse**
-  (and both BOX PICK and CHANCE PICK tags show on the runner).
+- Each race backs **both** the **Box pick** and the second pick with a
+  **flat 10p stake per leg** — the actual stakes placed on Bet365. Up to
+  1 Jan 2027 the second pick is the **Chance pick** (highest Chance%, usually
+  the favourite); from **2 Jan 2027** it is the **Value pick** (highest
+  Chance% − market implied). When both picks are the same horse that race has
+  **two 10p legs = 20p on the horse** (and both tags show on the runner).
 - Returns are **Bet365 Position Payout** returns: captured grids from
   `~/racing-scripts/pp_actual/<date>.json` (`the-force` scope first, then the
   default/main grid), otherwise the house 80% proxy
@@ -198,10 +218,10 @@ box:
   Captured actual PP currently covers 45 legs: 16/16 on 30 Dec 2026, 5/12 on
   31 Dec 2026 and all 24/24 pending legs on 1 Jan 2027 (all 19 picked horses
   from the 10p My Bets screenshots). The other 291 settled legs use proxy.
-- The **Box pick** and **Chance pick** chips on every race show **just the
-  horse name and its PP returns for a 10p stake** — e.g. `1st £0.52 · 2nd
-  £0.19 · 3rd £0.10` (4th when offered). Other details (score, %, fair odds,
-  EV, result) remain on the runner rows and in the stat-box breakdown.
+- The **Box pick** and **Chance pick / Value pick** chips on every race show
+  **just the horse name and its PP returns for a 10p stake** — e.g. `1st £0.52
+  · 2nd £0.19 · 3rd £0.10` (4th when offered). Other details (score, %, fair
+  odds, EV, result) remain on the runner rows and in the stat-box breakdown.
 - Entering a custom bank sets it **for that date only**, saved on this device
   (`theforce.bankOverrides.v1` in localStorage); stakes stay flat 10p per leg
   and returns/P/L are recalculated from the stored pick legs, with a Box pick
@@ -225,9 +245,10 @@ box:
   29-column matrix on screen. **Tap any Chance%/score box** to open the **29
   stat boxes + trainer-14d tile** for that runner (awarded boxes glow, missed
   boxes dim; each shows the runner-level win% for that stat, lift, points, label and reason).
-- **Pick summary**: Box pick, Chance pick with win% / fair odds / EV / VALUE or
-  NO VALUE, market favourite, ROI filter qualifier when applicable, result
-  badges.
+- **Pick summary**: Box pick and Chance/Value pick showing just horse name +
+  10p PP returns, market favourite, ROI filter qualifier when applicable.
+  Value pick (from 2 Jan 2027) = highest Chance% − market implied probability;
+  earlier days keep the Chance pick (highest Chance%).
 - **Runner breakdown modal**: all 29 stat boxes + trainer-14d tile with
   runner-level strike rates/lifts, FORCE chance / fair odds / EV panel, full
   meta, Timeform stars, last-run comment and racecard/Timeform remark.
@@ -237,9 +258,9 @@ box:
   weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
   chance-model log loss/Brier vs market and weight changes.
 - **Daily bank card**: set a bank for each day (per-device, per-date), backing
-  both Box and Chance picks at a flat 10p per leg on Bet365 Position Payout
-  returns, with rolling app bank, P/L split, pending legs and day race/horse/
-  pick counts. Box and Chance pick chips show the horse and its 10p PP returns
+  both Box and Chance/Value picks at a flat 10p per leg on Bet365 Position
+  Payout returns, with rolling app bank, P/L split, pending legs and day
+  race/horse/pick counts. Pick chips show the horse and its 10p PP returns
   (1st/2nd/3rd/4th).
 - **PWA**: manifest, service worker (blue theme cache v10), installable.
 

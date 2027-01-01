@@ -11,6 +11,7 @@
   const WEIGHT_KEY = "theforce.weights.v1";
   const BANK_KEY = "theforce.bankOverrides.v1";
   const BANK_UNIT = 0.10;
+  const VALUE_PICK_FROM = "2027-01-02";
   let bankMem = {};
   const DEFAULT_TIERS = {
     lifetime_aw_wins: [1, 2, 3, 4, 5],
@@ -299,16 +300,34 @@
     const allCats = (state.day && state.day.categories) || [];
     const runners = attachModel(prepRunners(race.runners, allCats));
     let modelPick = null;
+    const valueRule = String(state.date || "") >= VALUE_PICK_FROM;
     if (runners.some((r) => r.model_prob != null)) {
-      modelPick = [...runners].sort((a, b) => {
-        if (b.model_prob !== a.model_prob) return b.model_prob - a.model_prob;
-        const ao = a.odds_dec == null ? 9999 : Number(a.odds_dec);
-        const bo = b.odds_dec == null ? 9999 : Number(b.odds_dec);
-        return ao - bo;
-      })[0];
-      if (modelPick) modelPick.is_model_pick = true;
+      const oddsOf = (r) => r.odds_dec == null ? 9999 : Number(r.odds_dec);
+      const clothOf = (r) => Number(r.cloth || 99);
+      const sorted = [...runners];
+      if (valueRule) {
+        sorted.sort((a, b) => {
+          const ae = Number(a.edge == null ? -Infinity : a.edge);
+          const be = Number(b.edge == null ? -Infinity : b.edge);
+          if (be !== ae) return be - ae;
+          if (b.model_prob !== a.model_prob) return b.model_prob - a.model_prob;
+          if (oddsOf(a) !== oddsOf(b)) return oddsOf(a) - oddsOf(b);
+          return clothOf(a) - clothOf(b);
+        });
+      } else {
+        sorted.sort((a, b) => {
+          if (b.model_prob !== a.model_prob) return b.model_prob - a.model_prob;
+          if (oddsOf(a) !== oddsOf(b)) return oddsOf(a) - oddsOf(b);
+          return clothOf(a) - clothOf(b);
+        });
+      }
+      modelPick = sorted[0] || null;
+      if (modelPick) {
+        modelPick.is_model_pick = true;
+        modelPick.pick_rule = valueRule ? "value" : "chance";
+      }
     }
-    return { allCats, runners, modelPick };
+    return { allCats, runners, modelPick, valueRule };
   }
 
   /* ---------------- daily bank (per date, local override) ---------------- */
@@ -399,11 +418,12 @@
     const chance = b.chance || {};
     const plColor = (v) => Number(v) > 0 ? "up" : Number(v) < 0 ? "dn" : "";
     const dayLabel = day.date === todayISO() ? "today" : "day";
+    const pickWord = String(day.date || "") >= VALUE_PICK_FROM ? "Value" : "Chance";
     return `
 <section class="bankcard" aria-label="Rolling bank">
   <div class="bank-head">
     <div>
-      <div class="bank-label">${b.custom ? "My bank" : "Bank"} · Box + Chance picks · 10p each · Bet365 Position Payout</div>
+      <div class="bank-label">${b.custom ? "My bank" : "Bank"} · Box + ${pickWord} picks · 10p each · Bet365 Position Payout</div>
       <div class="bank-amount"><span>${money(open)}</span><i>→</i><b>${money(b.now)}</b></div>
     </div>
     <span class="bank-pl ${plCls}">${signedMoney(b.pl)} ${dayLabel}</span>
@@ -416,7 +436,7 @@
   </div>
   <div class="bank-note">${b.custom
     ? "Custom bank saved on this device for this date — flat 10p per pick, stakes and PP returns recalculated."
-    : "Using the app bank — flat 10p on both Box and Chance picks (same horse = 20p). Enter your own bank for this day on this device."}</div>
+    : `Using the app bank — flat 10p on both Box and ${pickWord} picks (same horse = 20p). Enter your own bank for this day on this device.`}</div>
   <div class="bank-chips">
     ${chip(`<b>10p</b> per pick`)}
     ${chip(`staked <b>${money(b.staked)}</b>`)}
@@ -426,7 +446,7 @@
     ${b.pending ? chip(`<b>${b.pending}</b> pending`) : ""}
     ${chip(`${b.races || 0} races · ${b.horses || 0} horses · ${b.picks || 0} picks`)}
     ${chip(`Box pick <b class="${plColor(box.pl)}">${signedMoney(box.pl || 0)}</b>`)}
-    ${chip(`Chance pick <b class="${plColor(chance.pl)}">${signedMoney(chance.pl || 0)}</b>`)}
+    ${chip(`${pickWord} pick <b class="${plColor(chance.pl)}">${signedMoney(chance.pl || 0)}</b>`)}
     ${b.start ? chip(`since ${esc(b.start)} · ${money(b.start_amt || 0)} start`) : ""}
   </div>
 </section>`;
@@ -649,6 +669,7 @@
     if (!t || !t.picks || !t.picks.settled) return "";
     const p = t.picks;
     const mp = t.model_picks || {};
+    const vp = t.value_chance_picks || {};
     const rf = t.roi_filter_picks || {};
     const v = t.value_picks || {};
     const f = t.market_favourites || {};
@@ -656,6 +677,9 @@
     const parts = [`<span class="t-title">★ TRACKER · DEFAULT WEIGHTS</span>`];
     if (rf.settled) {
       parts.push(`<span class="pill model"><b>★ ROI filter</b> <b>${rf.wins}/${rf.settled}</b> · ${fmtPct(rf.win_pct)} · P/L <b class="${pnlCls(rf.pnl)}">${signed(rf.pnl)}u</b> · ROI <b class="${pnlCls(rf.roi_pct)}">${signed(rf.roi_pct, 1)}%</b></span>`);
+    }
+    if (vp.settled) {
+      parts.push(`<span class="pill model"><b>Value pick</b> <b>${vp.wins}/${vp.settled}</b> · ${fmtPct(vp.win_pct)} · P/L <b class="${pnlCls(vp.pnl)}">${signed(vp.pnl)}u</b> · ROI <b class="${pnlCls(vp.roi_pct)}">${signed(vp.roi_pct, 1)}%</b></span>`);
     }
     if (mp.settled) {
       parts.push(`<span class="pill model"><b>Chance pick</b> <b>${mp.wins}/${mp.settled}</b> · ${fmtPct(mp.win_pct)} · P/L <b class="${pnlCls(mp.pnl)}">${signed(mp.pnl)}u</b> · ROI <b class="${pnlCls(mp.roi_pct)}">${signed(mp.roi_pct, 1)}%</b></span>`);
@@ -751,7 +775,7 @@
       const tags = [
         rfi && r.is_favourite ? `<span class="tag-roi">ROI FILTER</span>` : "",
         r.is_value ? `<span class="tag-value">VALUE</span>` : "",
-        r.is_model_pick ? `<span class="tag-model">CHANCE PICK</span>` : "",
+        r.is_model_pick ? `<span class="tag-model">${r.pick_rule === "value" ? "VALUE PICK" : "CHANCE PICK"}</span>` : "",
         r === boxPick ? `<span class="tag-box">BOX PICK</span>` : "",
         r.is_favourite ? `<span class="tag-fav">FAV</span>` : "",
         resultBadge(r),
@@ -789,7 +813,8 @@
     }
     if (modelPick) {
       const pp = ppReturnsHtml(chanceLeg);
-      pickBits.push(`<span class="pick-chip model">◆ Chance pick: <b>${esc(modelPick.horse)}</b>${pp ? ` · ${pp}` : ""}</span>`);
+      const pickLabel = modelPick.pick_rule === "value" ? "Value pick" : "Chance pick";
+      pickBits.push(`<span class="pick-chip model">◆ ${pickLabel}: <b>${esc(modelPick.horse)}</b>${pp ? ` · ${pp}` : ""}</span>`);
     }
     if (fav) {
       pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")}${favResult ? ` ${favResult}` : ""}</span>`);
@@ -865,7 +890,7 @@ ${tabs}
 </ul>
 <p>For graded categories, the header win% is the share of past winners who scored in that category at all: any prior AW win for <b>Lifetime AW wins</b>, top-5 market for <b>Market</b>, card 1–5 for <b>Card #</b>, and at least one win in the last five starts for <b>Form 5</b> (box points still vary by the runner's count/rank/finishes).</p>
 <h3>Probability pick &amp; edge</h3>
-<p>With default weights, a logistic model trained on historical runners converts each runner's box score, score gap/rank and market probability into a <b>win probability</b>, <b>fair odds</b>, <b>EV at current odds</b> and <b>edge vs the market</b>. The runner with the highest model probability is tagged <b>MODEL PICK</b> in each race; the highest-scoring box runner remains the <b>Box pick</b>. A runner gets the <b>VALUE</b> tag only when model probability × current odds gives EV ≥ 5% — otherwise it is marked <b>NO VALUE</b> and you should not feel forced to bet. The tracker shows the records separately. The probability layer uses default weights only.</p>
+<p>With default weights, each runner's <b>Chance%</b> starts from the market-implied probability (1/odds, normalised to 100% per race) and is adjusted by the stat lifts: Chance% ∝ market probability × Π(lift<sup>0.55</sup>). <b>Chance pick</b> (used up to 1 Jan 2027) was the runner with the highest Chance% — almost always the market favourite. From <b>2 Jan 2027</b> the pick is the <b>Value pick</b>: the runner with the highest <b>Chance% − market-implied probability</b> (biggest positive edge over the market), so it can be a non-favourite the stats rate above the market; it is tagged <b>VALUE PICK</b> (earlier days keep <b>CHANCE PICK</b>). The highest-scoring box runner remains the <b>Box pick</b>. A runner gets the separate <b>VALUE</b> tag only when Chance% × current odds gives EV ≥ 5% — otherwise it is marked <b>NO VALUE</b> and you should not feel forced to bet. The tracker shows the records separately. The probability layer uses default weights only.</p>
 <h3>ROI filter</h3>
 <p>The full 10-year study found one selective rule that beat SP across train, validation and test: <b>back the market favourite only when its decimal odds are 4.0–7.99, the race overround (sum of 1/odds) is under 1.20, and there are 7–12 runners.</b> When a race qualifies it gets the <b>★ ROI filter qualifier</b> chip and the favourite row gets the <b>ROI FILTER</b> tag. It is selective — most races do not qualify.</p>
 <h3>Tap a score box</h3>
@@ -1037,13 +1062,17 @@ ${r.commentary ? `<h3>Racecard / Timeform remark</h3><div class="rd-last"><p sty
   ${s.fair_roi_pct != null ? `<div class="bt-line">Fair-odds ROI <b class="${Number(s.fair_roi_pct) >= 0 ? "up" : "dn"}">${signed(s.fair_roi_pct || 0, 1)}%</b></div>` : ""}
 </div>`;
     const mp = t.model_picks || {};
+    const vp = t.value_chance_picks || {};
     const p = t.picks || {};
     const rf = t.roi_filter_picks || {};
     const v = t.value_picks || {};
     const f = t.market_favourites || {};
-    const active = (mp.settled ? mp : p);
-    const activeLabel = mp.settled ? "Chance pick" : "Box pick";
-    const activeHistory = (t.model_history && t.model_history.length ? t.model_history : t.history) || [];
+    const useValue = !!vp.settled;
+    const active = useValue ? vp : (mp.settled ? mp : p);
+    const activeLabel = useValue ? "Value pick" : (mp.settled ? "Chance pick" : "Box pick");
+    const activeHistory = (useValue
+      ? (t.value_chance_history || [])
+      : ((t.model_history && t.model_history.length ? t.model_history : t.history) || []));
     const sourceHistory = t.history || [];
     // cumulative P/L chart from by_day
     const byDay = active.by_day || [];
@@ -1095,10 +1124,11 @@ ${r.commentary ? `<h3>Racecard / Timeform remark</h3><div class="rd-last"><p sty
     els.modalBody.innerHTML = `
 <h2 id="modalTitle">Results &amp; ROI tracker</h2>
 ${tabs}
-<p>Default-weight selections across <b>${t.days_with_results || 0}</b> settled day${t.days_with_results === 1 ? "" : "s"} (<b>${t.races}</b> races). The <b>chance pick</b> is the runner with the highest FORCE % chance (market probability adjusted by each stat's historical strike-rate/lift); the <b>box pick</b> is the top box score. Flat 1u win stakes at recorded odds.</p>
+<p>Default-weight selections across <b>${t.days_with_results || 0}</b> settled day${t.days_with_results === 1 ? "" : "s"} (<b>${t.races}</b> races). The <b>chance pick</b> (up to 1 Jan 2027) is the runner with the highest FORCE % chance (market probability adjusted by each stat's historical strike-rate/lift). From <b>2 Jan 2027</b> the <b>value pick</b> is the runner with the highest <b>Chance% − market-implied probability</b> (biggest edge over the market). The <b>box pick</b> is the top box score. Flat 1u win stakes at recorded odds.</p>
 <div class="bt-grid">
   ${rf.settled ? card("ROI filter", rf, "tuned") : ""}
-  ${mp.settled ? card("Chance pick", mp) : ""}
+  ${vp.settled ? card("Value pick", vp) : ""}
+  ${mp.settled ? card("Chance pick (highest chance)", mp) : ""}
   ${card("Box pick", p)}
   ${card("Non-fav box pick", v)}
   ${card("Market favourite", f, "fav")}
@@ -1191,7 +1221,7 @@ ${tabs}
 <p>${esc(b.note || "Historical backtest on detailed races.")}</p>
 <div class="bt-grid">
   ${roiF.test && roiF.test.settled ? card("★ ROI filter (test split)", roiF.test, "tuned") : ""}
-  ${chanceStats && chanceStats.settled ? card("Chance % model pick", chanceStats) : ""}
+  ${chanceStats && chanceStats.settled ? card("Chance % highest-prob pick (legacy)", chanceStats) : ""}
   ${card("Default box weights", def)}
   ${card("Tuned box weights", tuned)}
   ${card("Market favourite baseline", fav, "fav")}
@@ -1204,7 +1234,7 @@ ${mdl.test_logloss != null ? `<p class="bt-meta"><b>Legacy score+market model:</
 <div class="preset-row">${tunedBtn}<button type="button" class="preset-btn" data-preset="default">Reset to default</button></div>
 ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
 <div class="legend-scroll"><table class="legend-table"><thead><tr><th>Category</th><th>Group</th><th>Default</th><th>Tuned</th><th>Δ</th></tr></thead><tbody>${weightsRows}</tbody></table></div>` : ""}
-<div class="note-box"><b>Reality check:</b> the full 10-year archive shows bookmaker SP has ~22% average overround, so every automatic strategy loses at SP. Fair-odds ROI removes that margin (exchange-style odds); the probability pick is roughly breakeven there, while favourites show a small positive bias. Do not force a bet: the app now tags <b>VALUE</b> only when model probability × current odds gives EV ≥ 5%. Market favourite baseline = backing the shortest-priced runner in every sampled race. Not a promise of future profit.</div>`;
+<div class="note-box"><b>Reality check:</b> the full 10-year archive shows bookmaker SP has ~22% average overround, so every automatic strategy loses at SP. Fair-odds ROI removes that margin (exchange-style odds); the highest-probability Chance% pick is roughly breakeven there, while favourites show a small positive bias. The new <b>Value pick</b> (highest Chance% − market implied, from 2 Jan 2027) is not in this 10-year backtest yet — the card above is the old highest-probability Chance% rule. Do not force a bet: the app tags <b>VALUE</b> only when model probability × current odds gives EV ≥ 5%. Market favourite baseline = backing the shortest-priced runner in every sampled race. Not a promise of future profit.</div>`;
   }
 
   /* ---------------- events ---------------- */

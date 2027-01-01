@@ -1,6 +1,6 @@
 {
   "app": "the-force",
-  "generated": "2027-01-01T11:55:58+00:00",
+  "generated": "2027-01-01T12:11:07+00:00",
   "model": "default weights",
   "days": 16,
   "days_with_results": 15,
@@ -536,6 +536,19 @@
         "pnl": 0.19
       }
     ]
+  },
+  "value_pick_from": "2027-01-02",
+  "value_chance_picks": {
+    "settled": 0,
+    "wins": 0,
+    "places": 0,
+    "win_pct": 0.0,
+    "place_pct": 0.0,
+    "staked": 0,
+    "returned": 0.0,
+    "pnl": 0.0,
+    "roi_pct": 0.0,
+    "by_day": []
   },
   "roi_filter_picks": {
     "settled": 11,
@@ -6546,6 +6559,7 @@
       "pnl": -1.0
     }
   ],
+  "value_chance_history": [],
   "roi_filter_history": [
     {
       "date": "2026-12-30",
@@ -6804,6 +6818,7 @@
         "races": 14,
         "picks": 28,
         "horses": 21,
+        "pick_rule": "chance",
         "box": {
           "staked": 1.4,
           "returned": 2.04,
@@ -7423,6 +7438,7 @@
         "races": 7,
         "picks": 14,
         "horses": 8,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.7,
           "returned": 0.41,
@@ -7760,6 +7776,7 @@
         "races": 20,
         "picks": 40,
         "horses": 32,
+        "pick_rule": "chance",
         "box": {
           "staked": 2.0,
           "returned": 2.5,
@@ -8637,6 +8654,7 @@
         "races": 12,
         "picks": 24,
         "horses": 17,
+        "pick_rule": "chance",
         "box": {
           "staked": 1.2,
           "returned": 1.97,
@@ -9172,6 +9190,7 @@
         "races": 20,
         "picks": 40,
         "horses": 37,
+        "pick_rule": "chance",
         "box": {
           "staked": 2.0,
           "returned": 1.19,
@@ -10047,6 +10066,7 @@
         "races": 15,
         "picks": 30,
         "horses": 24,
+        "pick_rule": "chance",
         "box": {
           "staked": 1.5,
           "returned": 1.12,
@@ -10716,6 +10736,7 @@
         "races": 7,
         "picks": 14,
         "horses": 13,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.7,
           "returned": 0.77,
@@ -11051,6 +11072,7 @@
         "races": 7,
         "picks": 14,
         "horses": 9,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.7,
           "returned": 0.88,
@@ -11384,6 +11406,7 @@
         "races": 8,
         "picks": 16,
         "horses": 13,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.8,
           "returned": 0.61,
@@ -11763,6 +11786,7 @@
         "races": 12,
         "picks": 24,
         "horses": 19,
+        "pick_rule": "chance",
         "box": {
           "staked": 1.2,
           "returned": 2.44,
@@ -12292,6 +12316,7 @@
         "races": 6,
         "picks": 12,
         "horses": 9,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.6,
           "returned": 0.61,
@@ -12589,6 +12614,7 @@
         "races": 7,
         "picks": 14,
         "horses": 14,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.7,
           "returned": 0.07,
@@ -12924,6 +12950,7 @@
         "races": 7,
         "picks": 14,
         "horses": 10,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.7,
           "returned": 1.08,
@@ -13253,6 +13280,7 @@
         "races": 8,
         "picks": 16,
         "horses": 14,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.8,
           "returned": 1.15,
@@ -13640,6 +13668,7 @@
         "races": 6,
         "picks": 12,
         "horses": 10,
+        "pick_rule": "chance",
         "box": {
           "staked": 0.6,
           "returned": 0.69,
@@ -13935,6 +13964,7 @@
         "races": 12,
         "picks": 24,
         "horses": 19,
+        "pick_rule": "chance",
         "box": {
           "staked": 1.2,
           "returned": 0.0,
