@@ -574,8 +574,18 @@
   }
   function registerSW() {
     if ("serviceWorker" in navigator) {
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (hadController && !reloaded) {
+          reloaded = true;
+          location.reload();
+        }
+      });
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+          .then((reg) => reg.update().catch(() => {}))
+          .catch(() => {});
       });
     }
   }
@@ -1267,7 +1277,13 @@ ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
       const d = adjacentDate(-1);
       if (d) loadDay(d);
     });
-    els.refresh.addEventListener("click", () => {
+    els.refresh.addEventListener("click", async () => {
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) await reg.update();
+        }
+      } catch (_) {}
       if (state.date) loadDay(state.date);
       else loadIndex();
     });
