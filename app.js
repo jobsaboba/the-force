@@ -12,6 +12,7 @@
   const BANK_KEY = "theforce.bankOverrides.v1";
   const BANK_UNIT = 0.10;
   const VALUE_PICK_FROM = "2027-01-02";
+  const REPLAY_BASE = "https://replay-room.tail4e283e.ts.net";
   let bankMem = {};
   const DEFAULT_TIERS = {
     lifetime_aw_wins: [1, 2, 3, 4, 5],
@@ -1040,7 +1041,10 @@ ${edgeHtml}
 </div>
 <h3>Last run</h3>
 <div class="rd-last">
-  ${lr ? `<b>${esc(lr.date || "")} · ${esc(lr.course || "")} ${esc(lr.distance || "")} · ${esc(lr.position != null ? ordinal(lr.position) || lr.position : "?")}${lr.class ? ` · Cl${esc(lr.class)}` : ""}</b>
+  ${lr ? `<div class="rd-last-head">
+    <b>${esc(lr.date || "")} · ${esc(lr.course || "")} ${esc(lr.distance || "")} · ${esc(lr.position != null ? ordinal(lr.position) || lr.position : "?")}${lr.class ? ` · Cl${esc(lr.class)}` : ""}</b>
+    ${lr.replay_id ? `<a class="replay-btn" href="${REPLAY_BASE}/replay/${encodeURIComponent(lr.replay_id)}?horse=${encodeURIComponent(r.horse || "")}" target="_blank" rel="noopener" title="Play this last run from the 1TB archive via Tailscale (Replay Room PIN may be asked once)">▶ Replay last run</a>` : ""}
+  </div>
   <p>${esc(lr.comment || "No comment recorded.")}</p>` : `<p>No previous run recorded.</p>`}
 </div>
 ${r.commentary ? `<h3>Racecard / Timeform remark</h3><div class="rd-last"><p style="margin-top:0">${esc(r.commentary)}</p></div>` : ""}
@@ -1194,12 +1198,13 @@ ${tabs}
       els.modalBody.innerHTML = `<h2 id="modalTitle">Backtest lab</h2>${tabs}<p>No backtest file yet. Run the backtest builder to generate <code>data/backtest.json</code>.</p>`;
       return;
     }
-    const card = (label, s, cls = "") => `
+    const card = (label, s, cls = "", pp = null) => `
 <div class="bt-card ${cls}">
   <div class="bt-label">${esc(label)}</div>
   <div class="bt-big">${fmtPct(s.win_pct)} <span>win</span></div>
   <div class="bt-line"><b>${s.wins}/${s.settled}</b> winners · places ${fmtPct(s.place_pct)}</div>
   <div class="bt-line">ROI at SP <b class="${Number(s.roi_pct) >= 0 ? "up" : "dn"}">${signed(s.roi_pct, 1)}%</b> · P/L ${signed(s.pnl)}u</div>
+  ${pp && pp.settled ? `<div class="bt-line">PP ROI <b class="${Number(pp.roi_pct) >= 0 ? "up" : "dn"}">${signed(pp.roi_pct, 1)}%</b> · PP P/L ${signed(pp.pnl)}u <span style="color:#8fa6c4">(proxy)</span></div>` : ""}
   ${s.fair_roi_pct != null ? `<div class="bt-line">Fair-odds ROI <b class="${Number(s.fair_roi_pct) >= 0 ? "up" : "dn"}">${signed(s.fair_roi_pct, 1)}%</b></div>` : ""}
 </div>`;
     const sample = b.sample || {};
@@ -1207,9 +1212,14 @@ ${tabs}
     const def = b.default || {};
     const fav = b.market_favourite || {};
     const pct = state.pctModel || null;
-    const chanceStats = pct && pct.eval ? pct.eval.chance_pick_test : null;
-    const valueStats = pct && pct.eval ? pct.eval.value_pick_test : null;
-    const valueByYear = (pct && pct.eval && pct.eval.value_pick_by_year) || [];
+    const ev = (pct && pct.eval) || {};
+    const chanceStats = ev.chance_pick_test || null;
+    const valueStats = ev.value_pick_test || null;
+    const valueByYear = ev.value_pick_by_year || [];
+    const valuePP = ev.value_pick_pp_test || null;
+    const chancePP = ev.chance_pick_pp_test || null;
+    const marketPP = ev.market_pick_pp_test || null;
+    const valuePPYear = ev.value_pick_pp_by_year || [];
     const roiF = b.roi_filter || {};
     const mdl = b.model || {};
     const tunedBtn = b.tuned_weights ? `<button type="button" class="preset-btn" data-preset="tuned">Apply tuned weights</button>` : "";
@@ -1223,23 +1233,24 @@ ${tabs}
 <p>${esc(b.note || "Historical backtest on detailed races.")}</p>
 <div class="bt-grid">
   ${roiF.test && roiF.test.settled ? card("★ ROI filter (test split)", roiF.test, "tuned") : ""}
-  ${valueStats && valueStats.settled ? card("Value pick (highest Chance% − market)", valueStats) : ""}
-  ${chanceStats && chanceStats.settled ? card("Chance % highest-prob pick (legacy)", chanceStats) : ""}
+  ${valueStats && valueStats.settled ? card("Value pick (highest Chance% − market)", valueStats, "", valuePP) : ""}
+  ${chanceStats && chanceStats.settled ? card("Chance % highest-prob pick (legacy)", chanceStats, "", chancePP) : ""}
   ${card("Default box weights", def)}
   ${card("Tuned box weights", tuned)}
-  ${card("Market favourite baseline", fav, "fav")}
+  ${card("Market favourite baseline", fav, "fav", marketPP)}
 </div>
 ${roiF.test && roiF.test.settled ? `<p class="bt-meta"><b>ROI filter rule:</b> ${esc(roiF.rule || "")} Test: <b>${roiF.test.wins}/${roiF.test.settled}</b> · win ${fmtPct(roiF.test.win_pct)} · ROI <b class="${Number(roiF.test.roi_pct) >= 0 ? "up" : "dn"}">${signed(roiF.test.roi_pct, 1)}%</b> · train ${signed((roiF.train || {}).roi_pct || 0, 1)}% (${(roiF.train || {}).settled || 0} bets) · validation ${signed((roiF.val || {}).roi_pct || 0, 1)}% (${(roiF.val || {}).settled || 0} bets).</p>` : ""}
 ${roiF.by_year && roiF.by_year.length ? `<p class="bt-meta"><b>ROI filter by year:</b> ${roiF.by_year.map((x) => `${x.year}: ${signed(x.roi_pct, 1)}% (${x.settled})`).join(" · ")}</p>` : ""}
-${valueByYear.length ? `<p class="bt-meta"><b>Value pick by year (SP ROI):</b> ${valueByYear.filter((x) => x.settled >= 20).map((x) => `${x.year}: ${signed(x.roi_pct, 1)}% (${x.settled})`).join(" · ")}</p>` : ""}
-${valueStats && valueStats.settled && pct && pct.eval && pct.eval.value_pick_train ? `<p class="bt-meta"><b>Value pick splits:</b> train ${signed(pct.eval.value_pick_train.roi_pct, 1)}% SP / ${signed(pct.eval.value_pick_train.fair_roi_pct, 1)}% fair (${pct.eval.value_pick_train.settled}) · validation ${signed((pct.eval.value_pick_val || {}).roi_pct || 0, 1)}% SP / ${signed((pct.eval.value_pick_val || {}).fair_roi_pct || 0, 1)}% fair (${(pct.eval.value_pick_val || {}).settled || 0}) · test ${signed(valueStats.roi_pct, 1)}% SP / ${signed(valueStats.fair_roi_pct, 1)}% fair (${valueStats.settled}).</p>` : ""}
+${valuePPYear.length ? `<p class="bt-meta"><b>Value pick by year — PP ROI:</b> ${valuePPYear.filter((x) => x.settled >= 20).map((x) => `${x.year}: ${signed(x.roi_pct, 1)}% (${x.settled})`).join(" · ")}</p>` : ""}
+${valueByYear.length ? `<p class="bt-meta"><b>Value pick by year — SP ROI:</b> ${valueByYear.filter((x) => x.settled >= 20).map((x) => `${x.year}: ${signed(x.roi_pct, 1)}% (${x.settled})`).join(" · ")}</p>` : ""}
+${valueStats && valueStats.settled && ev.value_pick_train ? `<p class="bt-meta"><b>Value pick splits (SP / fair / PP proxy):</b> train ${signed(ev.value_pick_train.roi_pct, 1)}% / ${signed(ev.value_pick_train.fair_roi_pct, 1)}% / ${signed((ev.value_pick_pp_train || {}).roi_pct || 0, 1)}% (${ev.value_pick_train.settled}) · validation ${signed((ev.value_pick_val || {}).roi_pct || 0, 1)}% / ${signed((ev.value_pick_val || {}).fair_roi_pct || 0, 1)}% / ${signed((ev.value_pick_pp_val || {}).roi_pct || 0, 1)}% (${(ev.value_pick_val || {}).settled || 0}) · test ${signed(valueStats.roi_pct, 1)}% / ${signed(valueStats.fair_roi_pct, 1)}% / ${signed((valuePP || {}).roi_pct || 0, 1)}% (${valueStats.settled}).</p>` : ""}
 <p class="bt-meta"><b>Sample:</b> ${sample.races || 0} races · ${sample.runners || 0} runners · ${esc(sample.date_min || "")} → ${esc(sample.date_max || "")}${sample.coverage_note ? ` · ${esc(sample.coverage_note)}` : ""}</p>
 ${pct && pct.eval ? `<p class="bt-meta"><b>Chance % model:</b> market implied probability adjusted by each stat's historical strike-rate/lift (alpha ${pct.alpha}). Out-of-sample test log loss <b>${pct.eval.test_model_logloss}</b> vs market <b>${pct.eval.test_market_logloss}</b> · Brier <b>${pct.eval.test_model_brier}</b> vs market <b>${pct.eval.test_market_brier}</b>. Every stat analysed separately: fav ${(((pct.factors || {}).market_rank || {}).levels || {})["1"]?.win_pct ?? "—"}% win, 2nd fav ${(((pct.factors || {}).market_rank || {}).levels || {})["2"]?.win_pct ?? "—"}%; in-form trainer 2+ wins last 14d ${pct.derived && pct.derived.trainer_2wins_14d ? pct.derived.trainer_2wins_14d.win_pct : "—"}%.</p>` : ""}
 ${mdl.test_logloss != null ? `<p class="bt-meta"><b>Legacy score+market model:</b> test log loss <b>${mdl.test_logloss}</b> vs market <b>${mdl.market_logloss}</b>.</p>` : ""}
 <div class="preset-row">${tunedBtn}<button type="button" class="preset-btn" data-preset="default">Reset to default</button></div>
 ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
 <div class="legend-scroll"><table class="legend-table"><thead><tr><th>Category</th><th>Group</th><th>Default</th><th>Tuned</th><th>Δ</th></tr></thead><tbody>${weightsRows}</tbody></table></div>` : ""}
-<div class="note-box"><b>Reality check:</b> the full 10-year archive shows bookmaker SP has ~22% average overround, so every automatic strategy loses at SP. The <b>Value pick</b> (highest Chance% − market implied, from 2 Jan 2027) wins less often than the favourite (25.8% vs 32.1% in the 4,661-race test split) but its fair-odds ROI is better than the old Chance% pick (+1.8% vs −0.2%); it still loses −21.5% at SP in the test split — positive in train/validation fair odds, negative in 2026 (−33.8% at SP). Fair-odds ROI removes the bookmaker margin (exchange-style odds); favourites still show the best fair-odds result (+8.0%). Do not force a bet: the app tags <b>VALUE</b> only when model probability × current odds gives EV ≥ 5%. Market favourite baseline = backing the shortest-priced runner in every sampled race. Not a promise of future profit.</div>`;
+<div class="note-box"><b>Reality check:</b> SP ROI is win-only at Bet365 SP (≈22% overround). The bets actually placed in The Force are <b>Position Payout</b> (1st, 2nd, 3rd/4th all pay), so the <b>PP ROI (proxy)</b> lines are the relevant ones. On the 10-year Position Payout proxy (80% of win for 1st + standard PP places), the <b>Value pick</b> scores train <b>${signed((ev.value_pick_pp_train || {}).roi_pct || 0, 1)}%</b>, validation <b>${signed((ev.value_pick_pp_val || {}).roi_pct || 0, 1)}%</b>, test <b>${signed((valuePP || {}).roi_pct || 0, 1)}%</b>, all 18,660 races <b>${signed((ev.value_pick_pp_all || {}).roi_pct || 0, 1)}%</b> — much better than the SP figures (test SP ${signed((valueStats || {}).roi_pct || 0, 1)}%). Test split: Value pick PP ${signed((valuePP || {}).roi_pct || 0, 1)}%, old Chance% pick PP ${signed((chancePP || {}).roi_pct || 0, 1)}%, market favourite PP ${signed((marketPP || {}).roi_pct || 0, 1)}%. PP proxy is not a promise of captured Bet365 prices; 2026 was negative. Do not force a bet: the app tags <b>VALUE</b> only when model probability × current odds gives EV ≥ 5%. Market favourite baseline = backing the shortest-priced runner in every sampled race. Not a promise of future profit.</div>`;
   }
 
   /* ---------------- events ---------------- */

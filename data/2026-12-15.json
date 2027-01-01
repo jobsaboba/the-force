@@ -722,7 +722,8 @@
       "distance": "",
       "position": 2,
       "class": "5",
-      "comment": "Led, pushed along over 2f out and soon joined for sustained duel thereafter, ridden over 1f out, no extra closing stages"
+      "comment": "Led, pushed along over 2f out and soon joined for sustained duel thereafter, ridden over 1f out, no extra closing stages",
+      "replay_id": 40
      },
      "boxes": {
       "cd_winner": 5,
@@ -799,7 +800,8 @@
       "distance": "",
       "position": 3,
       "class": "5",
-      "comment": "Held up towards rear, switched right and headway over 1f out, kept on inside final furlong, went third towards finish"
+      "comment": "Held up towards rear, switched right and headway over 1f out, kept on inside final furlong, went third towards finish",
+      "replay_id": 826
      },
      "boxes": {
       "cd_winner": 5,
@@ -882,7 +884,8 @@
       "distance": "1m 13y",
       "position": 9,
       "class": "4",
-      "comment": "Mid-division, pushed along 2f out, no response"
+      "comment": "Mid-division, pushed along 2f out, no response",
+      "replay_id": 41
      },
      "boxes": {
       "market_rank": 1,
@@ -953,7 +956,8 @@
       "distance": "1m 142y",
       "position": 6,
       "class": "5",
-      "comment": "Slowly into stride, towards rear, headway over 2f out, ridden over 1f out, staying on when not clear run inside final furlong, switched right last 110yds, kept on near finish"
+      "comment": "Slowly into stride, towards rear, headway over 2f out, ridden over 1f out, staying on when not clear run inside final furlong, switched right last 110yds, kept on near finish",
+      "replay_id": 858
      },
      "boxes": {
       "cd_winner": 5,
@@ -1018,7 +1022,8 @@
       "distance": "1m 2f 219y",
       "position": 8,
       "class": "5",
-      "comment": "Midfield, ridden and headway over 2f out, no further impression over 1f out"
+      "comment": "Midfield, ridden and headway over 2f out, no further impression over 1f out",
+      "replay_id": 882
      },
      "boxes": {
       "dropped_distance": 3,
@@ -1086,7 +1091,8 @@
       "distance": "7f 36y",
       "position": 11,
       "class": "4",
-      "comment": "Chased leaders, drifted right final bend, soon weakened"
+      "comment": "Chased leaders, drifted right final bend, soon weakened",
+      "replay_id": 23
      },
      "boxes": {
       "claimer": 2,
@@ -1149,7 +1155,8 @@
       "distance": "1m",
       "position": 2,
       "class": "5",
-      "comment": "Missed break, midfield, headway 2f out, ridden over 1f out, went second final 50yds"
+      "comment": "Missed break, midfield, headway 2f out, ridden over 1f out, went second final 50yds",
+      "replay_id": 604
      },
      "boxes": {
       "market_rank": 3,
@@ -1258,7 +1265,8 @@
       "distance": "",
       "position": 8,
       "class": "5",
-      "comment": "Front mid-division, pushed along 2f out, badly hampered over 1f out, not recover"
+      "comment": "Front mid-division, pushed along 2f out, badly hampered over 1f out, not recover",
+      "replay_id": 2
      },
      "boxes": {
       "cd_winner": 5,
@@ -1341,7 +1349,8 @@
       "distance": "",
       "position": 9,
       "class": "4",
-      "comment": "Not much room start, never better than mid-division"
+      "comment": "Not much room start, never better than mid-division",
+      "replay_id": 23
      },
      "boxes": {
       "distance_winner": 3,
@@ -1496,7 +1505,8 @@
       "distance": "6f",
       "position": 4,
       "class": "5",
-      "comment": "Towards rear, pushed along 3f out, headway into fourth inside final furlong, not reach leaders"
+      "comment": "Towards rear, pushed along 3f out, headway into fourth inside final furlong, not reach leaders",
+      "replay_id": 46
      },
      "boxes": {
       "top_weight": 2,
@@ -1563,7 +1573,8 @@
       "distance": "7f 14y",
       "position": 13,
       "class": "5",
-      "comment": "Wore red hood to post, in rear, always behind"
+      "comment": "Wore red hood to post, in rear, always behind",
+      "replay_id": 677
      },
      "boxes": {
       "market_rank": 5,
@@ -1626,7 +1637,8 @@
       "distance": "1m 13y",
       "position": 10,
       "class": "4",
-      "comment": "Refused to settle, raced keenly in rear, tailed off 1f out"
+      "comment": "Refused to settle, raced keenly in rear, tailed off 1f out",
+      "replay_id": 41
      },
      "boxes": {
       "top_weight": 2,
@@ -1691,7 +1703,8 @@
       "distance": "1m 13y",
       "position": 11,
       "class": "5",
-      "comment": "Towards rear, never showed"
+      "comment": "Towards rear, never showed",
+      "replay_id": 40
      },
      "boxes": {
       "dropped_distance": 3,
@@ -1753,7 +1766,8 @@
       "distance": "1m 13y",
       "position": 12,
       "class": "5",
-      "comment": "Tracked front pair, pushed along well over 3f out, dropped away tamely well over 1f out"
+      "comment": "Tracked front pair, pushed along well over 3f out, dropped away tamely well over 1f out",
+      "replay_id": 40
      },
      "boxes": {
       "claimer": 2,
@@ -1818,7 +1832,8 @@
       "distance": "7f",
       "position": 4,
       "class": "5",
-      "comment": "Chased leaders, ridden over 1f out, weakened inside final furlong"
+      "comment": "Chased leaders, ridden over 1f out, weakened inside final furlong",
+      "replay_id": 888
      },
      "boxes": {
       "mark_drop": 3,
@@ -1986,7 +2001,8 @@
       "distance": "",
       "position": 3,
       "class": "6",
-      "comment": "Mid-division, not clear run over 2f out, headway and switched left over 1f out, went third final furlong, kept on"
+      "comment": "Mid-division, not clear run over 2f out, headway and switched left over 1f out, went third final furlong, kept on",
+      "replay_id": 889
      },
      "boxes": {
       "distance_winner": 3,
@@ -2138,7 +2154,8 @@
       "distance": "",
       "position": 3,
       "class": "6",
-      "comment": "Wore red hood to post, tracked leaders, pushed along and led well over 1f out, ridden 1f out, headed final 110yds and no extra"
+      "comment": "Wore red hood to post, tracked leaders, pushed along and led well over 1f out, ridden 1f out, headed final 110yds and no extra",
+      "replay_id": 15
      },
      "boxes": {
       "cd_winner": 5,
@@ -2213,7 +2230,8 @@
       "distance": "",
       "position": 10,
       "class": "6",
-      "comment": "Always towards rear"
+      "comment": "Always towards rear",
+      "replay_id": 693
      },
      "boxes": {
       "cd_winner": 5,
@@ -2287,7 +2305,8 @@
       "distance": "",
       "position": 7,
       "class": "6",
-      "comment": "Held up towards rear, stayed on inside final 110 yards, never dangerous"
+      "comment": "Held up towards rear, stayed on inside final 110 yards, never dangerous",
+      "replay_id": 885
      },
      "boxes": {
       "cd_winner": 5,
@@ -2358,7 +2377,8 @@
       "distance": "",
       "position": 10,
       "class": "6",
-      "comment": "Prominent, raced freely, pushed along over 2f out and gradually faded"
+      "comment": "Prominent, raced freely, pushed along over 2f out and gradually faded",
+      "replay_id": 44
      },
      "boxes": {
       "cd_winner": 5,
@@ -2498,7 +2518,8 @@
       "distance": "",
       "position": 8,
       "class": "6",
-      "comment": "Awkward start and slowly away, always behind"
+      "comment": "Awkward start and slowly away, always behind",
+      "replay_id": 9
      },
      "boxes": {
       "distance_winner": 3,
@@ -2628,7 +2649,8 @@
       "distance": "",
       "position": 4,
       "class": "6",
-      "comment": "Mid-division, raced keenly, pushed along well over 1f out, ran on final 110yds, never threatened"
+      "comment": "Mid-division, raced keenly, pushed along well over 1f out, ran on final 110yds, never threatened",
+      "replay_id": 863
      },
      "boxes": {
       "distance_winner": 3,
@@ -2697,7 +2719,8 @@
       "distance": "6f 20y",
       "position": 8,
       "class": "6",
-      "comment": "Dwelt, in rear, pushed along well over 1f out, never on terms"
+      "comment": "Dwelt, in rear, pushed along well over 1f out, never on terms",
+      "replay_id": 823
      },
      "boxes": {
       "run_le_31": 1,
@@ -2801,7 +2824,8 @@
       "distance": "",
       "position": 3,
       "class": "6",
-      "comment": "Mid-division, not clear run and switched right over 1f out, soon pushed along and stayed on well, nearest finish"
+      "comment": "Mid-division, not clear run and switched right over 1f out, soon pushed along and stayed on well, nearest finish",
+      "replay_id": 823
      },
      "boxes": {
       "cd_winner": 5,
@@ -2884,7 +2908,8 @@
       "distance": "",
       "position": 11,
       "class": "6",
-      "comment": "Slowly away, held up towards rear, some headway over 1f out, soon weakened"
+      "comment": "Slowly away, held up towards rear, some headway over 1f out, soon weakened",
+      "replay_id": 12
      },
      "boxes": {
       "distance_winner": 3,
@@ -2962,7 +2987,8 @@
       "distance": "",
       "position": 8,
       "class": "6",
-      "comment": "Awkward start, midfield, ridden and headway over 1f out, kept on same pace inside final furlong, no extra near finish"
+      "comment": "Awkward start, midfield, ridden and headway over 1f out, kept on same pace inside final furlong, no extra near finish",
+      "replay_id": 855
      },
      "boxes": {
       "cd_winner": 5,
@@ -3037,7 +3063,8 @@
       "distance": "",
       "position": 7,
       "class": "6",
-      "comment": "Chased leaders on inside, ridden over 2f out, weakened inside final furlong"
+      "comment": "Chased leaders on inside, ridden over 2f out, weakened inside final furlong",
+      "replay_id": 889
      },
      "boxes": {
       "cd_winner": 5,
@@ -3111,7 +3138,8 @@
       "distance": "7f 14y",
       "position": 8,
       "class": "6",
-      "comment": "Front mid-division, closer halfway, pushed along 2f out and faded"
+      "comment": "Front mid-division, closer halfway, pushed along 2f out and faded",
+      "replay_id": 878
      },
      "boxes": {
       "distance_winner": 3,
@@ -3170,7 +3198,8 @@
       "distance": "7f 14y",
       "position": 9,
       "class": "6",
-      "comment": "Chased leaders on outer, pushed along well over 2f out, faded well over 1f out"
+      "comment": "Chased leaders on outer, pushed along well over 2f out, faded well over 1f out",
+      "replay_id": 44
      },
      "boxes": {
       "market_rank": 4,
@@ -3292,7 +3321,8 @@
       "distance": "7f 14y",
       "position": 8,
       "class": "6",
-      "comment": "Held up in mid-division, weakened over 1f out, eased"
+      "comment": "Held up in mid-division, weakened over 1f out, eased",
+      "replay_id": 31
      },
      "boxes": {
       "mark_drop": 3,
@@ -3406,7 +3436,8 @@
       "distance": "7f 14y",
       "position": 3,
       "class": "6",
-      "comment": "Wore hood to post, towards rear, pushed along and headway over 2f out, kept on same pace inside final furlong"
+      "comment": "Wore hood to post, towards rear, pushed along and headway over 2f out, kept on same pace inside final furlong",
+      "replay_id": 682
      },
      "boxes": {
       "market_rank": 2,
@@ -3461,7 +3492,8 @@
       "distance": "5f",
       "position": 5,
       "class": "6",
-      "comment": "Held up behind leaders, ridden and headway to chase winner 2f out, no extra inside final furlong"
+      "comment": "Held up behind leaders, ridden and headway to chase winner 2f out, no extra inside final furlong",
+      "replay_id": 651
      },
      "boxes": {
       "recent_form_5": 1
@@ -3568,7 +3600,8 @@
       "distance": "",
       "position": 6,
       "class": "6",
-      "comment": "Held up behind leaders, ridden over 1f out, no extra final furlong"
+      "comment": "Held up behind leaders, ridden over 1f out, no extra final furlong",
+      "replay_id": 693
      },
      "boxes": {
       "cd_winner": 5,
@@ -3652,7 +3685,8 @@
       "distance": "",
       "position": 2,
       "class": "6",
-      "comment": "Chased leaders, went second over 1f out, no impression on winner inside final furlong, kept on"
+      "comment": "Chased leaders, went second over 1f out, no impression on winner inside final furlong, kept on",
+      "replay_id": 885
      },
      "boxes": {
       "cd_winner": 5,
@@ -3720,7 +3754,8 @@
       "distance": "",
       "position": 6,
       "class": "6",
-      "comment": "Went right start, rear of midfield, ridden and headway over 1f out, plugged on inside final furlong"
+      "comment": "Went right start, rear of midfield, ridden and headway over 1f out, plugged on inside final furlong",
+      "replay_id": 746
      },
      "boxes": {
       "cd_winner": 5,
@@ -3801,7 +3836,8 @@
       "distance": "",
       "position": 7,
       "class": "6",
-      "comment": "Chased leaders, ridden 2f out, no extra inside final furlong"
+      "comment": "Chased leaders, ridden 2f out, no extra inside final furlong",
+      "replay_id": 866
      },
      "boxes": {
       "cd_winner": 5,
@@ -3878,7 +3914,8 @@
       "distance": "",
       "position": 6,
       "class": "6",
-      "comment": "Held up in rear, headway when bit short of room over 1f out, never dangerous"
+      "comment": "Held up in rear, headway when bit short of room over 1f out, never dangerous",
+      "replay_id": 9
      },
      "boxes": {
       "course_winner": 3,
@@ -3937,7 +3974,8 @@
       "distance": "1m",
       "position": 10,
       "class": "6",
-      "comment": "Chased leader, ridden over 2f out, weakened quickly over 1f out"
+      "comment": "Chased leader, ridden over 2f out, weakened quickly over 1f out",
+      "replay_id": 106
      },
      "boxes": {
       "dropped_distance": 3,
@@ -3996,7 +4034,8 @@
       "distance": "6f",
       "position": 10,
       "class": "6",
-      "comment": "Awkward start, always in rear"
+      "comment": "Awkward start, always in rear",
+      "replay_id": 595
      },
      "boxes": {
       "course_winner": 3,
@@ -4056,7 +4095,8 @@
       "distance": "7f 14y",
       "position": 10,
       "class": "6",
-      "comment": "Steadied start to race in rear, ridden 2f out, brief headway on wide outside over 1f out, soon beaten and weakened 1f out"
+      "comment": "Steadied start to race in rear, ridden 2f out, brief headway on wide outside over 1f out, soon beaten and weakened 1f out",
+      "replay_id": 817
      },
      "boxes": {
       "market_rank": 2,
@@ -4118,7 +4158,8 @@
       "distance": "5f 21y",
       "position": 4,
       "class": "6",
-      "comment": "Mid-division, switched left and headway over 1f out, went second final furlong, held by winner, lost second and no extra towards finish"
+      "comment": "Mid-division, switched left and headway over 1f out, went second final furlong, held by winner, lost second and no extra towards finish",
+      "replay_id": 9
      },
      "boxes": {
       "run_le_21": 2,
@@ -4173,7 +4214,8 @@
       "distance": "5f 21y",
       "position": 9,
       "class": "6",
-      "comment": "Soon pushed along towards rear, ridden and lost touch over 2f out"
+      "comment": "Soon pushed along towards rear, ridden and lost touch over 2f out",
+      "replay_id": 697
      },
      "boxes": {
       "mark_drop": 3
@@ -4278,7 +4320,8 @@
       "distance": "",
       "position": 3,
       "class": "6",
-      "comment": "Tracked front pair, waiting for gap 2f out, soon angled right home turn and pushed along over 1f out, kept on same pace"
+      "comment": "Tracked front pair, waiting for gap 2f out, soon angled right home turn and pushed along over 1f out, kept on same pace",
+      "replay_id": 819
      },
      "boxes": {
       "cd_winner": 5,
@@ -4358,7 +4401,8 @@
       "distance": "",
       "position": 6,
       "class": "6",
-      "comment": "Midfield, shaken up over 2f out, kept on same pace inside final furlong"
+      "comment": "Midfield, shaken up over 2f out, kept on same pace inside final furlong",
+      "replay_id": 892
      },
      "boxes": {
       "cd_winner": 5,
@@ -4442,7 +4486,8 @@
       "distance": "1m 142y",
       "position": 1,
       "class": "6",
-      "comment": "Mid-division, improved over 3f out, pushed along in third over 1f out, stayed on and led narrowly 110yds out, just prevailed"
+      "comment": "Mid-division, improved over 3f out, pushed along in third over 1f out, stayed on and led narrowly 110yds out, just prevailed",
+      "replay_id": 819
      },
      "boxes": {
       "cd_winner": 5,
@@ -4512,7 +4557,8 @@
       "distance": "1m 142y",
       "position": 2,
       "class": "6",
-      "comment": "Edged left and bumped start, in rear, not clear run over 2f out, closed and switched right final bend, led entering final furlong, soon headed, no impression on winner towards finish"
+      "comment": "Edged left and bumped start, in rear, not clear run over 2f out, closed and switched right final bend, led entering final furlong, soon headed, no impression on winner towards finish",
+      "replay_id": 132
      },
      "boxes": {
       "market_rank": 3,
@@ -4583,7 +4629,8 @@
       "distance": "",
       "position": 12,
       "class": "6",
-      "comment": "Midfield, ridden over 2f out, soon weakened"
+      "comment": "Midfield, ridden over 2f out, soon weakened",
+      "replay_id": 722
      },
      "boxes": {
       "cd_winner": 5,
@@ -4655,7 +4702,8 @@
       "distance": "",
       "position": 12,
       "class": "6",
-      "comment": "Slowly away, always towards rear"
+      "comment": "Slowly away, always towards rear",
+      "replay_id": 892
      },
      "boxes": {
       "cd_winner": 5,
@@ -4730,7 +4778,8 @@
       "distance": "1m 142y",
       "position": 2,
       "class": "6",
-      "comment": "Took keen hold, prominent, led over 1f out, soon hung left, headed inside final furlong, no impression on winner towards finish"
+      "comment": "Took keen hold, prominent, led over 1f out, soon hung left, headed inside final furlong, no impression on winner towards finish",
+      "replay_id": 12
      },
      "boxes": {
       "market_rank": 2,
@@ -4860,7 +4909,8 @@
       "distance": "1m 1f 104y",
       "position": 9,
       "class": "6",
-      "comment": "Prominent on inside, outpaced over 2f out, weakened inside final furlong"
+      "comment": "Prominent on inside, outpaced over 2f out, weakened inside final furlong",
+      "replay_id": 14
      },
      "boxes": {
       "dropped_distance": 3,
@@ -4983,7 +5033,8 @@
       "distance": "1m 1f 104y",
       "position": 5,
       "class": "6",
-      "comment": "Led, headed over 2f out, weakened final 110 yards"
+      "comment": "Led, headed over 2f out, weakened final 110 yards",
+      "replay_id": 14
      },
      "boxes": {
       "dropped_distance": 3,
@@ -5045,7 +5096,8 @@
       "distance": "1m 142y",
       "position": 6,
       "class": "6",
-      "comment": "Mid-division, headway over 1f out, weakened inside final furlong"
+      "comment": "Mid-division, headway over 1f out, weakened inside final furlong",
+      "replay_id": 12
      },
      "boxes": {
       "run_le_21": 2,
@@ -5149,7 +5201,8 @@
       "distance": "",
       "position": 2,
       "class": "6",
-      "comment": "Prominent early, tracked leaders, led over 2f out, headed inside final furlong, kept on"
+      "comment": "Prominent early, tracked leaders, led over 2f out, headed inside final furlong, kept on",
+      "replay_id": 884
      },
      "boxes": {
       "lifetime_aw_wins": 1,
@@ -5236,7 +5289,8 @@
       "distance": "",
       "position": 7,
       "class": "6",
-      "comment": "Midfield, ridden over 2f out, kept on same pace over 1f out"
+      "comment": "Midfield, ridden over 2f out, kept on same pace over 1f out",
+      "replay_id": 54
      },
      "boxes": {
       "course_winner": 3,
@@ -5316,7 +5370,8 @@
       "distance": "1m 6f 21y",
       "position": 4,
       "class": "6",
-      "comment": "Prominent, ridden over 2f out, headway to lead inside final furlong, soon headed and weakened, lost two places close home"
+      "comment": "Prominent, ridden over 2f out, headway to lead inside final furlong, soon headed and weakened, lost two places close home",
+      "replay_id": 710
      },
      "boxes": {
       "cd_winner": 5,
@@ -5380,7 +5435,8 @@
       "distance": "1m 6f 21y",
       "position": 6,
       "class": "5",
-      "comment": "Rear mid-division, pushed along 2f out, never on terms"
+      "comment": "Rear mid-division, pushed along 2f out, never on terms",
+      "replay_id": 39
      },
      "boxes": {
       "claimer": 2,
@@ -5445,7 +5501,8 @@
       "distance": "1m 4f 51y",
       "position": 2,
       "class": "6",
-      "comment": "Prominent, ridden over 2f out, headway to lead inside final furlong, kept on but headed post, just denied"
+      "comment": "Prominent, ridden over 2f out, headway to lead inside final furlong, kept on but headed post, just denied",
+      "replay_id": 84
      },
      "boxes": {
       "market_rank": 3,
@@ -5515,7 +5572,8 @@
       "distance": "1m 4f 51y",
       "position": 3,
       "class": "6",
-      "comment": "Mid-division, effort on outside final bend, went third inside final furlong, kept on, held by front pair"
+      "comment": "Mid-division, effort on outside final bend, went third inside final furlong, kept on, held by front pair",
+      "replay_id": 98
      },
      "boxes": {
       "claimer": 2,
@@ -5642,7 +5700,8 @@
       "distance": "1m 142y",
       "position": 8,
       "class": "6",
-      "comment": "Mid-division, lost place 5f out, well beaten final 2f"
+      "comment": "Mid-division, lost place 5f out, well beaten final 2f",
+      "replay_id": 19
      },
      "boxes": {
       "claimer": 2,
@@ -5705,7 +5764,8 @@
       "distance": "1m 4f 14y",
       "position": 5,
       "class": "6",
-      "comment": "Midfield, ridden over 2f out, plugged on same pace inside final furlong"
+      "comment": "Midfield, ridden over 2f out, plugged on same pace inside final furlong",
+      "replay_id": 894
      },
      "boxes": {
       "market_rank": 2,

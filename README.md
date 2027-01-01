@@ -92,6 +92,7 @@ validation / 4,661 out-of-sample test.
 | Tuned box weights | 4,661 | 19.61% | 49.99% | −26.22% | −1.65% |
 | Chance % highest-prob pick (legacy) | 4,661 | 30.32% | 63.81% | −23.26% | −0.21% |
 | **Value pick (highest Chance% − market implied)** | **4,661** | **25.77%** | **59.11%** | **−21.51%** | **+1.79%** |
+| Value pick on Position Payout proxy | 4,661 | 25.77% | 59.11% | — | **PP ROI −6.74%** |
 | Market favourite | 4,661 | 32.07% | 66.06% | −17.12% | +7.96% |
 | **★ ROI filter (selective)** | **311** | **25.08%** | **59.16%** | **+9.25%** | **+26.63%** |
 
@@ -115,10 +116,19 @@ implied) backtest: 25.77% win, −21.51% SP ROI and +1.79% fair-odds ROI in the
 test split; train −5.57% SP / +10.39% fair, validation −6.70% SP / +12.13%
 fair, all 18,660 races −9.72% SP / +8.50% fair. By year (SP): 2017 −8.2%,
 2018 +1.3%, 2019 −1.2%, 2020 −9.7%, 2021 −7.8%, 2022 −4.8%, 2023 −11.4%,
-2024 −5.5%, 2025 −13.8%, 2026 −33.8%. It picks more non-favourites and beats
-the old highest-prob pick on fair odds, but it is not a winning SP strategy and
-favourites still have the best fair-odds ROI (+7.96%). The selective ROI
-filter is the one rule that held up across train/val/test. The app therefore now:
+2024 −5.5%, 2025 −13.8%, 2026 −33.8%.
+
+**Position Payout ROI proxy (the bet actually placed in The Force):** 80% of
+win for 1st plus the standard Bet365 PP place shares by field size.
+Value pick PP ROI: **train +6.62%** (11,198), **validation +4.89%** (2,801),
+**test −6.74%** (4,661), **all 18,660 races +3.03%**. Test split comparison:
+Value pick PP **−6.74%**, old Chance% pick PP **−11.28%**, market favourite PP
+**−5.50%**. By year PP: 2017 +7.3%, 2018 +13.1%, 2019 +7.5%, 2020 +2.7%,
+2021 +4.8%, 2022 +6.6%, 2023 +3.9%, 2024 +5.1%, 2025 −1.4%, 2026 −17.0%.
+This is much better than SP win-only ROI because 2nd/3rd/4th places pay, but
+it is still only a proxy for captured Bet365 PP prices and 2025–26 were
+negative. The selective ROI filter is still the only rule positive across
+train/val/test on SP. The app therefore now:
 - shows **★ ROI filter qualifier** chip and **ROI FILTER** tag whenever a race
   meets the rule (selective — most races do not qualify);
 - shows **fair odds**, **EV at current odds** and **edge vs market** on runner
@@ -261,13 +271,20 @@ box:
   earlier days keep the Chance pick (highest Chance%).
 - **Runner breakdown modal**: all 29 stat boxes + trainer-14d tile with
   runner-level strike rates/lifts, FORCE chance / fair odds / EV panel, full
-  meta, Timeform stars, last-run comment and racecard/Timeform remark.
+  meta, Timeform stars, last-run comment and racecard/Timeform remark. When
+  the last run has a replay in the 1TB archive, the **Last run** section shows
+  a **▶ Replay last run** button linking to
+  `https://replay-room.tail4e283e.ts.net/replay/<race_pk>?horse=<horse>`
+  (Replay Room server over Tailscale Funnel; PIN asked once if not already
+  signed in). `last_run.replay_id` is written into the day JSON by the builder
+  by matching horse + date (+ course) against `racing.sqlite` (1,088 of 1,535
+  stored last runs had a replay at the time of writing).
 - **Weights editor**: edit fixed weights and tier ladders; live recalculation;
   localStorage per device; Default, Scale FORM 5 (3-2-1-0-0) and tuned presets.
 - **Backtest lab**: ROI filter vs Value pick vs legacy Chance % model pick vs
-  default/tuned box weights vs market favourite, SP ROI + fair-odds ROI,
-  Value pick splits and by year, ROI filter by year, chance-model
-  log loss/Brier vs market and weight changes.
+  default/tuned box weights vs market favourite, SP ROI + fair-odds ROI +
+  Position Payout proxy ROI, Value pick splits and by year (PP and SP), ROI
+  filter by year, chance-model log loss/Brier vs market and weight changes.
 - **Daily bank card**: set a bank for each day (per-device, per-date), backing
   both Box and Chance/Value picks at a flat 10p per leg on Bet365 Position
   Payout returns, with rolling app bank, P/L split, pending legs and day
