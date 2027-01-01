@@ -388,8 +388,29 @@ h1 span {
 .race-tags { color: var(--muted); font-size: 11px; }
 .race-title { margin: 3px 0 0; font-size: 13px; color: #dce8f6; font-weight: 600; }
 .race-head-side { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
-.race-head-side .race-picks { margin-top: 0; justify-content: flex-end; max-width: 640px; }
+.race-head-side .race-picks { margin-top: 0; justify-content: flex-end; max-width: 660px; gap: 6px; }
 .race-head-side .race-picks .pick-chip { font-size: 11.5px; padding: 5px 9px; }
+.race-head-side .race-picks .pick-chip.box,
+.race-head-side .race-picks .pick-chip.model {
+  flex: 0 0 316px;
+  width: 316px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 3px;
+  text-align: left;
+}
+.race-head-side .race-picks .pick-chip .pick-head { display: block; width: 100%; }
+.race-head-side .race-picks .pick-chip .pick-pp { display: block; width: 100%; line-height: 1.35; }
+.race-head-side .race-picks .pick-chip .pick-pp .pp-returns { display: inline; }
+@media (max-width: 720px) {
+  .race-head-side { justify-content: flex-start; }
+  .race-head-side .race-picks { justify-content: flex-start; max-width: 100%; width: 100%; }
+  .race-head-side .race-picks .pick-chip.box,
+  .race-head-side .race-picks .pick-chip.model { flex: 1 1 100%; width: 100%; min-width: 0; }
+}
 .scroll-hint { color: var(--muted); font-size: 10px; letter-spacing: 0.03em; margin-left: 2px; }
 
 .matrix-wrap {

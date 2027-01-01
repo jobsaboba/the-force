@@ -802,12 +802,12 @@
     const pickBits = [];
     if (boxPick) {
       const pp = ppReturnsHtml(boxLeg);
-      pickBits.push(`<span class="pick-chip box">★ Box pick: <b>${esc(boxPick.horse)}</b>${pp ? ` · ${pp}` : ""}</span>`);
+      pickBits.push(`<span class="pick-chip box"><span class="pick-head">★ Box pick: <b>${esc(boxPick.horse)}</b></span>${pp ? `<span class="pick-pp">${pp}</span>` : ""}</span>`);
     }
     if (modelPick) {
       const pp = ppReturnsHtml(chanceLeg);
       const pickLabel = modelPick.pick_rule === "value" ? "Value pick" : "Chance pick";
-      pickBits.push(`<span class="pick-chip model">◆ ${pickLabel}: <b>${esc(modelPick.horse)}</b>${pp ? ` · ${pp}` : ""}</span>`);
+      pickBits.push(`<span class="pick-chip model"><span class="pick-head">◆ ${pickLabel}: <b>${esc(modelPick.horse)}</b></span>${pp ? `<span class="pick-pp">${pp}</span>` : ""}</span>`);
     }
     if (fav) {
       pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")}${favResult ? ` ${favResult}` : ""}</span>`);
