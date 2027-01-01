@@ -9,6 +9,8 @@
     refresh: $("#refreshBtn"), modal: $("#modal"), modalBody: $("#modalBody"),
   };
   const WEIGHT_KEY = "theforce.weights.v1";
+  const BANK_KEY = "theforce.bankOverrides.v1";
+  let bankMem = {};
   const DEFAULT_TIERS = {
     lifetime_aw_wins: [1, 2, 3, 4, 5],
     market_rank: [5, 4, 3, 2, 1],
@@ -35,6 +37,18 @@
   const fmtPct = (v) => `${Number(v || 0).toFixed(1)}%`;
   const round2 = (v) => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
   const signed = (v, dec = 2) => (Number(v) > 0 ? "+" : Number(v) < 0 ? "−" : "") + Math.abs(Number(v) || 0).toFixed(dec);
+  const money = (v) => {
+    const n = Number(v) || 0;
+    return (n < 0 ? "−" : "") + "£" + Math.abs(n).toFixed(2);
+  };
+  const signedMoney = (v) => {
+    const n = Number(v) || 0;
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + "£" + Math.abs(n).toFixed(2);
+  };
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
   function ordinal(n) {
     n = Number(n);
     if (!n) return "";
@@ -296,6 +310,124 @@
     return { allCats, runners, modelPick };
   }
 
+  /* ---------------- daily bank (per date, local override) ---------------- */
+  function loadBankOverrides() {
+    try {
+      const raw = localStorage.getItem(BANK_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) { return { ...bankMem }; }
+  }
+  function saveBankOverride(date, amount) {
+    const all = loadBankOverrides();
+    if (amount == null) delete all[date];
+    else all[date] = round2(amount);
+    bankMem = all;
+    try { localStorage.setItem(BANK_KEY, JSON.stringify(all)); } catch (_) {}
+  }
+  function blankBankRec() {
+    return { staked: 0, returned: 0, pl: 0, pending: 0, settled: 0, wins: 0, places: 0, losses: 0, actual_bets: 0, proxy_bets: 0 };
+  }
+  function computeCustomBank(rec, amount) {
+    const open = round2(amount);
+    const unit = round2(open * 0.01);
+    const total = blankBankRec();
+    const box = blankBankRec();
+    const chance = blankBankRec();
+    for (const leg of (rec && rec.legs) || []) {
+      if (leg.status === "void") continue;
+      const kindRec = leg.kind === "box" ? box : chance;
+      const recs = [total, kindRec];
+      for (const r of recs) r.staked = round2(r.staked + unit);
+      if (leg.status === "pending") {
+        for (const r of recs) r.pending++;
+        continue;
+      }
+      const mult = Number(leg.pp_mult) || 0;
+      const ret = round2(unit * mult);
+      const pnl = round2(ret - unit);
+      for (const r of recs) {
+        r.returned = round2(r.returned + ret);
+        r.pl = round2(r.pl + pnl);
+        r.settled++;
+        if (leg.pp_source === "actual") r.actual_bets++;
+        else r.proxy_bets++;
+        if (Number(leg.pos) === 1) r.wins++;
+        else if (Number(leg.pos) >= 2 && Number(leg.pos) <= (leg.pp_mults || []).length) r.places++;
+        else r.losses++;
+      }
+    }
+    const settledStaked = round2(total.staked - round2(total.pending * unit, 2));
+    const pl = round2(total.returned - settledStaked);
+    return {
+      ...total, date: rec.date, open, unit, now: round2(open + pl), pl,
+      box, chance, custom: true,
+    };
+  }
+  function bankRecordFor(date) {
+    const bank = state.tracker && state.tracker.bank;
+    return bank && (bank.by_day || []).find((d) => d.date === date) || null;
+  }
+  function effectiveBank(date) {
+    const rec = bankRecordFor(date);
+    if (!rec) return null;
+    const bank = (state.tracker && state.tracker.bank) || {};
+    const overrides = loadBankOverrides();
+    const custom = Object.prototype.hasOwnProperty.call(overrides, date) && Number(overrides[date]) > 0;
+    if (custom) {
+      return {
+        ...computeCustomBank(rec, Number(overrides[date])),
+        start: bank.start || "", start_amt: Number(bank.start_amt) || 0, custom: true,
+      };
+    }
+    return {
+      ...rec, start: bank.start || "", start_amt: Number(bank.start_amt) || 0, custom: false,
+    };
+  }
+  function renderBank(day) {
+    if (!day) return "";
+    const b = effectiveBank(day.date);
+    if (!b) return "";
+    const plCls = Number(b.pl) > 0 ? "up" : Number(b.pl) < 0 ? "dn" : "";
+    const chip = (html) => `<span class="bank-chip">${html}</span>`;
+    const record = `${b.wins || 0}W · ${b.places || 0}P · ${b.losses || 0}L`;
+    const open = Number(b.open) || 0;
+    const box = b.box || {};
+    const chance = b.chance || {};
+    const plColor = (v) => Number(v) > 0 ? "up" : Number(v) < 0 ? "dn" : "";
+    const dayLabel = day.date === todayISO() ? "today" : "day";
+    return `
+<section class="bankcard" aria-label="Rolling bank">
+  <div class="bank-head">
+    <div>
+      <div class="bank-label">${b.custom ? "My bank" : "Bank"} · Box + Chance picks · 1% of opening bank each · Bet365 Position Payout</div>
+      <div class="bank-amount"><span>${money(open)}</span><i>→</i><b>${money(b.now)}</b></div>
+    </div>
+    <span class="bank-pl ${plCls}">${signedMoney(b.pl)} ${dayLabel}</span>
+  </div>
+  <div class="bank-set">
+    <label for="bankInput">Bank for this day £</label>
+    <input id="bankInput" type="number" inputmode="decimal" step="0.01" min="0.01" value="${open.toFixed(2)}" aria-label="My bank for this day">
+    <button type="button" id="bankApply" class="bank-btn">Set</button>
+    ${b.custom ? `<button type="button" id="bankReset" class="bank-btn ghost">App bank</button>` : ""}
+  </div>
+  <div class="bank-note">${b.custom
+    ? "Custom bank saved on this device for this date — 1% per pick, stakes and PP returns recalculated."
+    : "Using the app bank — enter your own bank to set this day on this device (1% per pick recalculated)."}</div>
+  <div class="bank-chips">
+    ${chip(`1% = <b>${money(b.unit)}</b> per pick`)}
+    ${chip(`staked <b>${money(b.staked)}</b>`)}
+    ${chip(`returned <b>${money(b.returned)}</b>`)}
+    ${chip(`<b>${record}</b>`)}
+    ${(b.actual_bets || b.proxy_bets) ? chip(`PP <b>${b.actual_bets || 0}</b> actual${b.proxy_bets ? ` · <b>${b.proxy_bets}</b> proxy` : ""}`) : ""}
+    ${b.pending ? chip(`<b>${b.pending}</b> pending`) : ""}
+    ${chip(`Box pick <b class="${plColor(box.pl)}">${signedMoney(box.pl || 0)}</b>`)}
+    ${chip(`Chance pick <b class="${plColor(chance.pl)}">${signedMoney(chance.pl || 0)}</b>`)}
+    ${b.start ? chip(`since ${esc(b.start)} · ${money(b.start_amt || 0)} start`) : ""}
+  </div>
+</section>`;
+  }
+
   /* ---------------- starfield ---------------- */
   function startStars() {
     const canvas = $("#stars");
@@ -542,7 +674,7 @@
 </div>`;
 
     if (!races.length) {
-      els.app.innerHTML = renderTracker() + head + `<div class="empty">No all-weather handicaps found for this date.</div>`;
+      els.app.innerHTML = renderTracker() + renderBank(day) + head + `<div class="empty">No all-weather handicaps found for this date.</div>`;
       return;
     }
     const sortRow = `
@@ -556,7 +688,7 @@
 <div class="race-jump" aria-label="Jump to race">
   ${races.map((r, i) => `<button type="button" class="jump-chip" data-jump="race-${i}"><b>${esc(r.time)}</b>${esc(r.meeting)} <span style="opacity:.65">· ${r.field_size} ran</span></button>`).join("")}
 </div>`;
-    els.app.innerHTML = renderTracker() + head + sortRow + jump + races.map((r, i) => renderRace(r, i)).join("");
+    els.app.innerHTML = renderTracker() + renderBank(day) + head + sortRow + jump + races.map((r, i) => renderRace(r, i)).join("");
   }
 
   function renderRace(race, raceIndex) {
@@ -1065,6 +1197,30 @@ ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
       else loadIndex();
     });
     els.app.addEventListener("click", (e) => {
+      const bankBtn = e.target.closest("#bankApply, #bankReset");
+      if (bankBtn) {
+        if (bankBtn.id === "bankReset") {
+          saveBankOverride(state.date, null);
+          const y = window.scrollY;
+          renderDay();
+          window.scrollTo(0, y);
+          toast("Using app bank for " + state.date);
+          return;
+        }
+        const inp = $("#bankInput");
+        const val = parseFloat(inp ? inp.value : "");
+        if (!Number.isFinite(val) || val <= 0) {
+          toast("Enter a bank amount above £0");
+          if (inp) inp.focus();
+          return;
+        }
+        saveBankOverride(state.date, val);
+        const y = window.scrollY;
+        renderDay();
+        window.scrollTo(0, y);
+        toast("Bank set to " + money(val));
+        return;
+      }
       const jump = e.target.closest("[data-jump]");
       if (jump) {
         const target = document.getElementById(jump.dataset.jump);
@@ -1137,6 +1293,13 @@ ${weightsRows ? `<h3>Tuned weight changes (fixed categories)</h3>
           const sum = tr && tr.querySelector("td.num");
           if (sum && c) sum.textContent = ptsLabel(c);
         }
+      }
+    });
+    els.app.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target && e.target.id === "bankInput") {
+        e.preventDefault();
+        const b = $("#bankApply");
+        if (b) b.click();
       }
     });
     document.addEventListener("keydown", (e) => {

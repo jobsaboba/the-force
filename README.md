@@ -178,6 +178,34 @@ The Tracker modal shows summary cards, cumulative P/L chart, odds-band ROI
 table and pick history (latest 80). The tracker is default-weights only and
 paper P/L at recorded odds.
 
+## Daily bank (Box + Chance picks, Position Payout)
+
+Every day page has a **bank card** with an editable **Bank for this day £**
+box:
+
+- The **app bank** starts at **£10.00 on 14 Dec 2026** and rolls forward each
+  day (`data/tracker.json` → `bank`). Latest: **£10.00 → £12.65 (+£2.65)**
+  over 16 days, 312 settled legs (24 pending on 1 Jan 2027).
+- Each race backs **both** the **Box pick** and the **Chance pick** with **1%
+  of the day's opening bank** on each leg (so 2% per race when the picks are
+  different horses; when both picks are the same horse that race has two 1%
+  legs = 2% on the horse). Stakes are flat for the day, rounded to the penny.
+- Returns are **Bet365 Position Payout** multipliers: captured grids from
+  `~/racing-scripts/pp_actual/<date>.json` (`the-force` scope first, then the
+  default/main grid), otherwise the house 80% proxy
+  (`publish_hardluck.pp_multipliers`, standard PP places by field size).
+  Captured PP covers 16/16 legs on 30 Dec 2026 and 5/12 legs on 31 Dec 2026;
+  the other 291 settled legs and all 24 pending 1 Jan legs use the proxy
+  until actual PP returns are supplied.
+- Entering a custom bank sets it **for that date only**, saved on this device
+  (`theforce.bankOverrides.v1` in localStorage); stakes, returns and P/L are
+  recalculated from the stored pick legs, with a Box pick / Chance pick P/L
+  split. **App bank** removes the override. Each day has its own box.
+- P/L is opening bank → closing bank, with W·P·L (paid PP places count as P),
+  staked/returned totals, PP actual/proxy count, pending legs and the
+  Box/Chance split shown as chips. `tracker.json` stores the per-day legs and
+  their PP grids so custom banks recalculate in the browser.
+
 ## App features
 
 - **Blue theme**: navy/blue starfield with shooting stars, blue-white title
@@ -201,7 +229,10 @@ paper P/L at recorded odds.
 - **Backtest lab**: ROI filter vs Chance % model pick vs default/tuned box
   weights vs market favourite, SP ROI + fair-odds ROI, ROI filter by year,
   chance-model log loss/Brier vs market and weight changes.
-- **PWA**: manifest, service worker (blue theme cache v8), installable.
+- **Daily bank card**: set a bank for each day (per-device, per-date), backing
+  both Box and Chance picks at 1% of opening bank each on Bet365 Position
+  Payout returns, with rolling app bank, P/L split and pending legs.
+- **PWA**: manifest, service worker (blue theme cache v9), installable.
 
 ## Automation
 
@@ -211,6 +242,12 @@ paper P/L at recorded odds.
   result/racecard pages, rebuild full 10-year DB, backtest, swap DB/rates,
   rebuild today/yesterday and publish.
 - Logs: `~/racing-scripts/cache/the-force-*.log`.
+- **PP returns**: drop Bet365 Position Payout captures for The Force into
+  `~/racing-scripts/pp_actual/<date>.json` (`scoped.the-force.races` or the
+  main `races` grid; same schema as The One, multiples per £1 by finishing
+  position) and rebuild the tracker (`write_tracker()` via the next morning/
+  evening run or `the_force_build.py --days 1`) — those legs switch from proxy
+  to actual PP and the bank recalculates.
 
 ## Caveats
 
