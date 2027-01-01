@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2027-01-01",
  "date_long": "Friday 1 January 2027",
- "generated_at": "2027-01-01T16:32:36+00:00",
+ "generated_at": "2027-01-01T17:02:15+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -6855,8 +6855,8 @@
     "score": 37,
     "market_rank": 2,
     "value_pick": true,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 2,
+    "today_result": "2nd"
    },
    "market_fav": {
     "horse": "Nakatomi",
@@ -6864,8 +6864,8 @@
     "odds": "9/4",
     "odds_dec": 3.25,
     "score": 23,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 5,
+    "today_result": "5th"
    },
    "roi_filter": null,
    "runners": [
@@ -6947,8 +6947,8 @@
       "card_number": "card #5"
      },
      "score": 37,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "2nd",
+     "today_pos": 2,
      "chance_pct": 16.01,
      "rank": 1,
      "is_favourite": false,
@@ -7016,8 +7016,8 @@
       "troubled_lto": "not clear run"
      },
      "score": 26,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "7th",
+     "today_pos": 7,
      "chance_pct": 10.62,
      "rank": 2,
      "is_favourite": false,
@@ -7098,8 +7098,8 @@
       "card_number": "card #4"
      },
      "score": 26,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "12th",
+     "today_pos": 12,
      "chance_pct": 4.51,
      "rank": 3,
      "is_favourite": false,
@@ -7176,8 +7176,8 @@
       "card_number": "card #3"
      },
      "score": 24,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "3rd",
+     "today_pos": 3,
      "chance_pct": 3.67,
      "rank": 4,
      "is_favourite": false,
@@ -7249,8 +7249,8 @@
       "recent_form_5": "24082"
      },
      "score": 23,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "5th",
+     "today_pos": 5,
      "chance_pct": 25.66,
      "rank": 5,
      "is_favourite": true,
@@ -7325,8 +7325,8 @@
       "recent_form_5": "784109"
      },
      "score": 20,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "1st",
+     "today_pos": 1,
      "chance_pct": 6.52,
      "rank": 6,
      "is_favourite": false,
@@ -7401,8 +7401,8 @@
       "recent_form_5": "511761"
      },
      "score": 19,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "4th",
+     "today_pos": 4,
      "chance_pct": 9.2,
      "rank": 7,
      "is_favourite": false,
@@ -7473,8 +7473,8 @@
       "card_number": "card #1"
      },
      "score": 18,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "6th",
+     "today_pos": 6,
      "chance_pct": 4.55,
      "rank": 8,
      "is_favourite": false,
@@ -7546,8 +7546,8 @@
       "recent_form_5": "57356"
      },
      "score": 16,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "8th",
+     "today_pos": 8,
      "chance_pct": 11.89,
      "rank": 9,
      "is_favourite": false,
@@ -7608,8 +7608,8 @@
       "card_number": "card #2"
      },
      "score": 15,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "10th",
+     "today_pos": 10,
      "chance_pct": 2.2,
      "rank": 10,
      "is_favourite": false,
@@ -7675,8 +7675,8 @@
       "recent_form_5": "614742"
      },
      "score": 12,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "9th",
+     "today_pos": 9,
      "chance_pct": 2.91,
      "rank": 11,
      "is_favourite": false,
@@ -7735,8 +7735,8 @@
       "recent_form_5": "4910"
      },
      "score": 7,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "11th",
+     "today_pos": 11,
      "chance_pct": 2.24,
      "rank": 12,
      "is_favourite": false,
@@ -7782,8 +7782,8 @@
     "score": 57,
     "market_rank": 1,
     "value_pick": false,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 10,
+    "today_result": "10th"
    },
    "market_fav": {
     "horse": "Elyam",
@@ -7791,8 +7791,8 @@
     "odds": "15/8",
     "odds_dec": 2.875,
     "score": 57,
-    "today_pos": 0,
-    "today_result": ""
+    "today_pos": 10,
+    "today_result": "10th"
    },
    "roi_filter": null,
    "runners": [
@@ -7870,8 +7870,8 @@
       "card_number": "card #1"
      },
      "score": 57,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "10th",
+     "today_pos": 10,
      "chance_pct": 30.42,
      "rank": 1,
      "is_favourite": true,
@@ -7961,8 +7961,8 @@
       "recent_form_5": "15654"
      },
      "score": 45,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "1st",
+     "today_pos": 1,
      "chance_pct": 10.97,
      "rank": 2,
      "is_favourite": false,
@@ -8045,8 +8045,8 @@
       "troubled_lto": "hampered"
      },
      "score": 42,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "7th",
+     "today_pos": 7,
      "chance_pct": 15.01,
      "rank": 3,
      "is_favourite": false,
@@ -8123,8 +8123,8 @@
       "card_number": "card #4"
      },
      "score": 36,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "9th",
+     "today_pos": 9,
      "chance_pct": 3.0,
      "rank": 4,
      "is_favourite": false,
@@ -8196,8 +8196,8 @@
       "recent_form_5": "44128"
      },
      "score": 30,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "3rd",
+     "today_pos": 3,
      "chance_pct": 4.31,
      "rank": 5,
      "is_favourite": false,
@@ -8281,8 +8281,8 @@
       "card_number": "card #5"
      },
      "score": 29,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "8th",
+     "today_pos": 8,
      "chance_pct": 7.57,
      "rank": 6,
      "is_favourite": false,
@@ -8350,8 +8350,8 @@
       "troubled_lto": "not clear run"
      },
      "score": 27,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "2nd",
+     "today_pos": 2,
      "chance_pct": 7.04,
      "rank": 7,
      "is_favourite": false,
@@ -8422,8 +8422,8 @@
       "card_number": "card #3"
      },
      "score": 22,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "5th",
+     "today_pos": 5,
      "chance_pct": 8.18,
      "rank": 8,
      "is_favourite": false,
@@ -8498,8 +8498,8 @@
       "recent_form_5": "3319714"
      },
      "score": 18,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "6th",
+     "today_pos": 6,
      "chance_pct": 7.15,
      "rank": 9,
      "is_favourite": false,
@@ -8571,8 +8571,8 @@
       "card_number": "card #2"
      },
      "score": 18,
-     "today_result": "",
-     "today_pos": 0,
+     "today_result": "4th",
+     "today_pos": 4,
      "chance_pct": 6.34,
      "rank": 10,
      "is_favourite": false,
