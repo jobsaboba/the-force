@@ -405,6 +405,13 @@ h1 span {
 .race-head-side .race-picks .pick-chip .pick-head { display: block; width: 100%; }
 .race-head-side .race-picks .pick-chip .pick-pp { display: block; width: 100%; line-height: 1.35; }
 .race-head-side .race-picks .pick-chip .pick-pp .pp-returns { display: inline; }
+.pick-res {
+  display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 99px;
+  font-size: 9.5px; font-weight: 900; letter-spacing: .04em; vertical-align: 1px;
+  border: 1px solid rgba(255,255,255,.16); white-space: nowrap;
+}
+.pick-res.win { color: #021024; background: linear-gradient(135deg, #93c5fd, #3b82f6); border-color: rgba(191,219,254,.75); }
+.pick-res.place { color: #dbeafe; background: rgba(30, 90, 160, 0.45); border-color: rgba(96, 165, 250, 0.55); }
 @media (max-width: 720px) {
   .race-head-side { justify-content: flex-start; }
   .race-head-side .race-picks { justify-content: flex-start; max-width: 100%; width: 100%; }

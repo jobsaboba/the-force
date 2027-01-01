@@ -656,6 +656,18 @@
     const cls = pos === 1 ? "win" : (pos >= 2 && pos <= 3) ? "place" : "loss";
     return `<span class="res-badge ${cls}">${esc(label)}</span>`;
   }
+  function pickResultBadge(r) {
+    if (!r) return "";
+    const pos = Number(r.today_pos || 0);
+    const txt = String(r.today_result || "").trim();
+    let won = pos === 1, placed = pos >= 2 && pos <= 3;
+    if (!won && !placed && txt) {
+      if (/^1st$/i.test(txt)) won = true;
+      else if (/^(2nd|3rd)$/i.test(txt)) placed = true;
+    }
+    if (!won && !placed) return "";
+    return `<span class="pick-res ${won ? "win" : "place"}" title="Result: ${esc(txt || ordinal(pos))}">${won ? "WON" : "PLACED"}</span>`;
+  }
   function settledPos(item) {
     if (!item) return null;
     const pos = Number(item.today_pos || 0);
@@ -802,12 +814,12 @@
     const pickBits = [];
     if (boxPick) {
       const pp = ppReturnsHtml(boxLeg);
-      pickBits.push(`<span class="pick-chip box"><span class="pick-head">★ Box pick: <b>${esc(boxPick.horse)}</b></span>${pp ? `<span class="pick-pp">${pp}</span>` : ""}</span>`);
+      pickBits.push(`<span class="pick-chip box"><span class="pick-head">★ Box pick: <b>${esc(boxPick.horse)}</b> ${pickResultBadge(boxPick)}</span>${pp ? `<span class="pick-pp">${pp}</span>` : ""}</span>`);
     }
     if (modelPick) {
       const pp = ppReturnsHtml(chanceLeg);
       const pickLabel = modelPick.pick_rule === "value" ? "Value pick" : "Chance pick";
-      pickBits.push(`<span class="pick-chip model"><span class="pick-head">◆ ${pickLabel}: <b>${esc(modelPick.horse)}</b></span>${pp ? `<span class="pick-pp">${pp}</span>` : ""}</span>`);
+      pickBits.push(`<span class="pick-chip model"><span class="pick-head">◆ ${pickLabel}: <b>${esc(modelPick.horse)}</b> ${pickResultBadge(modelPick)}</span>${pp ? `<span class="pick-pp">${pp}</span>` : ""}</span>`);
     }
     if (fav) {
       pickBits.push(`<span class="pick-chip fav">Fav: <b>${esc(fav.horse)}</b> · ${esc(fav.odds || "")}${favResult ? ` ${favResult}` : ""}</span>`);
