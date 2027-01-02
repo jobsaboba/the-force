@@ -2,7 +2,7 @@
  "app": "the-force",
  "date": "2027-01-01",
  "date_long": "Friday 1 January 2027",
- "generated_at": "2027-01-01T18:03:22+00:00",
+ "generated_at": "2027-01-02T01:11:28+00:00",
  "source": "AW Improvers cards + cached Sporting Life cards + 10-year AW category DB + All Info archive",
  "score_note": "Each applicable category box awards points; runner score = sum of boxes. Category win% shown in the header is the historical share of AW handicap winners with that factor.",
  "top_jockey": {
@@ -1741,7 +1741,7 @@
       "recent_form_5": "561151"
      },
      "score": 21,
-     "today_result": "",
+     "today_result": "F",
      "today_pos": 0,
      "chance_pct": 5.74,
      "rank": 6,
@@ -1812,7 +1812,7 @@
       "card_number": "card #1"
      },
      "score": 21,
-     "today_result": "",
+     "today_result": "BD",
      "today_pos": 0,
      "chance_pct": 5.3,
      "rank": 7,
